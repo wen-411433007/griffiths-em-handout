@@ -6,6 +6,7 @@
 |---|---|---|---|---|
 | 電磁學 | 第 2 章 Electrostatics | 從庫侖定律到電容 | 36 張投影片、10 個互動圖（§2.1–2.5） | `chapter2/index.html` |
 | 電磁學 | 第 3 章 Potentials | 電位的四種解法 | 33 張投影片、11 個互動圖（§3.1–3.4） | `chapter3/index.html` |
+| 古典力學 | Lecture 2 Newtonian Mechanics – Single Particles | 一條方程走到底 | 36 張投影片、8 個互動圖（§2.1–2.13） | `cm-lecture2/index.html` |
 | 古典力學 | Lecture 3 Oscillations | 來回之間 | 34 張投影片、8 個互動圖（§3.1–3.10） | `cm-lecture3/index.html` |
 | 古典力學 | Lecture 9 Dynamics of a System of Particles | 從一個點到一群點 | 31 張投影片、6 個互動圖（§9.1–9.7） | `cm-lecture9/index.html` |
 
@@ -18,6 +19,6 @@
 ## 參考
 
 - David J. Griffiths, *Introduction to Electrodynamics*, 4th ed., Ch. 2 Electrostatics (pp.57–104)、Ch. 3 Potentials (pp.113–165)。
-- Yu-Chen Tung, *Classical Mechanics* 課堂講義, Lecture 3 Oscillations、Lecture 9 Dynamics of a System of Particles；課本 S. T. Thornton & J. B. Marion, *Classical Dynamics of Particles and Systems*, 5th ed.（Lecture 9 對應 Ch. 9；Lecture 3 的節號是講義自己的編號）。
+- Yu-Chen Tung, *Classical Mechanics* 課堂講義, Lecture 2 Newtonian Mechanics – Single Particles、Lecture 3 Oscillations、Lecture 9 Dynamics of a System of Particles；課本 S. T. Thornton & J. B. Marion, *Classical Dynamics of Particles and Systems*, 5th ed.（Lecture 9 對應 Ch. 9；Lecture 3 的節號依講義分隔頁、Lecture 2 的節號依投影片標題分組，都不是課本節號）。
 
 本講義為學習筆記，內容以改寫方式整理；標示「補充」的內容不是原書或講義的內容。

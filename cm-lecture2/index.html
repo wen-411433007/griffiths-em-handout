@@ -1,0 +1,1767 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>一條方程走到底——古典力學 Lecture 2 導讀</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+<style>
+  :root {
+    color-scheme: light;
+    --bg: #f4f2ed; --card: #ffffff; --ink: #1f2430; --muted: #5d6472; --line: #e2ded5; --soft: #f3f0e9;
+    --pos: #d9542b; --neg: #2d7dd2; --accent: #1f6f5c; --warn: #b7791f; --add: #6b5bb5;
+    --font: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+    --serif: "Noto Serif TC", "Songti TC", serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font); font-size: 15px; line-height: 1.7; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 32px 20px 80px; }
+  .review { background: #fff8e8; border: 1px solid #ecd9a8; border-radius: 10px; padding: 12px 16px; font-size: 13.5px; margin-bottom: 20px; }
+  h1 { font-family: var(--serif); font-size: 32px; line-height: 1.25; margin: 0 0 6px; }
+  .sub { color: var(--muted); margin: 0 0 18px; }
+  .toc { columns: 3 240px; font-size: 13px; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px 18px; margin-bottom: 30px; }
+  .toc a { color: var(--ink); text-decoration: none; display: block; }
+  .toc a:hover { color: var(--accent); }
+  .toc b { display: block; color: var(--accent); margin-top: 4px; break-after: avoid; }
+  .part { font-family: var(--serif); font-size: 22px; margin: 36px 0 12px; padding-top: 8px; border-top: 2px solid var(--ink); }
+
+  .slide { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 26px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 24px 26px; margin-bottom: 18px; position: relative; scroll-margin-top: 16px; }
+  .slide-no { position: absolute; top: -10px; left: 18px; background: var(--ink); color: #fff; font-size: 12px; font-weight: 700; padding: 1px 10px; border-radius: 999px; }
+  .kicker { font-size: 12px; letter-spacing: .1em; color: var(--accent); font-weight: 700; }
+  .slide h2 { font-family: var(--serif); font-size: 22px; line-height: 1.35; margin: 4px 0 10px; }
+  .slide p { margin: 0 0 9px; }
+  .slide ul, .slide ol { margin: 0 0 9px; padding-left: 1.25em; }
+  .slide li { margin-bottom: 3px; }
+  .eq { overflow-x: auto; overflow-y: hidden; margin: 4px 0 10px; position: relative; }
+  .text { min-width: 0; }
+  .src { font-size: 12.5px; color: var(--muted); margin-top: 6px; }
+  .tag { display: inline-block; font-size: 11.5px; font-weight: 700; color: var(--add); border: 1px solid #c9c0ea; background: #f4f1fc; border-radius: 4px; padding: 0 6px; margin-right: 4px; vertical-align: 1px; }
+  .note { background: var(--soft); border-radius: 8px; padding: 9px 12px; font-size: 14px; margin: 6px 0 9px; }
+  .note.warn { border-left: 3px solid var(--warn); border-radius: 0 8px 8px 0; }
+  .note.good { border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; }
+  .ex { font-size: 13.5px; color: var(--muted); border-top: 1px dashed var(--line); padding-top: 8px; margin-top: 10px; }
+  .ex b { color: var(--ink); }
+  .pos { color: var(--pos); font-weight: 700; } .neg { color: var(--neg); font-weight: 700; } .ok { color: var(--accent); font-weight: 700; }
+
+  .fig { display: flex; flex-direction: column; align-items: center; justify-content: center; min-width: 0; }
+  .fig svg, .fig canvas { width: 100%; height: auto; display: block; max-width: 460px; }
+  .fig canvas { border-radius: 8px; border: 1px solid var(--line); }
+  .fig canvas + canvas { margin-top: 8px; }
+  .cap { font-size: 12.5px; color: var(--muted); text-align: center; margin-top: 6px; }
+  .ctl { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 12px; margin-top: 8px; font-size: 13px; }
+  .ctl button { font: inherit; font-size: 12.5px; border: 1px solid var(--ink); background: #fff; color: var(--ink); padding: 3px 12px; border-radius: 999px; cursor: pointer; }
+  .ctl button.on { background: var(--ink); color: #fff; }
+  .ctl input[type=range] { width: 170px; accent-color: var(--accent); }
+  .ctl label { display: inline-flex; align-items: center; gap: 4px; }
+  .ctl output { min-width: 3.2em; font-variant-numeric: tabular-nums; }
+  .readout { font-size: 13px; text-align: center; margin-top: 6px; font-variant-numeric: tabular-nums; max-width: 460px; }
+  .formula-card { width: 100%; max-width: 460px; background: var(--soft); border-radius: 10px; padding: 14px 16px; overflow-x: auto; }
+  table.nowrap td, table.nowrap th { white-space: nowrap; }
+  .formula-card .eq { margin: 4px 0; }
+  .formula-card .step { font-size: 12.5px; color: var(--muted); margin-top: 6px; }
+  table.mini { border-collapse: collapse; font-size: 13px; width: 100%; max-width: 460px; }
+  table.mini th, table.mini td { border-bottom: 1px solid var(--line); padding: 5px 6px; text-align: left; vertical-align: top; }
+  table.mini th { background: var(--soft); font-weight: 700; }
+  footer { margin-top: 40px; font-size: 13px; color: var(--muted); }
+
+  @media (max-width: 820px) {
+    .slide { grid-template-columns: minmax(0, 1fr); padding: 20px 16px; }
+    .wrap { padding: 20px 14px 60px; }
+  }
+
+  /* ===== 第 4 階段：捲動版面 ===== */
+  html { scroll-behavior: smooth; }
+  .progress { position: fixed; left: 0; top: 0; height: 3px; width: 0; background: var(--accent); z-index: 30; }
+  .hero { min-height: 86vh; display: flex; flex-direction: column; justify-content: center; max-width: 760px; }
+  .hero .kicker { font-size: 13px; }
+  .hero h1 { font-size: clamp(34px, 6vw, 58px); margin: 10px 0 12px; }
+  .hero .sub { font-size: 16px; }
+  .hero .cue { margin-top: 26px; font-size: 13px; color: var(--muted); }
+  .hero .cue span { display: inline-block; animation: bob 1.6s ease-in-out infinite; }
+  @keyframes bob { 50% { transform: translateY(5px); } }
+  details.toc-box { margin-top: 18px; font-size: 13px; }
+  details.toc-box summary { cursor: pointer; color: var(--accent); font-weight: 700; }
+  details.toc-box .toc { margin: 10px 0 0; }
+
+  .scrolly { display: block; }
+  .stage { display: none; }
+  .slide.reveal { opacity: 0; transform: translateY(18px); transition: opacity .5s ease, transform .5s ease; }
+  .slide.reveal.in { opacity: 1; transform: none; }
+
+  @media (min-width: 900px) {
+    .wrap { max-width: 1260px; }
+    body.is-scrolly .scrolly { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 36px; align-items: start; }
+    body.is-scrolly .steps .eq .katex { font-size: 1.02em; }
+    body.is-scrolly .steps { padding: 6vh 0 40vh; }
+    body.is-scrolly .steps .slide { display: block; margin: 0 0 42vh; opacity: .42; transition: opacity .35s ease, border-color .35s ease, box-shadow .35s ease; }
+    body.is-scrolly .steps .slide.is-active { opacity: 1; border-color: #b9d3c8; box-shadow: 0 8px 28px rgba(31,36,48,.07); }
+    body.is-scrolly .steps .part { margin: 10vh 0 18px; }
+    body.is-scrolly .stage { display: block; position: sticky; top: 3vh; height: 94vh; }
+    .stage-item { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; align-items: center;
+      background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 44px 22px 22px; overflow: auto;
+      opacity: 0; transform: translateY(16px) scale(.985); transition: opacity .45s ease, transform .45s ease; pointer-events: none; }
+    .stage-item.on { opacity: 1; transform: none; pointer-events: auto; }
+    .stage-item .fig { width: 100%; }
+    .stage-item .fig svg, .stage-item .fig canvas { max-width: 520px; max-height: 66vh; width: auto; max-width: min(520px, 100%); }
+    .stage-item .fig table.mini { max-width: 520px; }
+    .stage-label { position: absolute; top: 14px; left: 18px; font-size: 12px; color: var(--muted); letter-spacing: .06em; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .slide.reveal, .stage-item, .steps .slide { transition: none !important; }
+    .hero .cue span { animation: none; }
+  }
+
+  /* ===== 學期講義：回首頁連結 ===== */
+  .home-link { align-self: flex-start; font-size: 13px; font-weight: 700; color: var(--accent); text-decoration: none; margin-bottom: 6px; }
+  .home-link:hover { text-decoration: underline; }
+  footer a { color: var(--accent); }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="progress"></div>
+<header class="hero">
+  <a class="home-link" href="../index.html">← 回學期首頁</a>
+  <h1>一條方程走到底</h1>
+  <p class="sub">Yu-Chen Tung《Classical Mechanics》講義・Lecture 2 Newtonian Mechanics – Single Particles 導讀｜學期講義</p>
+  <details class="toc-box"><summary>目錄（36 張）</summary><nav class="toc" id="toc"></nav></details>
+  <div class="cue">往下捲動 <span>↓</span></div>
+</header>
+
+<!-- ================= 開場 ================= -->
+<div class="part">開場</div>
+
+<section class="slide" id="s1" data-part="開場">
+  <span class="slide-no">1</span>
+  <div class="text">
+    <div class="kicker">開場 · §2.1</div>
+    <h2>牛頓力學管哪裡</h2>
+    <p>力與它造成的加速度之間的關係，最先由牛頓弄清楚；照牛頓的表述研究這個關係，就叫<b>牛頓力學</b>（Newtonian mechanics）。</p>
+    <p>但它不是到處都適用。講義用「速度 × 尺寸」把物理分成四塊：</p>
+    <ul>
+      <li>速度遠小於光速（\(3\times10^8\) m/s）、尺寸遠大於 \(10^{-9}\) m：<b>古典力學</b>。</li>
+      <li>速度接近光速：相對論力學；尺寸很小：量子力學；兩者兼具：量子場論。</li>
+    </ul>
+    <p>牛頓力學是相對論與量子力學這兩個更完整理論的<b>特例</b>。這一講和之後各講，都在左下角那一格裡。</p>
+    <div class="src">講義 Lecture 2，slide 2–3</div>
+  </div>
+  <div class="fig">
+    <svg viewBox="0 0 460 300" role="img" aria-label="速度與尺寸劃分的四個領域">
+      <g font-size="13" fill="#1f2430">
+        <line x1="70" y1="250" x2="440" y2="250" stroke="#5d6472" stroke-width="1.4" marker-end="url(#mMut)"/>
+        <line x1="70" y1="250" x2="70" y2="18" stroke="#5d6472" stroke-width="1.4" marker-end="url(#mMut)"/>
+        <text x="440" y="272" text-anchor="end" fill="#5d6472" font-size="12">尺寸：小 → 大（分界約 10⁻⁹ m）</text>
+        <text x="24" y="140" fill="#5d6472" font-size="12" writing-mode="tb">速度：慢 → 快</text>
+        <rect x="82" y="30" width="170" height="104" rx="9" fill="#fff" stroke="#5d6472"/>
+        <text x="167" y="78" text-anchor="middle" font-weight="700">量子場論</text>
+        <text x="167" y="100" text-anchor="middle" font-size="12" fill="#5d6472">很快＋很小</text>
+        <rect x="262" y="30" width="170" height="104" rx="9" fill="#fff" stroke="#5d6472"/>
+        <text x="347" y="78" text-anchor="middle" font-weight="700">相對論力學</text>
+        <text x="347" y="100" text-anchor="middle" font-size="12" fill="#5d6472">接近光速</text>
+        <rect x="82" y="140" width="170" height="104" rx="9" fill="#fff" stroke="#5d6472"/>
+        <text x="167" y="188" text-anchor="middle" font-weight="700">量子力學</text>
+        <text x="167" y="210" text-anchor="middle" font-size="12" fill="#5d6472">原子尺度以下</text>
+        <rect x="262" y="140" width="170" height="104" rx="9" fill="#e6efe9" stroke="#1f6f5c" stroke-width="2"/>
+        <text x="347" y="184" text-anchor="middle" font-weight="700" fill="#1f6f5c">古典力學</text>
+        <text x="347" y="206" text-anchor="middle" font-size="12" fill="#5d6472">v ≪ 3×10⁸ m/s</text>
+        <text x="347" y="224" text-anchor="middle" font-size="12" fill="#5d6472">尺寸 ≫ 10⁻⁹ m</text>
+      </g>
+    </svg>
+    <div class="cap">牛頓力學只管綠色這一格（依 slide 3 的圖重畫）</div>
+  </div>
+</section>
+
+<section class="slide" id="s2" data-part="開場">
+  <span class="slide-no">2</span>
+  <div class="text">
+    <div class="kicker">開場</div>
+    <h2>本講地圖</h2>
+    <p>講者的開場白是：這一整章就是在解一條方程 \(F = m\ddot x\)，能有多難？難在力會隨位置、速度、時間改變。整講的順序是：先說定律<b>在哪裡成立</b>，再<b>解方程</b>，最後把同一條方程改寫成<b>守恆律</b>與<b>平衡</b>。</p>
+    <table class="mini">
+      <tr><th>寫法</th><th>意思</th></tr>
+      <tr><td>\(\dot x\)、\(\ddot x\)</td><td>速度、加速度；講義常用 \(\dot x\) 代替 \(v\)，例如 \(F(\dot x, t)\)</td></tr>
+      <tr><td>\(q\)</td><td>廣義座標，可以是距離，也可以是角度</td></tr>
+      <tr><td>\(km\dot x\)、\(km\dot x^2\)</td><td>阻力，把質量提出來寫，所以 \(k\) 的單位隨形式而不同</td></tr>
+      <tr><td>\(z\)、\(x\)</td><td>鉛直座標的正方向每題不同，各張投影片會註明</td></tr>
+    </table>
+    <p class="note warn">這一講只有一張分隔頁（slide 9「Symmetry」）。本頁的 §2.1–§2.13 是 wiki 依投影片標題<b>自己編的節號</b>，不是課本第 2 章的節號。</p>
+    <div class="src">講義 Lecture 2，slide 2–168</div>
+  </div>
+  <div class="fig">
+    <svg viewBox="0 0 460 330" role="img" aria-label="Lecture 2 的路線圖">
+      <g font-size="13" fill="#1f2430">
+        <rect x="20" y="12" width="200" height="52" rx="9" fill="#f3f0e9"/>
+        <text x="120" y="34" text-anchor="middle" font-weight="700">Part 1　三定律</text><text x="120" y="53" text-anchor="middle" font-size="12" fill="#5d6472">§2.1–2.4　在哪裡成立</text>
+        <rect x="240" y="12" width="200" height="52" rx="9" fill="#e6efe9" stroke="#1f6f5c"/>
+        <text x="340" y="34" text-anchor="middle" font-weight="700">Part 2　解方程</text><text x="340" y="53" text-anchor="middle" font-size="12" fill="#5d6472">§2.5　分離變數、乘 ẋ</text>
+        <line x1="220" y1="38" x2="236" y2="38" stroke="#5d6472" stroke-width="1.5" marker-end="url(#mMut)"/>
+        <line x1="340" y1="64" x2="340" y2="86" stroke="#5d6472" stroke-width="1.5" marker-end="url(#mMut)"/>
+        <rect x="240" y="90" width="200" height="52" rx="9" fill="#fff" stroke="#5d6472"/>
+        <text x="340" y="112" text-anchor="middle" font-weight="700">Part 3–5　題型</text><text x="340" y="131" text-anchor="middle" font-size="12" fill="#5d6472">§2.6–2.8　阻力、拋體、電梯</text>
+        <line x1="340" y1="142" x2="340" y2="164" stroke="#5d6472" stroke-width="1.5" marker-end="url(#mMut)"/>
+        <rect x="240" y="168" width="200" height="52" rx="9" fill="#fff" stroke="#5d6472"/>
+        <text x="340" y="190" text-anchor="middle" font-weight="700">Part 6　動量</text><text x="340" y="209" text-anchor="middle" font-size="12" fill="#5d6472">§2.9　p、L 與轉動慣量</text>
+        <line x1="240" y1="194" x2="224" y2="194" stroke="#5d6472" stroke-width="1.5" marker-end="url(#mMut)"/>
+        <rect x="20" y="168" width="200" height="52" rx="9" fill="#fff" stroke="#5d6472"/>
+        <text x="120" y="190" text-anchor="middle" font-weight="700">Part 7　能量</text><text x="120" y="209" text-anchor="middle" font-size="12" fill="#5d6472">§2.10–2.12　功、位能、守恆</text>
+        <line x1="120" y1="220" x2="120" y2="242" stroke="#5d6472" stroke-width="1.5" marker-end="url(#mMut)"/>
+        <rect x="20" y="246" width="200" height="52" rx="9" fill="#f4f1fc" stroke="#6b5bb5"/>
+        <text x="120" y="268" text-anchor="middle" font-weight="700">Part 8　平衡</text><text x="120" y="287" text-anchor="middle" font-size="12" fill="#5d6472">§2.13　U′ = 0、U″ &gt; 0</text>
+        <text x="340" y="268" text-anchor="middle" font-size="12.5" fill="#5d6472">→ Lecture 3 振盪</text>
+        <text x="340" y="290" text-anchor="middle" font-size="12.5" fill="#5d6472">→ Lecture 9 質點系</text>
+        <line x1="220" y1="272" x2="280" y2="272" stroke="#6b5bb5" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#mAdd)"/>
+      </g>
+    </svg>
+    <div class="cap">從定律到方程，再從方程到守恆量與平衡</div>
+  </div>
+</section>
+
+<!-- ================= Part 1 ================= -->
+<div class="part">Part 1　§2.1–2.4 牛頓三定律</div>
+
+<section class="slide" id="s3" data-part="Part 1">
+  <span class="slide-no">3</span>
+  <div class="text">
+    <div class="kicker">Part 1 · §2.1</div>
+    <h2>三大定律</h2>
+    <p>牛頓在 1687 年的 <i>Philosophiae Naturalis Principia Mathematica</i> 中提出三條定律：</p>
+    <ol>
+      <li><b>第一定律</b>：物體不受力時，保持靜止或等速運動。</li>
+      <li><b>第二定律</b>：受力物體的動量變化率等於所受的力。</li>
+      <li><b>第三定律</b>：兩物體互相施力時，兩個力大小相等、方向相反。</li>
+    </ol>
+    <p>講義在後面整理三條的分工：第一定律講<b>不受力</b>的運動，第二定律講<b>受力</b>的運動，第三定律講<b>多個物體</b>的運動。</p>
+    <p class="note">“A body remains at rest or in uniform motion unless acted upon by a force.”（slide 4）<br>物體不受力時，保持靜止或等速運動。</p>
+    <div class="src">講義 Lecture 2，slide 4、33</div>
+  </div>
+  <div class="fig">
+    <svg viewBox="0 0 460 280" role="img" aria-label="三大定律與它們管的情況">
+      <g font-size="13" fill="#1f2430">
+        <rect x="20" y="16" width="420" height="70" rx="10" fill="#f3f0e9"/>
+        <text x="40" y="44" font-weight="700">I　不受力</text>
+        <text x="40" y="68" font-size="12.5" fill="#5d6472">靜止的維持靜止，運動的維持等速直線</text>
+        <text x="420" y="56" text-anchor="end" font-size="15">F = 0 ⇒ v 不變</text>
+        <rect x="20" y="104" width="420" height="70" rx="10" fill="#e6efe9" stroke="#1f6f5c"/>
+        <text x="40" y="132" font-weight="700">II　受力</text>
+        <text x="40" y="156" font-size="12.5" fill="#5d6472">本講的主角：解這條方程</text>
+        <text x="420" y="144" text-anchor="end" font-size="15">F = dp/dt</text>
+        <rect x="20" y="192" width="420" height="70" rx="10" fill="#f3f0e9"/>
+        <text x="40" y="220" font-weight="700">III　多個物體</text>
+        <text x="40" y="244" font-size="12.5" fill="#5d6472">作用力與反作用力</text>
+        <text x="420" y="232" text-anchor="end" font-size="15">F₁ = −F₂</text>
+      </g>
+    </svg>
+    <div class="cap">三條定律各管一種情況（slide 33 的整理）</div>
+  </div>
+</section>
+
+<section class="slide" id="s4" data-part="Part 1">
+  <span class="slide-no">4</span>
+  <div class="text">
+    <div class="kicker">Part 1 · §2.1</div>
+    <h2>伽利略的斜面</h2>
+    <p>第一定律看起來和經驗不合：踢出去的足球滾一段就停了。在伽利略之前，人們相信物體要<b>持續受力</b>才能一直運動。</p>
+    <p>講者說，應該感謝伽利略最先想出<b>慣性</b>的概念，因為它看起來違反日常觀察。他的思想實驗：</p>
+    <ul>
+      <li>球從斜面滾下，會在對面的斜面爬回<b>同樣的高度</b>。</li>
+      <li>爬到的高度與對面斜面的坡度無關；坡越緩，要滾越遠才到得了。</li>
+      <li>對面若是水平面，球永遠到不了原來的高度，就會<b>一直滾下去</b>。</li>
+    </ul>
+    <p class="note"><span class="tag">補充</span>足球會停，是因為受到地面摩擦與空氣阻力，並不是「不受力」，所以不違反第一定律。真實的球也會因摩擦而爬不回原高度；伽利略把摩擦想成可以越來越小，推到極限才得到慣性，關鍵就在這個「外推」。</p>
+    <div class="src">講義 Lecture 2，slide 5–7</div>
+  </div>
+  <div class="fig">
+    <canvas id="cGal" width="440" height="270" aria-label="拖動右側斜面的坡度，看球爬回原高度"></canvas>
+    <div class="ctl"><label>右側坡度 <input type="range" id="galA" min="0" max="45" step="1" value="30"><output id="galAv"></output></label><button id="galGo">放開球</button></div>
+    <div class="readout" id="galOut"></div>
+    <div class="cap">沒有摩擦時，球都回到虛線的高度；坡度為 0 時一直滾出畫面</div>
+  </div>
+</section>
+
+<section class="slide" id="s5" data-part="Part 1">
+  <span class="slide-no">5</span>
+  <div class="text">
+    <div class="kicker">Part 1 · §2.2</div>
+    <h2>對稱性</h2>
+    <p>講義引用數學家 Weyl 的定義：如果能對一個東西<b>做某件事</b>，做完之後它<b>看起來和原來一樣</b>，這個東西就是對稱的。雪花轉 60° 後和原來一樣。</p>
+    <ul>
+      <li><b>連續對稱</b>：球、圓盤轉任意角度都一樣。</li>
+      <li><b>離散對稱</b>：正方形只在轉 90° 的整數倍時一樣，雪花和某些建築也是。</li>
+    </ul>
+    <p>到了物理，把「東西」換成<b>物理定律</b>，「某件事」換成空間變換、時間變換等等。<b>伽利略對稱性</b>：物理定律在所有慣性座標系中都相同。伽利略在 1632 年的 <i>Dialogo</i> 裡說，在平穩航行的船艙裡，沒有任何力學實驗能分辨船在動還是靜止。</p>
+    <p class="note"><span class="tag">補充</span>兩個慣性系相對速度 \(V\) 時，\(x' = x - Vt\)、\(t' = t\)（伽利略變換）。微分兩次得 \(\ddot x' = \ddot x\)，所以 \(F = m\ddot x\) 在兩個系中形式相同；加速的座標系就不行。</p>
+    <div class="src">講義 Lecture 2，slide 8–13</div>
+  </div>
+  <div class="fig">
+    <canvas id="cSym" width="440" height="230" aria-label="拖動旋轉角，看圓、正方形、雪花何時與原來重合"></canvas>
+    <div class="ctl"><label>旋轉 <input type="range" id="symA" min="0" max="180" step="1" value="0"><output id="symAv"></output></label></div>
+    <div class="readout" id="symOut"></div>
+    <div class="cap">虛線是原來的位置；綠色表示「看起來和原來一樣」</div>
+  </div>
+</section>
+
+<section class="slide" id="s6" data-part="Part 1">
+  <span class="slide-no">6</span>
+  <div class="text">
+    <div class="kicker">Part 1 · §2.3</div>
+    <h2>慣性座標系</h2>
+    <p><b>參考系</b>包含觀察者，觀察者在裡面架設座標系；參考系可以靜止，也可以在動。</p>
+    <p><b>慣性座標系</b>（inertial frame）是靜止或等速運動的參考系。在加速的子彈列車上，把球放在地板，球會往後加速——但沒有任何力作用在球上，它的運動不服從牛頓定律。</p>
+    <p>所以第一定律其實有一個任務：只有慣性系滿足它要求的條件，牛頓用它<b>界定</b>自己的定律在什麼條件下成立。講者也補充，第一定律其實就是伽利略的慣性定律。</p>
+    <p class="note">“Only inertial frames satisfy the conditions required by Newton's first law.”（slide 17）<br>只有慣性座標系滿足牛頓第一定律所要求的條件。</p>
+    <div class="src">講義 Lecture 2，slide 14–17</div>
+  </div>
+  <div class="fig">
+    <svg viewBox="0 0 460 250" role="img" aria-label="靜止、等速、加速三節車廂裡的單擺">
+      <g font-size="13" fill="#1f2430" text-anchor="middle">
+        <g transform="translate(14,40)">
+          <rect x="0" y="0" width="134" height="110" rx="8" fill="#fff" stroke="#1f2430" stroke-width="1.6"/>
+          <circle cx="30" cy="122" r="10" fill="#5d6472"/><circle cx="104" cy="122" r="10" fill="#5d6472"/>
+          <line x1="67" y1="8" x2="67" y2="78" stroke="#1f2430" stroke-width="1.5"/><circle cx="67" cy="84" r="8" fill="#2d7dd2"/>
+          <text x="67" y="160">靜止</text><text x="67" y="184" fill="#1f6f5c" font-weight="700">慣性系 ✓</text>
+        </g>
+        <g transform="translate(163,40)">
+          <rect x="0" y="0" width="134" height="110" rx="8" fill="#fff" stroke="#1f2430" stroke-width="1.6"/>
+          <circle cx="30" cy="122" r="10" fill="#5d6472"/><circle cx="104" cy="122" r="10" fill="#5d6472"/>
+          <line x1="67" y1="8" x2="67" y2="78" stroke="#1f2430" stroke-width="1.5"/><circle cx="67" cy="84" r="8" fill="#2d7dd2"/>
+          <line x1="40" y1="-14" x2="96" y2="-14" stroke="#5d6472" stroke-width="1.5" marker-end="url(#mMut)"/><text x="67" y="-22" font-size="12" fill="#5d6472">v 不變</text>
+          <text x="67" y="160">等速</text><text x="67" y="184" fill="#1f6f5c" font-weight="700">慣性系 ✓</text>
+        </g>
+        <g transform="translate(312,40)">
+          <rect x="0" y="0" width="134" height="110" rx="8" fill="#fff" stroke="#1f2430" stroke-width="1.6"/>
+          <circle cx="30" cy="122" r="10" fill="#5d6472"/><circle cx="104" cy="122" r="10" fill="#5d6472"/>
+          <line x1="67" y1="8" x2="40" y2="74" stroke="#1f2430" stroke-width="1.5"/><circle cx="37" cy="80" r="8" fill="#d9542b"/>
+          <line x1="67" y1="8" x2="67" y2="80" stroke="#b9b4a8" stroke-width="1" stroke-dasharray="3 3"/>
+          <line x1="40" y1="-14" x2="96" y2="-14" stroke="#d9542b" stroke-width="2" marker-end="url(#mC1)"/><text x="67" y="-22" font-size="12" fill="#d9542b">加速</text>
+          <text x="67" y="160">加速</text><text x="67" y="184" fill="#d9542b" font-weight="700">不是慣性系 ✗</text>
+        </g>
+      </g>
+    </svg>
+    <div class="cap">加速車廂裡的人看到擺錘偏到一邊，問：「牛頓錯了嗎？」（依 slide 15 重畫）</div>
+  </div>
+</section>
+
+<section class="slide" id="s7" data-part="Part 1">
+  <span class="slide-no">7</span>
+  <div class="text">
+    <div class="kicker">Part 1 · §2.3</div>
+    <h2>地球是慣性系嗎</h2>
+    <p>嚴格說不是：地球繞太陽轉，速度時時在變。但加速度很小：</p>
+    <div class="eq">\[ a_\text{公轉} = \frac{v^2}{R} \approx 5.93\times10^{-3}\ \text{m/s}^2, \qquad a_\text{自轉} \approx 3.39\times10^{-2}\ \text{m/s}^2 \]</div>
+    <p>對照汽車 5 秒從 0 加速到 100 km/h 的 5.56 m/s²，地球的非慣性效應可以忽略。不過還是看得出兩個效應：</p>
+    <ul>
+      <li><b>體重計在赤道比較輕</b>：北極的讀數等於重量；赤道上的人跟著地球轉，需要向心加速度，\(F_\text{scale} = F_g - mv^2/r\)。</li>
+      <li><b>科氏效應</b>（Coriolis effect）：長距離移動的氣流、洋流會偏轉，北半球往右、南半球往左。流進颱風低壓中心的空氣因此繞著中心轉，北半球逆時針、南半球順時針。</li>
+    </ul>
+    <p class="note"><span class="tag">補充</span>\(3.39\times10^{-2}/9.8 \approx 0.35\%\)，60 公斤的人在赤道約輕 0.2 公斤重。講義說赤道「轉得比較快」，指的是地表的<b>線速度</b>（赤道約 465 m/s、兩極為 0），角速度處處相同。</p>
+    <div class="src">講義 Lecture 2，slide 18–23</div>
+  </div>
+  <div class="fig">
+    <svg viewBox="0 0 460 280" role="img" aria-label="三個加速度在對數尺度上的比較">
+      <g font-size="12.5" fill="#1f2430">
+        <text x="20" y="22" font-weight="700" font-size="13">加速度（m/s²，對數刻度）</text>
+        <g stroke="#e2ded5" stroke-width="1">
+          <line x1="130" y1="34" x2="130" y2="190"/><line x1="210" y1="34" x2="210" y2="190"/><line x1="290" y1="34" x2="290" y2="190"/><line x1="370" y1="34" x2="370" y2="190"/><line x1="450" y1="34" x2="450" y2="190"/>
+        </g>
+        <g fill="#5d6472" text-anchor="middle" font-size="11.5"><text x="130" y="206">10⁻³</text><text x="210" y="206">10⁻²</text><text x="290" y="206">10⁻¹</text><text x="370" y="206">1</text><text x="450" y="206">10</text></g>
+        <text x="122" y="66" text-anchor="end">地球公轉</text>
+        <rect x="130" y="50" width="62" height="24" rx="3" fill="#2d7dd2"/><text x="198" y="67" fill="#2d7dd2">5.93×10⁻³</text>
+        <text x="122" y="116" text-anchor="end">地球自轉</text>
+        <rect x="130" y="100" width="122" height="24" rx="3" fill="#2d7dd2"/><text x="258" y="117" fill="#2d7dd2">3.39×10⁻²</text>
+        <text x="122" y="166" text-anchor="end">汽車起步</text>
+        <rect x="130" y="150" width="300" height="24" rx="3" fill="#d9542b"/><text x="424" y="167" fill="#fff" text-anchor="end">5.56</text>
+        <text x="20" y="238" fill="#5d6472">自轉（赤道）約是公轉的 6 倍，</text>
+        <text x="20" y="258" fill="#5d6472">兩者都比汽車起步小兩到三個數量級</text>
+      </g>
+    </svg>
+    <div class="cap">數字取自 slide 19–20；長條用對數刻度畫，否則前兩條看不見</div>
+  </div>
+</section>
+
+<section class="slide" id="s8" data-part="Part 1">
+  <span class="slide-no">8</span>
+  <div class="text">
+    <div class="kicker">Part 1 · §2.4</div>
+    <h2>第二定律</h2>
+    <p>力等於動量的時間變化率；大多數情況質量是常數，就變成熟悉的 \(F = ma\)：</p>
+    <div class="eq">\[ \mathbf{F} = \frac{d\mathbf{p}}{dt} = \frac{d(m\mathbf{v})}{dt}, \qquad \mathbf{p} \equiv m\mathbf{v} \]</div>
+    <div class="eq">\[ m \text{ 不變時 } \mathbf{F} = m\frac{d\mathbf{v}}{dt} = m\mathbf{a} = m\ddot{\mathbf{x}} \]</div>
+    <p>講義逐字拆解這條式子：</p>
+    <ul>
+      <li><b>力</b>：讓 1 kg 產生 1 m/s² 加速度的力是 1 牛頓。力是向量，多個力要當向量相加。</li>
+      <li><b>加速度</b>：是量得到的量——量出位置隨時間的變化，取兩次時間導數。</li>
+      <li><b>質量</b>：物體的內在性質，量化它抗拒加速的程度；施加已知的力、量加速度，\(m = F/a\)。</li>
+    </ul>
+    <p><b>三個軸各自獨立</b>：沿某一軸的加速度分量，只由沿同一軸的力分量決定。</p>
+    <div class="src">講義 Lecture 2，slide 24–29</div>
+  </div>
+  <div class="fig">
+    <div class="formula-card">
+      <div class="eq">\[ \mathbf{F} = m\mathbf{a} \quad\Longleftrightarrow\quad \begin{cases} F_x = ma_x \\ F_y = ma_y \\ F_z = ma_z \end{cases} \]</div>
+      <div class="step">一條向量方程等於三條互不相干的分量方程（slide 29）。第 13 張的斜面、第 19 張的拋射體都靠這一點把問題拆開。</div>
+      <div class="step">講義也把位置推廣成廣義座標 \(q\)：\(q\) 可以是距離或角度，\(\dot q\) 是速度或角速度，\(\ddot q\) 是加速度或角加速度（slide 24）。</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="s9" data-part="Part 1">
+  <span class="slide-no">9</span>
+  <div class="text">
+    <div class="kicker">Part 1 · §2.4</div>
+    <h2>第三定律與動量守恆</h2>
+    <p>兩物體互相推拉就是交互作用。書 B 靠在箱子 C 上：箱子推書的力 \(\mathbf{F}_{BC}\) 與書推箱子的力 \(\mathbf{F}_{CB}\) 大小相等、方向相反，\(\mathbf{F}_1 = -\mathbf{F}_2\)。</p>
+    <p>把它和第二定律合起來，就得到兩物體的動量守恆：</p>
+    <div class="eq">\[ \mathbf{F}_1 = -\mathbf{F}_2 \;\Rightarrow\; \frac{d\mathbf{p}_1}{dt} + \frac{d\mathbf{p}_2}{dt} = 0 \;\Rightarrow\; \mathbf{p}_1 + \mathbf{p}_2 = \text{constant} \]</div>
+    <p class="note">“The Third Law leads to the CONSERVATION of MOMENTUM”（slide 32）<br>第三定律導出動量守恆。</p>
+    <p>這裡只用到「大小相等、方向相反」。Lecture 9 用同一個推導處理很多質點（<a href="../cm-lecture9/index.html">Lecture 9 網頁</a>）。</p>
+    <div class="src">講義 Lecture 2，slide 30–32</div>
+  </div>
+  <div class="fig">
+    <svg viewBox="0 0 460 250" role="img" aria-label="書靠在箱子上的一對力">
+      <line x1="20" y1="200" x2="440" y2="200" stroke="#5d6472" stroke-width="2"/>
+      <rect x="230" y="70" width="170" height="130" fill="#f3f0e9" stroke="#1f2430" stroke-width="2"/>
+      <text x="315" y="145" text-anchor="middle" font-size="16" font-weight="700" fill="#1f2430">C 箱子</text>
+      <rect x="196" y="96" width="32" height="104" fill="#e6efe9" stroke="#1f6f5c" stroke-width="2"/>
+      <text x="212" y="152" text-anchor="middle" font-size="15" font-weight="700" fill="#1f6f5c">B</text>
+      <line x1="194" y1="128" x2="120" y2="128" stroke="#d9542b" stroke-width="3" marker-end="url(#mC1)"/>
+      <text x="112" y="120" text-anchor="end" font-size="14" fill="#d9542b">F<tspan font-size="10" dy="4">BC</tspan></text>
+      <text x="112" y="142" text-anchor="end" font-size="12" fill="#5d6472">箱子推書</text>
+      <line x1="232" y1="170" x2="306" y2="170" stroke="#2d7dd2" stroke-width="3" marker-end="url(#mC2)"/>
+      <text x="316" y="186" font-size="14" fill="#2d7dd2">F<tspan font-size="10" dy="4">CB</tspan></text>
+      <text x="230" y="232" text-anchor="middle" font-size="12.5" fill="#5d6472">大小相等、方向相反，作用在不同的物體上</text>
+    </svg>
+    <div class="cap">依 slide 31 的圖重畫</div>
+  </div>
+</section>
+
+<!-- ================= Part 2 ================= -->
+<div class="part">Part 2　§2.5 解運動方程</div>
+
+<section class="slide" id="s10" data-part="Part 2">
+  <span class="slide-no">10</span>
+  <div class="text">
+    <div class="kicker">Part 2 · §2.5</div>
+    <h2>只解一條方程</h2>
+    <p>高中與大一的題目，力多半是常數；這一講的力會隨位置、速度、時間改變，\(F(x, \dot x, t)\)。講義用課本的 Problem 2-1 問：力能拆成兩個因子的乘積時，哪幾種可以積分？</p>
+    <p>講義的做法是把 \(m\,d\dot x/dt = F\) 的 \(\dot x\) 和 \(t\) 分到等號兩邊：</p>
+    <ul>
+      <li>\(F = f(\dot x)g(t)\)：\(\frac{m}{f(\dot x)}d\dot x = g(t)\,dt\)，兩邊各一個變數，<b>可以積</b>。</li>
+      <li>\(F = f(x)g(t)\)、\(F = f(x)g(\dot x)\)：左邊同時有 \(x\) 和 \(\dot x\)，講義判定不可積。</li>
+    </ul>
+    <p>講者手寫的結論：要能手算，力必須是 \(\dot x\)、\(t\) 的函數，或者是常數。</p>
+    <p class="note warn">⚠️ \(f(x)g(\dot x)\) 其實可以積：用第 12 張的「乘上 \(\dot x\)」，寫成 \(\frac{m\dot x}{g(\dot x)}d\dot x = f(x)\,dx\)，兩邊各只有一個變數。講義後面的 Problem 2-37（第 18 張）正是這樣處理只跟 \(x\) 有關的力。所以這個結論只在「以 \(t\) 分離變數」時成立。</p>
+    <div class="src">講義 Lecture 2，slide 34–37</div>
+  </div>
+  <div class="fig">
+    <table class="mini">
+      <tr><th>力的形式</th><th>講義</th><th>用乘 \(\dot x\) 之後</th></tr>
+      <tr><td>\(f(\dot x)g(t)\)</td><td class="ok">可積</td><td>可積</td></tr>
+      <tr><td>\(f(x)g(\dot x)\)</td><td class="pos">不可積</td><td class="ok">可積 ⚠️</td></tr>
+      <tr><td>\(f(x)g(t)\)</td><td class="pos">不可積</td><td class="pos">一般不行</td></tr>
+    </table>
+    <div class="cap">\(f(x)g(t)\) 同時含位置與時間，乘 \(\dot x\) 只能把 \(dt\) 換成 \(dx\)，換不掉 \(g(t)\)</div>
+  </div>
+</section>
+
+<section class="slide" id="s11" data-part="Part 2">
+  <span class="slide-no">11</span>
+  <div class="text">
+    <div class="kicker">Part 2 · §2.5</div>
+    <h2>分離變數</h2>
+    <p>講義的解題步驟：</p>
+    <ol>
+      <li>沿物體的運動方向寫 \(F = m\ddot x\)。可解時 \(F\) 是 \(F(\dot x, t)\) 或常數，寫成 \(f(\dot x) = m\,d\dot x/dt\)。只問加速度時，\(\ddot x = f(\dot x)/m\) 就是答案。</li>
+      <li>移項成 \(\frac{m}{f(\dot x)}d\dot x = dt\)；力只和時間有關時寫成 \(m\,d\dot x = f(t)\,dt\)。</li>
+      <li>兩邊積分得 \(v(t)\)，再積一次得 \(x(t)\)。</li>
+    </ol>
+    <div class="eq">\[ \int\frac{m}{f(\dot x)}\,d\dot x = \int dt \;\Rightarrow\; v(t) \;\Rightarrow\; x(t) = \int v(t)\,dt \]</div>
+    <p>每積一次就多一個常數，用初始條件（例如 \(\dot x(0) = v_0\)、\(x(0) = 0\)）定出來。若要 \(v(x)\)，可以從 \(v(t)\)、\(x(t)\) 消去 \(t\)——或者用下一張的捷徑。</p>
+    <div class="src">講義 Lecture 2，slide 38–41</div>
+  </div>
+  <div class="fig">
+    <svg viewBox="0 0 460 260" role="img" aria-label="從 F 到 v(t) 再到 x(t) 的流程">
+      <g font-size="13" fill="#1f2430" text-anchor="middle">
+        <rect x="20" y="30" width="120" height="56" rx="9" fill="#f3f0e9"/><text x="80" y="54" font-weight="700">F = mẍ</text><text x="80" y="74" font-size="12" fill="#5d6472">F(ẋ, t)</text>
+        <rect x="170" y="30" width="120" height="56" rx="9" fill="#e6efe9" stroke="#1f6f5c"/><text x="230" y="54" font-weight="700">v(t)</text><text x="230" y="74" font-size="12" fill="#5d6472">用 ẋ(0) 定常數</text>
+        <rect x="320" y="30" width="120" height="56" rx="9" fill="#e6efe9" stroke="#1f6f5c"/><text x="380" y="54" font-weight="700">x(t)</text><text x="380" y="74" font-size="12" fill="#5d6472">用 x(0) 定常數</text>
+        <line x1="140" y1="58" x2="166" y2="58" stroke="#5d6472" stroke-width="1.5" marker-end="url(#mMut)"/>
+        <line x1="290" y1="58" x2="316" y2="58" stroke="#5d6472" stroke-width="1.5" marker-end="url(#mMut)"/>
+        <text x="153" y="108" font-size="12" fill="#5d6472">分離、積分</text><text x="303" y="108" font-size="12" fill="#5d6472">再積一次</text>
+        <rect x="170" y="150" width="270" height="56" rx="9" fill="#fff" stroke="#5d6472"/><text x="305" y="174" font-weight="700">v(x)</text><text x="305" y="194" font-size="12" fill="#5d6472">從 v(t)、x(t) 消去 t</text>
+        <path d="M380 86 C 380 120, 330 130, 320 146" fill="none" stroke="#5d6472" stroke-width="1.4" marker-end="url(#mMut)"/>
+        <path d="M230 86 C 230 116, 250 130, 262 146" fill="none" stroke="#5d6472" stroke-width="1.4" marker-end="url(#mMut)"/>
+        <text x="230" y="240" font-size="12.5" fill="#5d6472">最後一步通常很麻煩，下一張有捷徑</text>
+      </g>
+    </svg>
+    <div class="cap">slide 38–41 的步驟</div>
+  </div>
+</section>
+
+<section class="slide" id="s12" data-part="Part 2">
+  <span class="slide-no">12</span>
+  <div class="text">
+    <div class="kicker">Part 2 · §2.5</div>
+    <h2>乘上 ẋ</h2>
+    <p>想要 \(v(x)\) 時，回到 \(\frac{m}{f(\dot x)}d\dot x = dt\)，兩邊<b>乘上 \(\dot x\)</b>。右邊 \(\dot x\,dt = dx\)，時間就消失了：</p>
+    <div class="eq">\[ \int\frac{m\dot x}{f(\dot x)}\,d\dot x = \int\dot x\,dt = x + C \;\Rightarrow\; v(x) \]</div>
+    <p>手寫的提醒：左邊要積得出來，積出的結果是 \(\dot x\) 的函數。講義接著複習要用到的積分：\(\int dx/x = \ln x\)、指數與對數，以及分部積分</p>
+    <div class="eq">\[ \int u\,dv = uv - \int v\,du \]</div>
+    <p>例如 \(\int xe^x\,dx = xe^x - e^x + C\)。之後的指數阻力（第 17 張）就靠它。</p>
+    <p class="note"><span class="tag">補充</span>\(m\dot x\,d\dot x = d(\frac12m\dot x^2)\)，而 \(F\dot x\,dt = F\,dx\) 是功。所以「乘 \(\dot x\)」就是第 27 張功能定理的一維版本：講義在這裡把它當積分技巧介紹，到 slide 125 才用能量的語言重講。</p>
+    <div class="src">講義 Lecture 2，slide 42–45</div>
+  </div>
+  <div class="fig">
+    <svg viewBox="0 0 460 250" role="img" aria-label="兩條路線：經過 t，或直接得到 v(x)">
+      <g font-size="13" fill="#1f2430" text-anchor="middle">
+        <rect x="20" y="96" width="120" height="56" rx="9" fill="#f3f0e9"/><text x="80" y="120" font-weight="700">m dẋ / f(ẋ)</text><text x="80" y="140" font-size="12" fill="#5d6472">= dt</text>
+        <rect x="320" y="96" width="120" height="56" rx="9" fill="#e6efe9" stroke="#1f6f5c" stroke-width="2"/><text x="380" y="128" font-weight="700">v(x)</text>
+        <path d="M80 96 C 110 30, 300 30, 360 92" fill="none" stroke="#b9b4a8" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#mMut)"/>
+        <text x="230" y="40" font-size="12" fill="#5d6472">先求 v(t)、x(t)，再消去 t</text>
+        <line x1="140" y1="124" x2="314" y2="124" stroke="#1f6f5c" stroke-width="2.4" marker-end="url(#mAcc)"/>
+        <text x="228" y="114" font-size="12.5" fill="#1f6f5c" font-weight="700">兩邊乘 ẋ，ẋ dt = dx</text>
+        <text x="228" y="176" font-size="12" fill="#6b5bb5">補充：左邊 = d(½mẋ²)，右邊 = F dx</text>
+        <text x="228" y="196" font-size="12" fill="#6b5bb5">→ 動能的變化 = 功</text>
+      </g>
+    </svg>
+    <div class="cap">直接從 \(d\dot x\) 走到 \(dx\)，跳過時間</div>
+  </div>
+</section>
+
+<!-- ================= Part 3 ================= -->
+<div class="part">Part 3　§2.6 一維運動：斜面、摩擦與阻力</div>
+
+<section class="slide" id="s13" data-part="Part 3">
+  <span class="slide-no">13</span>
+  <div class="text">
+    <div class="kicker">Part 3 · §2.6</div>
+    <h2>斜面：聰明選軸</h2>
+    <p>講義的第一步：“First, set up a coordinate system WISELY”（slide 46），聰明地建立座標系。光滑斜面上的木塊，取 \(x\) 沿斜面向下（運動方向）、\(y\) 垂直斜面：</p>
+    <div class="eq">\[ mg\sin\theta = m\ddot x, \qquad N = mg\cos\theta \]</div>
+    <p>\(y\) 方向沒有運動，只給出正向力；\(x\) 方向是常數力，照第 11 張的步驟積分：</p>
+    <div class="eq">\[ v(t) = g\sin\theta\,t, \qquad x(t) = \frac12g\sin\theta\,t^2 \]</div>
+    <p>想知道滑下一段距離後的速度，用第 12 張的乘 \(\dot x\)，直接得到</p>
+    <div class="eq">\[ \dot x = \sqrt{2g\sin\theta\,x} \]</div>
+    <p class="note"><span class="tag">補充</span>講義沒有代數字。\(\theta = 30^\circ\) 時 \(\ddot x = g/2\)，滑下 \(x_0\) 後 \(\dot x = \sqrt{gx_0}\)。</p>
+    <div class="ex"><b>順帶</b>：講義的 Example 2.1。</div>
+    <div class="src">講義 Lecture 2，slide 46–51</div>
+  </div>
+  <div class="fig">
+    <svg viewBox="0 0 460 290" role="img" aria-label="斜面上的木塊與沿斜面的座標軸">
+      <polygon points="30,250 420,250 30,40" fill="#f3f0e9" stroke="#1f2430" stroke-width="2"/>
+      <path d="M368 250 A52 52 0 0 1 374 225" fill="none" stroke="#1f2430" stroke-width="1.4"/>
+      <text x="342" y="244" font-size="15" fill="#1f2430">θ</text>
+      <g transform="translate(170,115) rotate(28.3)">
+        <rect x="-30" y="-44" width="60" height="44" fill="#e6efe9" stroke="#1f6f5c" stroke-width="2"/>
+        <line x1="0" y1="-44" x2="0" y2="-100" stroke="#2d7dd2" stroke-width="2.6" marker-end="url(#mC2)"/>
+      </g>
+      <text x="226" y="30" font-size="14" fill="#2d7dd2">N</text>
+      <line x1="180" y1="96" x2="180" y2="194" stroke="#d9542b" stroke-width="2.6" marker-end="url(#mC1)"/>
+      <text x="188" y="202" font-size="14" fill="#d9542b">mg</text>
+      <line x1="180" y1="96" x2="222" y2="118" stroke="#d9542b" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#mC1)"/>
+      <text x="228" y="128" font-size="13" fill="#d9542b">mg sin θ</text>
+      <g transform="translate(330,64) rotate(28.3)">
+        <line x1="0" y1="0" x2="58" y2="0" stroke="#1f6f5c" stroke-width="2" marker-end="url(#mAcc)"/>
+        <line x1="0" y1="0" x2="0" y2="-50" stroke="#1f6f5c" stroke-width="2" marker-end="url(#mAcc)"/>
+      </g>
+      <text x="386" y="104" font-size="15" fill="#1f6f5c" font-weight="700">x</text>
+      <text x="358" y="16" font-size="15" fill="#1f6f5c" font-weight="700">y</text>
+      <text x="300" y="150" font-size="12.5" fill="#1f6f5c">x 沿斜面向下</text>
+      <text x="300" y="170" font-size="12.5" fill="#1f6f5c">y 垂直斜面</text>
+      <text x="230" y="282" text-anchor="middle" font-size="12.5" fill="#5d6472">軸沿斜面選，兩個方向各只有一條簡單的方程</text>
+    </svg>
+    <div class="cap">依 slide 46 的圖重畫</div>
+  </div>
+</section>
+
+<section class="slide" id="s14" data-part="Part 3">
+  <span class="slide-no">14</span>
+  <div class="text">
+    <div class="kicker">Part 3 · §2.6</div>
+    <h2>摩擦</h2>
+    <p>粗糙斜面上，摩擦力沿斜面向上。<b>靜摩擦</b>最大只能到 \(\mu_sN = \mu_smg\cos\theta\)；重力的下滑分量一超過它，木塊就開始滑：</p>
+    <div class="eq">\[ mg\sin\theta - \mu_smg\cos\theta \geq 0 \quad\Longrightarrow\quad \tan\theta_c = \mu_s \]</div>
+    <p>開始滑動之後換成<b>動摩擦</b> \(\mu_kmg\cos\theta\)，沿斜面的加速度是</p>
+    <div class="eq">\[ \ddot x = g(\sin\theta - \mu_k\cos\theta) \]</div>
+    <p>講義的數字是 \(\mu_s = 0.4\)、\(\mu_k = 0.3\)，在 \(\theta = 30^\circ\) 求加速度。</p>
+    <p class="note"><span class="tag">補充</span>代入：\(\theta_c = \tan^{-1}0.4 \approx 21.8^\circ\)；\(30^\circ\) 時 \(\ddot x \approx 0.24g \approx 2.4\) m/s²。</p>
+    <div class="ex"><b>順帶</b>：講義的 Example 2.2、2.3。</div>
+    <div class="src">講義 Lecture 2，slide 52–53</div>
+  </div>
+  <div class="fig">
+    <canvas id="cFric" width="440" height="300" aria-label="拖動斜面角度，比較下滑分力與最大靜摩擦"></canvas>
+    <div class="ctl"><label>斜面角度 θ <input type="range" id="frA" min="0" max="45" step="0.5" value="15"><output id="frAv"></output></label></div>
+    <div class="readout" id="frOut"></div>
+    <div class="cap">紅條：下滑分力 \(mg\sin\theta\)；藍條：最大靜摩擦 \(\mu_smg\cos\theta\)。紅條較長時木塊開始滑</div>
+  </div>
+</section>
+
+<section class="slide" id="s15" data-part="Part 3">
+  <span class="slide-no">15</span>
+  <div class="text">
+    <div class="kicker">Part 3 · §2.6</div>
+    <h2>線性阻力：水平</h2>
+    <p>接下來力隨速度改變。在水平面上滑動、阻力與速度成正比：</p>
+    <div class="eq">\[ F = -km\dot x \]</div>
+    <p>講者手寫：加負號，因為阻力與運動方向相反。分離變數積分兩次（\(\dot x(0) = v_0\)、\(x(0) = 0\)）：</p>
+    <div class="eq">\[ v = v_0e^{-kt}, \qquad x = \frac{v_0}{k}(1 - e^{-kt}) \]</div>
+    <p>改用乘 \(\dot x\)，直接得到速度與位置的關係：</p>
+    <div class="eq">\[ v = v_0 - kx \]</div>
+    <p>講義把質量提出來寫成 \(km\dot x\)，所以方程除以 \(m\) 後只剩 \(k\)，這裡 \(k\) 的單位是 1/s。</p>
+    <p class="note"><span class="tag">補充</span>\(v_0e^{-kt}\) 永遠不會變成零，物體理論上停不下來；但 \(t \to \infty\) 時 \(x \to v_0/k\)，總共只走 \(v_0/k\)，也就是 \(v = v_0 - kx\) 等於零的位置。</p>
+    <div class="ex"><b>順帶</b>：講義的 Example 2.4。</div>
+    <div class="src">講義 Lecture 2，slide 54–56</div>
+  </div>
+  <div class="fig">
+    <canvas id="cDragT" width="440" height="180" aria-label="線性阻力下速度隨時間指數遞減"></canvas>
+    <canvas id="cDragX" width="440" height="180" aria-label="線性阻力下速度隨位置線性遞減"></canvas>
+    <div class="cap">同一個運動的兩種畫法：對時間是指數衰減（永遠到不了零），對位置是直線（在 \(v_0/k\) 停住）</div>
+  </div>
+</section>
+
+<section class="slide" id="s16" data-part="Part 3">
+  <span class="slide-no">16</span>
+  <div class="text">
+    <div class="kicker">Part 3 · §2.6</div>
+    <h2>終端速度</h2>
+    <p>鉛直運動，\(z\) 軸向上、地面 \(z = 0\)，初速 \(v_0\)。阻力 \(-km\dot z\) 加上重力：</p>
+    <div class="eq">\[ -km\dot z - mg = m\ddot z \]</div>
+    <div class="eq">\[ \dot z = -\frac gk + \frac{kv_0 + g}{k}e^{-kt} \]</div>
+    <p>指數項隨時間消失，不管一開始往上丟還是往下丟、丟得多快，速度都趨向同一個值 \(-g/k\)：<b>終端速度</b>（terminal velocity），負號表示向下。再積分一次就得到高度 \(z(t)\)。</p>
+    <p class="note"><span class="tag">補充</span>不必解方程也能寫出終端速度：終端時加速度為零，阻力等於重力，\(kmv = mg\)，\(v_t = g/k\)。</p>
+    <div class="ex"><b>順帶</b>：講義的 Example 2.5。</div>
+    <div class="src">講義 Lecture 2，slide 57–60</div>
+  </div>
+  <div class="fig">
+    <canvas id="cTerm" width="440" height="290" aria-label="拖動 k 與初速，看速度收斂到終端速度"></canvas>
+    <div class="ctl">
+      <label>k <input type="range" id="tmK" min="0.2" max="2" step="0.05" value="0.5"><output id="tmKv"></output></label>
+      <label>v₀ <input type="range" id="tmV" min="-30" max="30" step="1" value="15"><output id="tmVv"></output></label>
+    </div>
+    <div class="readout" id="tmOut"></div>
+    <div class="cap">實線：\(\dot z(t)\)；虛線：終端速度 \(-g/k\)；淡色線是其他初速，全部收斂到同一條虛線（\(g = 9.8\) m/s²）</div>
+  </div>
+</section>
+
+<section class="slide" id="s17" data-part="Part 3">
+  <span class="slide-no">17</span>
+  <div class="text">
+    <div class="kicker">Part 3 · §2.6</div>
+    <h2>平方與指數阻力</h2>
+    <p><b>阻力與 \(v^2\) 成正比的落體</b>：\(z\) 向下為正，從 \(v_0\) 加速到 \(v_1\) 落下多遠？問的是距離，所以乘 \(\dot z\)：</p>
+    <div class="eq">\[ mg - km\dot z^2 = m\ddot z, \qquad dz = \frac12\frac{d\dot z^2}{g - k\dot z^2} \]</div>
+    <div class="eq">\[ s = \frac{1}{2k}\ln\frac{g - kv_0^2}{g - kv_1^2} \]</div>
+    <p><b>指數型阻力的汽艇</b>：\(F = -\alpha e^{\beta v}\)。分離變數得 \(v(t)\)，令 \(v = 0\) 得停下的時間：</p>
+    <div class="eq">\[ t_\text{end} = \frac{m}{\alpha\beta}(1 - e^{-\beta v_0}) \]</div>
+    <p>停下的距離講義用乘 \(\dot x\) 求 \(x(v)\)，搭配第 12 張的分部積分。</p>
+    <p class="note"><span class="tag">補充</span>線性阻力要無限久才停，指數阻力卻在有限時間停下：\(v \to 0\) 時線性阻力也趨近零，指數阻力仍有 \(\alpha\)。</p>
+    <div class="ex"><b>順帶</b>：講義完整解過的課本 Problem 2-11、2-39。</div>
+    <div class="src">講義 Lecture 2，slide 61–68</div>
+  </div>
+  <div class="fig">
+    <table class="mini">
+      <tr><th>阻力</th><th>情況</th><th>結果</th></tr>
+      <tr><td>\(-km\dot x\)</td><td>水平</td><td>\(v = v_0e^{-kt}\)，永遠不停，只走 \(v_0/k\)</td></tr>
+      <tr><td>\(-km\dot z\)</td><td>鉛直</td><td>終端速度 \(-g/k\)</td></tr>
+      <tr><td>\(-km\dot z^2\)</td><td>落體</td><td>距離 \(\frac{1}{2k}\ln\frac{g - kv_0^2}{g - kv_1^2}\)；終端速率 \(\sqrt{g/k}\)</td></tr>
+      <tr><td>\(-\alpha e^{\beta v}\)</td><td>水平</td><td>有限時間 \(t_\text{end}\) 停下</td></tr>
+    </table>
+    <div class="cap">同一套步驟：分離變數，或乘 \(\dot x\) 換成對位置積分</div>
+    <div class="cap"><span class="tag">補充</span>線性情形的 \(k\) 單位是 1/s，平方情形是 1/m</div>
+  </div>
+</section>
+
+<section class="slide" id="s18" data-part="Part 3">
+  <span class="slide-no">18</span>
+  <div class="text">
+    <div class="kicker">Part 3 · §2.6</div>
+    <h2>由運動反求力</h2>
+    <p>反過來：已知速度怎麼隨位置變，求力。力只和位置有關時，乘 \(\dot x\) 得 \(F(x)\,dx = \frac12m\,d\dot x^2\)，也就是</p>
+    <div class="eq">\[ F(x) = \frac12m\frac{d\dot x^2}{dx} \]</div>
+    <ul>
+      <li>\(v = \alpha/x\)：\(\dot x^2 = \alpha^2/x^2\)，微分後 \(F = -m\alpha^2/x^3\)。</li>
+      <li>\(v = \alpha x^{-n}\)：\(F(x) = -mn\alpha^2x^{-2n-1}\)。</li>
+    </ul>
+    <p>第二題再求 \(x(t)\)：分離變數得 \(\frac{x^{n+1}}{n+1} = \alpha t\)。</p>
+    <p class="note warn">⚠️ slide 72 把 \(x(t)\) 寫成 \([(n+1)\alpha t]^{-(n+1)}\)。由上一行應為 \(x = [(n+1)\alpha t]^{1/(n+1)}\)，指數是 \(1/(n+1)\)。slide 73 的 \(F(t)\) 指數 \(-(2n+1)/(n+1)\) 是用正確的 \(x(t)\) 算的，不受影響。</p>
+    <div class="ex"><b>順帶</b>：講義完整解過的課本 Problem 2-37、2-38。</div>
+    <div class="src">講義 Lecture 2，slide 69–73</div>
+  </div>
+  <div class="fig">
+    <div class="formula-card">
+      <div class="eq">\[ v(x) \;\longrightarrow\; \dot x^2(x) \;\longrightarrow\; F(x) = \frac12m\frac{d\dot x^2}{dx} \]</div>
+      <div class="step">這和第 12 張是同一招，方向相反：那裡由 \(F\) 積出 \(v(x)\)，這裡由 \(v(x)\) 微分得 \(F\)。</div>
+      <div class="step">兩個例子的力都是負的：\(v\) 隨 \(x\) 變小，物體在減速，力指向 \(-x\)。</div>
+      <div class="step">第 10 張的 ⚠️ 說 \(F(x)\) 一類可以積；這兩題就是例子。</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= Part 4 ================= -->
+<div class="part">Part 4　§2.7 二維運動與拋射體</div>
+
+<section class="slide" id="s19" data-part="Part 4">
+  <span class="slide-no">19</span>
+  <div class="text">
+    <div class="kicker">Part 4 · §2.7</div>
+    <h2>分量各自獨立</h2>
+    <p>直線運動的 \(v = \Delta r/\Delta t\) 推廣成向量 \(\mathbf v = \Delta\mathbf r/\Delta t\)。直角座標中任何向量都能拆成沿各軸的分量：</p>
+    <div class="eq">\[ \mathbf{r} = r_x\hat{\mathbf{x}} + r_y\hat{\mathbf{y}} + r_z\hat{\mathbf{z}} \]</div>
+    <p>於是 \(v_x = \Delta r_x/\Delta t\)：某方向的速度分量，就是該方向位置的變化率；加速度同理。所以可以沿每個互相垂直的軸<b>分開分析</b>，二維問題化成兩個一維問題。</p>
+    <p>講義用頻閃照片說明：一顆球自由落下、一顆同時被水平拋出，兩顆球在每一個瞬間的高度都一樣。</p>
+    <p class="note">“Components of the motion in two perpendicular directions are independent.”（slide 78）<br>兩個互相垂直方向上的運動分量彼此獨立。</p>
+    <div class="src">講義 Lecture 2，slide 74–78</div>
+  </div>
+  <div class="fig">
+    <canvas id="cStrobe" width="440" height="300" aria-label="自由落體與水平拋出的頻閃示意"></canvas>
+    <div class="cap">每隔相同時間記一次位置：兩顆球的高度始終相同，右邊那顆只是多了等速的水平運動（示意圖）</div>
+  </div>
+</section>
+
+<section class="slide" id="s20" data-part="Part 4">
+  <span class="slide-no">20</span>
+  <div class="text">
+    <div class="kicker">Part 4 · §2.7</div>
+    <h2>拋射體</h2>
+    <p>初速 \(v_0\)、仰角 \(\theta\)，沒有阻力。\(x\) 方向不受力，是等速運動；\(y\) 方向只有重力 \(-mg = m\ddot y\)：</p>
+    <div class="eq">\[ x = v_0\cos\theta\,t, \qquad y = v_0\sin\theta\,t - \frac12gt^2 \]</div>
+    <p>令 \(y = 0\) 得飛行時間 \(2v_0\sin\theta/g\)，代回 \(x\) 得射程；\(dR/d\theta = 0\) 給出最遠的角度：</p>
+    <div class="eq">\[ R = \frac{v_0^2\sin2\theta}{g}, \qquad R_\text{max} \text{ 在 } \theta = 45^\circ \]</div>
+    <p>講義在這裡也指出課本位移公式 \(r = \sqrt{x^2 + y^2}\) 那一行有印刷錯誤。</p>
+    <p class="note"><span class="tag">補充</span>\(\sin2\theta\) 對 45° 對稱，所以 \(\theta\) 與 \(90^\circ - \theta\) 的射程相同：30° 和 60° 落在同一點，只是高低不同。</p>
+    <div class="ex"><b>順帶</b>：講義的 Example 2.6。</div>
+    <div class="src">講義 Lecture 2，slide 79–84</div>
+  </div>
+  <div class="fig">
+    <canvas id="cRange" width="440" height="290" aria-label="射程對仰角的曲線"></canvas>
+    <div class="cap">\(R(\theta)\) 以 \(v_0^2/g\) 為單位：45° 最高，互補角的射程相同</div>
+  </div>
+</section>
+
+<section class="slide" id="s21" data-part="Part 4">
+  <span class="slide-no">21</span>
+  <div class="text">
+    <div class="kicker">Part 4 · §2.7</div>
+    <h2>加上線性阻力</h2>
+    <p>阻力 \(-km\mathbf v\) 的兩個分量各自只含自己方向的速度，所以 \(x\) 是第 15 張的水平問題、\(y\) 是第 16 張的鉛直問題：</p>
+    <div class="eq">\[ x = \frac{v_0\cos\theta}{k}(1 - e^{-kt}), \qquad y = -\frac{gt}{k} + \frac{kv_0\sin\theta + g}{k^2}(1 - e^{-kt}) \]</div>
+    <p>軌跡寫得出來，射程卻卡住：要解 \(y(T) = 0\)，方程同時含 \(T\) 與 \(e^{-kT}\)，沒有封閉解。講義在這裡畫了一個小人說 “Unsolvable”。</p>
+    <p class="note"><span class="tag">補充</span>這是超越方程，只能數值求根或在 \(k\) 小時展開近似；右圖的射程是數值解出來的。另外 \(t \to \infty\) 時 \(x \to v_0\cos\theta/k\)，有阻力時水平距離永遠超不過這個值；最遠的角度也會小於 45°。</p>
+    <div class="ex"><b>順帶</b>：講義的 Example 2.7。</div>
+    <div class="src">講義 Lecture 2，slide 85–89</div>
+  </div>
+  <div class="fig">
+    <canvas id="cProj" width="440" height="290" aria-label="拖動仰角與 k，比較有無阻力的軌跡"></canvas>
+    <div class="ctl">
+      <label>θ <input type="range" id="pjA" min="10" max="80" step="1" value="45"><output id="pjAv"></output></label>
+      <label>k <input type="range" id="pjK" min="0" max="1" step="0.02" value="0.3"><output id="pjKv"></output></label>
+    </div>
+    <div class="readout" id="pjOut"></div>
+    <div class="cap">灰色虛線：沒有阻力；橘色：線性阻力；紫色直線是水平距離的上限 \(v_0\cos\theta/k\)（\(v_0 = 20\) m/s）</div>
+  </div>
+</section>
+
+<section class="slide" id="s22" data-part="Part 4">
+  <span class="slide-no">22</span>
+  <div class="text">
+    <div class="kicker">Part 4 · §2.7</div>
+    <h2>上升與下降</h2>
+    <p>重力永遠向下，阻力卻跟著運動方向反向：上升時向下，下降時向上。</p>
+    <ul>
+      <li><b>阻力與 \(\dot y\) 成正比</b>：下降時用向下的座標寫，換回 \(y\) 之後和上升的方程一模一樣，反向已經自動包含在方程裡。</li>
+      <li><b>阻力與 \(\dot y^2\) 成正比</b>：\(\dot y^2\) 不分正負，換回 \(y\) 後兩條方程不同，必須分開解。</li>
+    </ul>
+    <p>平方阻力的上拋：上升段求最高點，下降段求速度，再把兩段接起來：</p>
+    <div class="eq">\[ x_\text{max} = \frac{1}{2k}\ln\frac{g + kv_0^2}{g}, \qquad v_t = \sqrt{\frac gk}, \qquad v_\text{回到原點} = \frac{v_tv_0}{\sqrt{v_t^2 + v_0^2}} \]</div>
+    <p class="note"><span class="tag">補充</span>回來的速率一定小於 \(v_0\)：阻力在上下兩段都做負功（第 27 張的功能定理）。\(v_0 \ll v_t\) 時幾乎回到 \(v_0\)；\(v_0 \gg v_t\) 時趨近 \(v_t\)。</p>
+    <div class="ex"><b>順帶</b>：講義完整解過的課本 Problem 2-12。</div>
+    <div class="src">講義 Lecture 2，slide 90–99</div>
+  </div>
+  <div class="fig">
+    <div class="formula-card">
+      <table class="mini nowrap">
+        <tr><th></th><th>上升</th><th>下降（換回 \(y\)）</th></tr>
+        <tr><td>\(\propto\dot y\)</td><td>\(-km\dot y - mg = m\ddot y\)</td><td>\(km\dot y + mg = -m\ddot y\) <span class="ok">相同</span></td></tr>
+        <tr><td>\(\propto\dot y^2\)</td><td>\(-km\dot y^2 - mg = m\ddot y\)</td><td>\(-km\dot y^2 + mg = -m\ddot y\) <span class="pos">不同</span></td></tr>
+      </table>
+    </div>
+    <canvas id="cBack" width="440" height="220" aria-label="回到原點的速率對初速的曲線"></canvas>
+    <div class="cap"><span class="tag">補充</span>回程速率與初速的比，對 \(v_0/v_t\) 作圖：初速越大，損失的比例越多</div>
+  </div>
+</section>
+
+<!-- ================= Part 5 ================= -->
+<div class="part">Part 5　§2.8 阿特午機</div>
+
+<section class="slide" id="s23" data-part="Part 5">
+  <span class="slide-no">23</span>
+  <div class="text">
+    <div class="kicker">Part 5 · §2.8</div>
+    <h2>電梯裡的阿特午機</h2>
+    <p>兩個方塊掛在滑輪兩側，\(x_1\)、\(x_2\) 從滑輪中心向下量，張力 \(T\)。兩條運動方程有三個未知數，第三條是<b>繩長不變</b>：\(\ddot x_1 = -\ddot x_2\)。</p>
+    <p>現在滑輪裝在以 \(\alpha\) 向下加速的電梯裡。講者先問：電梯是慣性系嗎？手寫的回答：觀察者應該站在慣性系，不是在電梯裡。地面上看，方塊的加速度是 \(\ddot x_i + \alpha\)：</p>
+    <div class="eq">\[ m_1g - T = m_1(\ddot x_1 + \alpha), \qquad m_2g - T = m_2(\ddot x_2 + \alpha) \]</div>
+    <div class="eq">\[ \ddot x_1 = -\ddot x_2 = \frac{(m_1 - m_2)(g - \alpha)}{m_1 + m_2}, \qquad T = \frac{2m_1m_2(g - \alpha)}{m_1 + m_2} \]</div>
+    <p>\(\alpha = 0\) 就是滑輪固定的情形；整體看起來是把 \(g\) 換成 \(g - \alpha\)。</p>
+    <p class="note"><span class="tag">補充</span>\(\alpha = g\)（電梯自由落下）時張力為零、方塊相對電梯不動，就是「失重」。</p>
+    <div class="ex"><b>順帶</b>：講義的 Example 2.9。</div>
+    <div class="src">講義 Lecture 2，slide 100–106</div>
+  </div>
+  <div class="fig">
+    <canvas id="cAtw" width="440" height="300" aria-label="拖動質量與電梯加速度，看方塊加速度與張力"></canvas>
+    <div class="ctl">
+      <label>m₁ <input type="range" id="atM1" min="0.5" max="5" step="0.1" value="3"><output id="atM1v"></output></label>
+      <label>m₂ <input type="range" id="atM2" min="0.5" max="5" step="0.1" value="2"><output id="atM2v"></output></label>
+    </div>
+    <div class="ctl">
+      <label>電梯向下加速 α <input type="range" id="atA" min="0" max="9.8" step="0.1" value="0"><output id="atAv"></output></label>
+      <button id="atGo">放開</button>
+    </div>
+    <div class="readout" id="atOut"></div>
+    <div class="cap">箭頭是方塊相對電梯的加速度；拉到 \(\alpha = 9.8\) m/s² 看看張力（\(g = 9.8\) m/s²，kg）</div>
+  </div>
+</section>
+
+<!-- ================= Part 6 ================= -->
+<div class="part">Part 6　§2.9 守恆律：線動量與角動量</div>
+
+<section class="slide" id="s24" data-part="Part 6">
+  <span class="slide-no">24</span>
+  <div class="text">
+    <div class="kicker">Part 6 · §2.9</div>
+    <h2>守恆的意思</h2>
+    <p>某個量 \(Q\) 不隨時間改變，\(dQ/dt = 0\)，就說它<b>守恆</b>。三大守恆律是線動量、角動量、能量：\(d\mathbf p/dt = 0\)、\(d\mathbf L/dt = 0\)、\(dE/dt = 0\)。</p>
+    <p>線動量的版本可以只看<b>一個方向</b>。取一個固定的單位向量 \(\hat{\mathbf s}\)，它不隨時間變，所以</p>
+    <div class="eq">\[ F_s = \frac{dp_s}{dt}, \qquad F_s = 0 \Rightarrow p_s = \text{const.} \]</div>
+    <p>講者手寫的敘述：某方向的合力為零，該方向的動量分量就守恆。例如拋射體的水平方向不受力，水平動量守恆，鉛直方向則不守恆。</p>
+    <p class="note"><span class="tag">補充</span>講義用牛頓定律推這三個守恆律，沒有提到對稱。書外的 Noether 定理說，每一個連續對稱對應一個守恆量：空間平移 ↔ 動量、旋轉 ↔ 角動量、時間平移 ↔ 能量。這是第 5 張「對稱性」的伏筆。</p>
+    <div class="src">講義 Lecture 2，slide 107–110</div>
+  </div>
+  <div class="fig">
+    <table class="mini">
+      <tr><th>守恆量</th><th>條件</th><th>本講</th><th><span class="tag">補充</span>對應的對稱</th></tr>
+      <tr><td>線動量 \(\mathbf p\)</td><td>合力為零（可只看一個方向）</td><td>第 24 張</td><td>空間平移</td></tr>
+      <tr><td>角動量 \(\mathbf L\)</td><td>力矩為零</td><td>第 25–26 張</td><td>旋轉</td></tr>
+      <tr><td>力學能 \(E\)</td><td>只有保守力</td><td>第 27–32 張</td><td>時間平移</td></tr>
+    </table>
+    <div class="cap">三個守恆律都只是把 \(F = \dot p\) 換個方式寫，各有自己的成立條件</div>
+  </div>
+</section>
+
+<section class="slide" id="s25" data-part="Part 6">
+  <span class="slide-no">25</span>
+  <div class="text">
+    <div class="kicker">Part 6 · §2.9</div>
+    <h2>角動量</h2>
+    <p>用 \(\mathbf r\) 去叉乘第二定律。\(\frac{d}{dt}(\mathbf r\times\mathbf p)\) 展開後多出 \(\dot{\mathbf r}\times m\dot{\mathbf r}\)，向量和自己的外積是零，所以定義</p>
+    <div class="eq">\[ \mathbf{L} \equiv \mathbf{r}\times\mathbf{p}, \qquad \mathbf{N} \equiv \mathbf{r}\times\mathbf{F}, \qquad \mathbf{N} = \dot{\mathbf{L}} \]</div>
+    <p>\(\mathbf L\) 是對原點 O 的<b>角動量</b>（angular momentum），\(\mathbf N\) 是<b>力矩</b>（torque）。不受力矩時角動量守恆：</p>
+    <div class="eq">\[ \mathbf{N} = 0 \Rightarrow \mathbf{L} = \text{const.} \]</div>
+    <p>講義的例子：太陽對地球的重力沿著兩者的連線，\(\mathbf r\) 和 \(\mathbf F\) 共線，力矩 \(|\mathbf r||\mathbf F|\sin\theta = 0\)，所以地球繞太陽的角動量守恆。</p>
+    <p class="note"><span class="tag">補充</span>力不為零，力矩卻可以是零：角動量守恆和動量守恆的條件不同。地球的動量一直在變（方向在轉），角動量卻不變。</p>
+    <div class="src">講義 Lecture 2，slide 111–114</div>
+  </div>
+  <div class="fig">
+    <svg viewBox="0 0 460 290" role="img" aria-label="地球繞太陽，位置向量與重力共線">
+      <ellipse cx="230" cy="145" rx="180" ry="110" fill="none" stroke="#b9b4a8" stroke-width="1.4" stroke-dasharray="5 4"/>
+      <circle cx="230" cy="145" r="24" fill="#f2c14e" stroke="#b7791f" stroke-width="2"/>
+      <text x="230" y="150" text-anchor="middle" font-size="13" font-weight="700" fill="#1f2430">太陽</text>
+      <circle cx="360" cy="69" r="11" fill="#2d7dd2"/>
+      <text x="376" y="62" font-size="13" fill="#2d7dd2" font-weight="700">地球</text>
+      <line x1="252" y1="132" x2="346" y2="77" stroke="#1f2430" stroke-width="2" marker-end="url(#mInk)"/>
+      <text x="292" y="92" font-size="15" fill="#1f2430" font-weight="700">r</text>
+      <line x1="352" y1="82" x2="306" y2="109" stroke="#d9542b" stroke-width="3.2" marker-end="url(#mC1)"/>
+      <text x="318" y="124" font-size="15" fill="#d9542b" font-weight="700">F</text>
+      <line x1="364" y1="58" x2="320" y2="28" stroke="#1f6f5c" stroke-width="2.4" marker-end="url(#mAcc)"/>
+      <text x="300" y="30" font-size="15" fill="#1f6f5c" font-weight="700">v</text>
+      <text x="230" y="276" text-anchor="middle" font-size="12.5" fill="#5d6472">r 與 F 共線（夾角 180°），所以 N = r × F = 0</text>
+    </svg>
+    <div class="cap">重力指向太陽，對太陽的力矩為零；\(\mathbf L\) 守恆（示意，不按比例）</div>
+  </div>
+</section>
+
+<section class="slide" id="s26" data-part="Part 6">
+  <span class="slide-no">26</span>
+  <div class="text">
+    <div class="kicker">Part 6 · §2.9</div>
+    <h2>轉動慣量</h2>
+    <p>剛體繞固定軸轉動，每一小塊的速度是 \(\mathbf v_i = \boldsymbol\omega\times\mathbf r_i\)。把 \(\mathbf L = \sum m_i(\mathbf r_i\times\mathbf v_i)\) 用向量三重積展開，\(\mathbf r_i\) 取成垂直轉軸的向量，得到</p>
+    <div class="eq">\[ L = I\omega, \qquad I \equiv \sum_i m_ir_i^2, \qquad N = I\ddot\theta \]</div>
+    <p>\(I\) 是<b>轉動慣量</b>（moment of inertia），在轉動裡扮演質量的角色。講義把線量與角量排成一張對照表（右）。</p>
+    <p>講義的例子：老鼠垂直跳上轉動中吊扇的葉片邊緣。跳上去不改變風扇的角動量，但系統的轉動慣量從 \(I_0\) 變成 \(I_0 + mR^2\)：</p>
+    <div class="eq">\[ \frac{\omega}{\omega_0} = \frac{I_0}{I_0 + mR^2} \]</div>
+    <p class="note"><span class="tag">補充</span>\(r^2\) 讓離軸越遠的質量貢獻越大：同一隻老鼠落在葉片邊緣，比落在中心讓風扇慢得多。</p>
+    <div class="ex"><b>順帶</b>：講義的 Example 2.11。</div>
+    <div class="src">講義 Lecture 2，slide 115–118</div>
+  </div>
+  <div class="fig">
+    <table class="mini">
+      <tr><th>線量</th><th>角量</th></tr>
+      <tr><td>力 \(F\)</td><td>力矩 \(N = r\times F\)</td></tr>
+      <tr><td>質量 \(m\)</td><td>轉動慣量 \(I \equiv \sum m_ir_i^2\)</td></tr>
+      <tr><td>\(p = m\dot x\)</td><td>\(L = I\dot\theta\)</td></tr>
+      <tr><td>\(F = m\ddot x\)</td><td>\(N = I\ddot\theta\)</td></tr>
+      <tr><td>\(F = \dot p\)</td><td>\(N = \dot L\)</td></tr>
+    </table>
+    <div class="cap">依 slide 117 整理：每一條線量的式子都有角量的版本</div>
+  </div>
+</section>
+
+<!-- ================= Part 7 ================= -->
+<div class="part">Part 7　§2.10–2.12 功、保守力與力學能守恆</div>
+
+<section class="slide" id="s27" data-part="Part 7">
+  <span class="slide-no">27</span>
+  <div class="text">
+    <div class="kicker">Part 7 · §2.10</div>
+    <h2>功與功能定理</h2>
+    <p>能量守恆是目前所知所有現象都遵守的定律，但<b>本課的能量守恆專指力學能</b>（動能加位能）。足球在地上滾一段就停，動能被摩擦變成熱，力學能不守恆。</p>
+    <p>推重物推得越遠、越用力，做的功越多，所以功（work）定義成</p>
+    <div class="eq">\[ dW \equiv \mathbf{F}\cdot d\mathbf{r}, \qquad W_{12} \equiv \int_1^2\mathbf{F}\cdot d\mathbf{r} \]</div>
+    <p>假設 \(\mathbf F\) 是唯一的力，代入第二定律 \(\mathbf F = m\,d\dot{\mathbf r}/dt\)、\(d\mathbf r = \dot{\mathbf r}\,dt\)，功就是動能 \(T\) 的變化：</p>
+    <div class="eq">\[ dW = \mathbf{F}\cdot d\mathbf{r} = d\left(\frac12m\dot r^2\right) \equiv dT \]</div>
+    <div class="eq">\[ W_{12} = \frac12m\left(\dot r_2^2 - \dot r_1^2\right) = T_2 - T_1 \]</div>
+    <p>這是<b>功能定理</b>（work-energy theorem）：做正功動能增加，做負功動能減少。</p>
+    <p class="note"><span class="tag">補充</span>一維時就是第 12 張的「乘 \(\dot x\)」：講義先把它當積分技巧，這裡才用能量的語言重講。推導只用到第二定律，<b>不需要</b>保守力；摩擦、阻力的功都可以放進去。</p>
+    <div class="src">講義 Lecture 2，slide 119–127</div>
+  </div>
+  <div class="fig">
+    <div class="formula-card">
+      <div class="eq">\[ dW = \mathbf{F}\cdot d\mathbf{r} = m\frac{d\dot{\mathbf{r}}}{dt}\cdot\dot{\mathbf{r}}\,dt \]</div>
+      <div class="step">① 代入第二定律，\(d\mathbf r = \dot{\mathbf r}\,dt\)</div>
+      <div class="eq">\[ = \frac12m\frac{d}{dt}(\dot{\mathbf{r}}\cdot\dot{\mathbf{r}})\,dt \]</div>
+      <div class="step">② 因為 \(\frac{d}{dt}(\dot{\mathbf r}\cdot\dot{\mathbf r}) = 2\frac{d\dot{\mathbf r}}{dt}\cdot\dot{\mathbf r}\)</div>
+      <div class="eq">\[ = d\left(\frac12m\dot r^2\right) \equiv dT \]</div>
+      <div class="step">③ 定義動能 \(T\)；從 1 積到 2 就得到 \(W_{12} = T_2 - T_1\)</div>
+    </div>
+    <div class="cap">slide 125 的推導：力、位移、速度三者用第二定律接起來</div>
+  </div>
+</section>
+
+<section class="slide" id="s28" data-part="Part 7">
+  <span class="slide-no">28</span>
+  <div class="text">
+    <div class="kicker">Part 7 · §2.11</div>
+    <h2>與路徑無關</h2>
+    <p><b>保守力</b>（conservative force）做的功與路徑無關：從 1 到 2 沿哪一條路走，功都一樣。</p>
+    <p><b>重力是保守力</b>：沿任意路徑從 A 到 B，\(\theta(s)\) 是路徑切線與水平的夾角，每一小段的功是 \(-mg\sin\theta(s)\,ds = -mg\,dz\)，加起來只剩高度差：</p>
+    <div class="eq">\[ W_\text{重力} = -mg(z_B - z_A) \]</div>
+    <p><b>摩擦不是保守力</b>：大小固定的動摩擦 \(F_k\) 永遠與運動方向相反，每一段都做負功，\(S\) 是路徑長度：</p>
+    <div class="eq">\[ W_\text{摩擦} = -F_kS \]</div>
+    <p>路徑越長，摩擦做的負功越多。</p>
+    <div class="src">講義 Lecture 2，slide 128–130</div>
+  </div>
+  <div class="fig">
+    <canvas id="cPath" width="440" height="270" aria-label="切換三條路徑，比較重力與摩擦做的功"></canvas>
+    <div class="ctl"><span>路徑：</span><button class="on" data-path="0">直線</button><button data-path="1">先平後下</button><button data-path="2">繞上去再下來</button></div>
+    <div class="readout" id="pathOut"></div>
+    <div class="cap">點沿路徑從 A 走到 B，兩個數字一路累加。取 \(m = 1\) kg、\(g = 9.8\) m/s²、\(F_k = 2\) N</div>
+  </div>
+</section>
+
+<section class="slide" id="s29" data-part="Part 7">
+  <span class="slide-no">29</span>
+  <div class="text">
+    <div class="kicker">Part 7 · §2.11</div>
+    <h2>位能與梯度</h2>
+    <p>保守力的功只與起點、終點有關，所以可以寫成某個函數的差，這個函數 \(U\) 就是<b>位能</b>（potential energy）：</p>
+    <div class="eq">\[ \int_1^2\mathbf{F}\cdot d\mathbf{r} \equiv U_1 - U_2, \qquad \mathbf{F}\cdot d\mathbf{r} = -dU, \qquad \mathbf{F} = -\nabla U \]</div>
+    <p>最後一步用 \(dU = \nabla U\cdot d\mathbf r\)。梯度指向 \(U\) 上升最陡的方向，所以力指向位能<b>下降最陡</b>的方向。再代進旋度，混合偏導數兩兩相消；加上 Stokes 定理，得到三個等價的條件：</p>
+    <div class="eq">\[ \mathbf{F} = -\nabla\phi \;\Leftrightarrow\; \nabla\times\mathbf{F} = 0 \;\Leftrightarrow\; \oint\mathbf{F}\cdot d\mathbf{r} = 0 \]</div>
+    <p class="note warn">⚠️ slide 132 寫 “\(-U(\mathbf r)\) is referred to as potential energy”，位能其實是 \(U\)，\(-\Delta U\) 才是功。</p>
+    <p class="note"><span class="tag">補充</span>電磁學的靜電場是同一套數學：\(\mathbf F = -\nabla U\) 對應 \(\mathbf E = -\nabla V\)，\(U = qV\)。Griffiths 從點電荷的場證明旋度為零，講義則從 \(\mathbf F = -\nabla U\) 反推，方向相反（<a href="../chapter2/index.html#s16">電磁學第 2 章網頁</a>）。</p>
+    <div class="src">講義 Lecture 2，slide 131–138</div>
+  </div>
+  <div class="fig">
+    <canvas id="cGrad" width="440" height="300" aria-label="位能等高線與負梯度箭頭"></canvas>
+    <div class="cap">灰色是 \(U\) 的等高線（碗形，中心最低）；箭頭是 \(-\nabla U\)：處處垂直等高線、指向下坡（示意圖）</div>
+  </div>
+</section>
+
+<section class="slide" id="s30" data-part="Part 7">
+  <span class="slide-no">30</span>
+  <div class="text">
+    <div class="kicker">Part 7 · §2.11</div>
+    <h2>判斷並求位能</h2>
+    <p>講義用兩個沒有編號的例題示範兩步：</p>
+    <ol>
+      <li><b>算旋度</b>：為零才是保守力，不為零就不是，或者找出讓它為零的參數條件。</li>
+      <li><b>對各分量積分再比對</b>：由 \(-\partial U/\partial x = F_x\)，對 \(x\) 積分時「常數」其實是 \(y\)、\(z\) 的任意函數。三個方向各做一次，取每一項各出現一次的聯集。</li>
+    </ol>
+    <p>例如 \(\mathbf F = (ax + by^2)\hat{\mathbf i} + cxy\,\hat{\mathbf j}\)，旋度是 \((c - 2b)y\,\hat{\mathbf k}\)，所以 \(c = 2b\) 時才保守。右邊是另一題的比對過程，結果</p>
+    <div class="eq">\[ U = -axyz - byz - cx - \frac12bx^2 + C \]</div>
+    <p>只依賴 \(r\) 的連心力 \(\mathbf F = (a/r)\hat{\mathbf r}\) 可以直接積：\(U = -a\ln r + C\)。講義也換成直角座標照步驟做一次，答案相同。</p>
+    <p class="note warn">⚠️ slide 144 把球座標 \(\nabla\) 的分量直接放進行列式，少了尺度因子；但這個力只有與 \(r\) 有關的 \(r\) 分量，用正確公式算旋度一樣是零，結論不變。</p>
+    <div class="src">講義 Lecture 2，slide 139–148</div>
+  </div>
+  <div class="fig">
+    <div class="formula-card">
+      <div class="step" style="margin-top:0">\(F_x = ayz + bx + c\)，\(F_y = axz + bz\)，\(F_z = axy + by\)：旋度為零。</div>
+      <table class="mini" style="margin-top:8px">
+        <tr><th>對誰積分</th><th>得到的 \(U\)</th></tr>
+        <tr><td>\(x\)</td><td>\(-axyz - \frac12bx^2 - cx + f(y, z)\)</td></tr>
+        <tr><td>\(y\)</td><td>\(-axyz - byz + g(x, z)\)</td></tr>
+        <tr><td>\(z\)</td><td>\(-axyz - byz + h(x, y)\)</td></tr>
+      </table>
+      <div class="step">三列的聯集：\(-axyz\) 三列都有；\(-byz\) 來自後兩列，所以 \(f\) 要含它；\(-\frac12bx^2 - cx\) 只和 \(x\) 有關，由 \(g\)、\(h\) 吸收。剩下一個真正的常數 \(C\)。</div>
+    </div>
+    <div class="cap">slide 140–141 的比對（依講義步驟整理）</div>
+  </div>
+</section>
+
+<section class="slide" id="s31" data-part="Part 7">
+  <span class="slide-no">31</span>
+  <div class="text">
+    <div class="kicker">Part 7 · §2.12</div>
+    <h2>力學能守恆</h2>
+    <p>保守力做的功可以變成動能 \(T\)，也可以存成位能 \(U(\mathbf r)\)。兩者相加：</p>
+    <div class="eq">\[ E = T + U = \text{constant} \]</div>
+    <p>講義直接驗證：\(dT/dt = \mathbf F\cdot\dot{\mathbf r}\)（功能定理除以 \(dt\)），\(dU/dt = \nabla U\cdot\dot{\mathbf r}\)（連鎖律），再用 \(\mathbf F = -\nabla U\)：</p>
+    <div class="eq">\[ \frac{dE}{dt} = (\mathbf{F} + \nabla U)\cdot\dot{\mathbf{r}} = 0 \]</div>
+    <p>講者手寫：保守力場中質點的總力學能不隨時間改變。這叫<b>力學能守恆</b>（conservation of mechanical energy），只對保守力成立；有摩擦時，力學能變成熱。</p>
+    <p class="note"><span class="tag">補充</span>\(U\) 不能顯含時間：若 \(U(\mathbf r, t)\) 隨時間改變，\(dU/dt\) 多出 \(\partial U/\partial t\)，能量就不守恆。講義寫 \(U(\mathbf r)\)，隱含了這個條件。Lecture 3 把這個計算倒過來用：由能量守恆對時間微分，直接得到運動方程。</p>
+    <div class="src">講義 Lecture 2，slide 149–151</div>
+  </div>
+  <div class="fig">
+    <svg viewBox="0 0 460 290" role="img" aria-label="功、功能定理、保守力合成力學能守恆">
+      <g font-size="13" fill="#1f2430" text-anchor="middle">
+        <rect x="150" y="12" width="160" height="50" rx="9" fill="#f3f0e9"/>
+        <text x="230" y="34" font-weight="700">功</text><text x="230" y="53" font-size="12" fill="#5d6472">W = ∫F·dr</text>
+        <line x1="190" y1="62" x2="110" y2="96" stroke="#5d6472" stroke-width="1.5" marker-end="url(#mMut)"/>
+        <line x1="270" y1="62" x2="350" y2="96" stroke="#5d6472" stroke-width="1.5" marker-end="url(#mMut)"/>
+        <rect x="20" y="100" width="180" height="62" rx="9" fill="#fff" stroke="#5d6472"/>
+        <text x="110" y="124" font-weight="700">功能定理</text><text x="110" y="146" font-size="12" fill="#5d6472">W = T₂ − T₁（任何力）</text>
+        <rect x="260" y="100" width="180" height="62" rx="9" fill="#fff" stroke="#5d6472"/>
+        <text x="350" y="124" font-weight="700">若 F 是保守力</text><text x="350" y="146" font-size="12" fill="#5d6472">W = U₁ − U₂，F = −∇U</text>
+        <line x1="110" y1="162" x2="200" y2="200" stroke="#1f6f5c" stroke-width="1.8" marker-end="url(#mAcc)"/>
+        <line x1="350" y1="162" x2="260" y2="200" stroke="#1f6f5c" stroke-width="1.8" marker-end="url(#mAcc)"/>
+        <rect x="120" y="204" width="220" height="56" rx="9" fill="#e6efe9" stroke="#1f6f5c" stroke-width="2"/>
+        <text x="230" y="228" font-weight="700" fill="#1f6f5c">力學能守恆</text><text x="230" y="248" font-size="12.5">T₁ + U₁ = T₂ + U₂</text>
+        <text x="230" y="282" font-size="12.5" fill="#5d6472">同一個 W 寫兩次，相等就得到守恆</text>
+      </g>
+    </svg>
+    <div class="cap">依 slide 149 的總結圖重畫</div>
+  </div>
+</section>
+
+<section class="slide" id="s32" data-part="Part 7">
+  <span class="slide-no">32</span>
+  <div class="text">
+    <div class="kicker">Part 7 · §2.12</div>
+    <h2>迴圈軌道</h2>
+    <p>木塊從迴圈底部上方 \(h\) 處放開，沿光滑軌道滑下，再沿半徑 \(R\) 的圓弧上升，在 45° 的 B 點離開軌道。講義一題用上三招：</p>
+    <ul>
+      <li><b>能量守恆求速度</b>：\(mgh = \frac12mv_A^2\)；B 點比底部高 \(R - R\cos45^\circ\)。</li>
+      <li><b>圓周運動求正向力</b>：底部 \(N - mg = mv_A^2/R\)；B 點 \(N - mg\cos45^\circ = mv_B^2/R\)。</li>
+      <li><b>拋體運動求落點</b>：離開 B 之後只受重力，回到第 20 張。</li>
+    </ul>
+    <div class="eq">\[ v_A = \sqrt{2gh}, \qquad v_B = \sqrt{2gh - 2gR + \sqrt2\,gR} \]</div>
+    <div class="eq">\[ N_B = mg\left[\frac{2h}{R} + \frac{3}{\sqrt2} - 2\right] \]</div>
+    <p class="note warn">⚠️ slide 153 把底部的正向力寫成 \(N = mg[1 - 2h/R]\)。由上一行 \(N - mg = 2mgh/R\)，應為 \(N = mg[1 + 2h/R]\)：底部的正向力要同時抵銷重力、提供向心力，一定大於 \(mg\)。</p>
+    <p class="note"><span class="tag">補充</span>軌道一直對木塊施正向力，為什麼能量守恆還能用？因為正向力永遠垂直於運動方向，不做功。</p>
+    <div class="ex"><b>順帶</b>：講義完整解過的課本 Problem 2-25。</div>
+    <div class="src">講義 Lecture 2，slide 152–159</div>
+  </div>
+  <div class="fig">
+    <svg viewBox="0 0 460 290" role="img" aria-label="迴圈軌道、A 點、B 點與離開後的拋物線">
+      <line x1="20" y1="236" x2="440" y2="236" stroke="#b9b4a8" stroke-width="1.4"/>
+      <path d="M40 60 C 90 60, 120 236, 210 236 A100 100 0 0 0 280.7 206.7" fill="none" stroke="#1f2430" stroke-width="3"/>
+      <circle cx="210" cy="136" r="100" fill="none" stroke="#b9b4a8" stroke-width="1" stroke-dasharray="4 4"/>
+      <line x1="210" y1="136" x2="280.7" y2="206.7" stroke="#5d6472" stroke-width="1.2"/>
+      <line x1="210" y1="136" x2="210" y2="236" stroke="#5d6472" stroke-width="1.2"/>
+      <text x="224" y="176" font-size="12" fill="#5d6472">45°</text>
+      <text x="236" y="160" font-size="13" fill="#5d6472">R</text>
+      <rect x="32" y="48" width="18" height="12" fill="#e6efe9" stroke="#1f6f5c" stroke-width="1.6"/>
+      <line x1="20" y1="60" x2="20" y2="236" stroke="#5d6472" stroke-width="1.2" marker-start="url(#mMut)" marker-end="url(#mMut)"/>
+      <text x="26" y="152" font-size="14" fill="#5d6472">h</text>
+      <circle cx="210" cy="236" r="5" fill="#d9542b"/><text x="204" y="226" font-size="14" font-weight="700" fill="#d9542b" text-anchor="end">A</text>
+      <circle cx="280.7" cy="206.7" r="5" fill="#2d7dd2"/><text x="270" y="200" font-size="14" font-weight="700" fill="#2d7dd2" text-anchor="end">B</text>
+      <path d="M280.7 206.7 Q 330 157.4, 392 236" fill="none" stroke="#2d7dd2" stroke-width="2" stroke-dasharray="6 4"/>
+      <line x1="280.7" y1="206.7" x2="316" y2="171.4" stroke="#2d7dd2" stroke-width="2.2" marker-end="url(#mC2)"/>
+      <text x="320" y="166" font-size="13" fill="#2d7dd2">v_B</text>
+      <line x1="210" y1="236" x2="210" y2="186" stroke="#d9542b" stroke-width="2.6" marker-end="url(#mC1)" transform="translate(-14 0)"/>
+      <text x="178" y="196" font-size="13" fill="#d9542b" text-anchor="end">N_A</text>
+      <text x="230" y="278" text-anchor="middle" font-size="12.5" fill="#5d6472">能量守恆 → 圓周運動 → 拋體運動</text>
+    </svg>
+    <div class="cap">依 slide 152 的圖重畫；虛線是離開軌道後的拋物線（示意）</div>
+  </div>
+</section>
+
+<!-- ================= Part 8 ================= -->
+<div class="part">Part 8　§2.13 平衡與穩定</div>
+
+<section class="slide" id="s33" data-part="Part 8">
+  <span class="slide-no">33</span>
+  <div class="text">
+    <div class="kicker">Part 8 · §2.13</div>
+    <h2>平衡與穩定</h2>
+    <p>物體不受合力與合力矩時處於<b>平衡</b>。小擾動後回到原位的是<b>穩定平衡</b>（stable equilibrium），越離越遠的是<b>不穩定平衡</b>（unstable equilibrium）。</p>
+    <p>從位能曲線看：力 \(F = -dU/dx\)，平衡點在斜率為零處；穩定還要曲線往上彎：</p>
+    <div class="eq">\[ \left.\frac{dU}{dx}\right|_a = 0 \;\text{（平衡）}, \qquad \left.\frac{d^2U}{dx^2}\right|_a > 0 \;\text{（穩定）} \]</div>
+    <p>理由是在平衡點 \(a\) 做<b>泰勒展開</b>（Taylor expansion）：</p>
+    <div class="eq">\[ \begin{aligned} U(x) = U(a) &+ (x - a)\left(\frac{dU}{dx}\right)_a \\ &+ \frac{(x - a)^2}{2!}\left(\frac{d^2U}{dx^2}\right)_a + \frac{(x - a)^3}{3!}\left(\frac{d^3U}{dx^3}\right)_a + \cdots \end{aligned} \]</div>
+    <p>常數項不影響運動，一次項因為合力為零而消失，於是由二次項決定。講義在這裡留下一個問題：<b>如果二次項也是零呢？</b></p>
+    <p class="note"><span class="tag">補充</span>答案在 Lecture 3：看第一個不為零的導數，階數是奇數就不穩定，偶數則看正負（<a href="../cm-lecture3/index.html#s30">Lecture 3 網頁第 30 張</a>）。而 \(U'' > 0\) 時力 \(\approx -U''(a)(x - a)\)，像彈簧一樣把物體拉回來，這正是 Lecture 3 推出簡諧運動的起點。</p>
+    <div class="src">講義 Lecture 2，slide 160–163</div>
+  </div>
+  <div class="fig">
+    <canvas id="cEq" width="440" height="280" aria-label="位能曲線上的平衡點"></canvas>
+    <div class="cap">綠點：穩定（谷底，\(U'' > 0\)）；紅點：不穩定（峰頂，\(U'' < 0\)）；灰點斜率不為零，不是平衡點（示意圖，不是講義原圖）</div>
+  </div>
+</section>
+
+<section class="slide" id="s34" data-part="Part 8">
+  <span class="slide-no">34</span>
+  <div class="text">
+    <div class="kicker">Part 8 · §2.13</div>
+    <h2>三個例子</h2>
+    <p>講義最後用三題練習「一階導數為零、二階導數看正負」：</p>
+    <ul>
+      <li>\(U(x) = U_0(a/x + x/a)\)，\(x > 0\)：\(dU/dx = 0\) 得 \(x = a\)，\(d^2U/dx^2 = 2U_0/a^2 > 0\)，穩定。</li>
+      <li>繩子跨過兩個滑輪的系統：先寫出位能 \(U(x_1)\)，平衡位置 \(x_1 = b - 4m_1d/\sqrt{4m_1^2 - m_2^2}\)，二階導數大於零的條件是 \(4m_1^2 &gt; m_2^2\)。</li>
+      <li>雙井位能：令 \(y = x/d\)、\(Z = U/W\) 化成無因次，\(dZ/dy = 0\) 得平衡點 \(x = 0\)、\(\pm\sqrt2\,d\)。講義在這裡結束。</li>
+    </ul>
+    <div class="eq">\[ U(x) = -Wd^2\frac{x^2 + d^2}{x^4 + 8d^4} \]</div>
+    <p class="note"><span class="tag">補充</span>把最後一題做完：\(Z(0) = -1/8\) 是峰（不穩定），\(Z(\pm\sqrt2) = -1/4\) 是谷（穩定）。\(U\) 處處小於零、遠處趨近 0，所以 \(E &lt; 0\) 時運動有界，\(E \geq 0\) 就跑走。\(E = -W/8\) 時轉折點在 \(\pm2\sqrt2\,d\)。右圖可以拖動能量看看。</p>
+    <div class="ex"><b>順帶</b>：課本 Problem 2-47、講義的 Example 2.12、2.13。</div>
+    <div class="src">講義 Lecture 2，slide 164–168</div>
+  </div>
+  <div class="fig">
+    <canvas id="cWell2" width="440" height="290" aria-label="拖動能量，看雙井位能中的可到達區域與轉折點"></canvas>
+    <div class="ctl"><label>能量 E / W <input type="range" id="wlE" min="-0.26" max="0.03" step="0.0025" value="-0.18"><output id="wlEv"></output></label></div>
+    <div class="readout" id="wlOut"></div>
+    <div class="cap"><span class="tag">補充</span>綠色是 \(U \leq E\) 的可到達區域，紅點是轉折點；橫軸 \(x/d\)、縱軸 \(U/W\)</div>
+  </div>
+</section>
+
+<!-- ================= 結尾 ================= -->
+<div class="part">結尾</div>
+
+<section class="slide" id="s35" data-part="結尾">
+  <span class="slide-no">35</span>
+  <div class="text">
+    <div class="kicker">結尾</div>
+    <h2>一條方程的三種走法</h2>
+    <p>回頭看，整講都在處理同一條方程 \(F = m\ddot x\)，只是走法不同：</p>
+    <ol>
+      <li><b>分離變數</b>：力是 \(F(\dot x, t)\) 時，把 \(\dot x\) 和 \(t\) 分到兩邊，積出 \(v(t)\)、\(x(t)\)。阻力、拋射體都是這一條。</li>
+      <li><b>乘上 \(\dot x\)</b>：把 \(dt\) 換成 \(dx\)，直接得到 \(v(x)\)；力只和位置有關時也能積。</li>
+      <li><b>改寫成守恆量</b>：合力、力矩為零時動量、角動量守恆；力是保守力時 \(E = T + U\) 守恆，再由位能曲線看平衡。</li>
+    </ol>
+    <p class="note"><span class="tag">補充</span>這張是整理，講義沒有這樣排。第二條與第三條其實是同一件事：\(m\dot x\,d\dot x = d(\frac12m\dot x^2)\)，乘 \(\dot x\) 就是功能定理，講義先在 slide 43 當技巧用，到 slide 125、150 才換成能量的名字。</p>
+    <div class="src">講義 Lecture 2，slide 39–43、125、150</div>
+  </div>
+  <div class="fig">
+    <svg viewBox="0 0 460 300" role="img" aria-label="從 F = mẍ 分出三條路">
+      <g font-size="13" fill="#1f2430" text-anchor="middle">
+        <rect x="160" y="14" width="140" height="48" rx="9" fill="#1f2430"/>
+        <text x="230" y="44" font-weight="700" fill="#fff" font-size="16">F = mẍ</text>
+        <line x1="190" y1="62" x2="84" y2="112" stroke="#5d6472" stroke-width="1.5" marker-end="url(#mMut)"/>
+        <line x1="230" y1="62" x2="230" y2="112" stroke="#5d6472" stroke-width="1.5" marker-end="url(#mMut)"/>
+        <line x1="270" y1="62" x2="376" y2="112" stroke="#5d6472" stroke-width="1.5" marker-end="url(#mMut)"/>
+        <rect x="14" y="116" width="140" height="78" rx="9" fill="#fff" stroke="#5d6472"/>
+        <text x="84" y="140" font-weight="700">分離變數</text><text x="84" y="162" font-size="12" fill="#5d6472">→ v(t)、x(t)</text><text x="84" y="182" font-size="12" fill="#5d6472">第 10–23 張</text>
+        <rect x="160" y="116" width="140" height="78" rx="9" fill="#e6efe9" stroke="#1f6f5c"/>
+        <text x="230" y="140" font-weight="700">乘上 ẋ</text><text x="230" y="162" font-size="12" fill="#5d6472">→ v(x)</text><text x="230" y="182" font-size="12" fill="#5d6472">第 12、18 張</text>
+        <rect x="306" y="116" width="140" height="78" rx="9" fill="#fff" stroke="#5d6472"/>
+        <text x="376" y="140" font-weight="700">守恆量</text><text x="376" y="162" font-size="12" fill="#5d6472">p、L、E</text><text x="376" y="182" font-size="12" fill="#5d6472">第 24–34 張</text>
+        <path d="M230 194 C 230 230, 340 236, 366 198" fill="none" stroke="#6b5bb5" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#mAdd)"/>
+        <text x="300" y="244" font-size="12.5" fill="#6b5bb5">補充：乘 ẋ ＝ 功能定理</text>
+        <text x="230" y="284" font-size="12.5" fill="#5d6472">選哪一條，看題目問 v(t)、v(x)，還是只問狀態</text>
+      </g>
+    </svg>
+    <div class="cap">同一條方程，三種問法</div>
+  </div>
+</section>
+
+<section class="slide" id="s36" data-part="結尾">
+  <span class="slide-no">36</span>
+  <div class="text">
+    <div class="kicker">結尾</div>
+    <h2>三件事帶走</h2>
+    <ol>
+      <li><b>先確認站在慣性系</b>：牛頓定律只在靜止或等速的參考系成立；電梯加速時，觀察者要站到地面上（第 6、23 張）。</li>
+      <li><b>選軸、分離變數、乘 \(\dot x\)</b>：軸沿運動方向選；問 \(v(t)\) 就分離變數，問 \(v(x)\) 就乘 \(\dot x\)（第 11–13 張）。</li>
+      <li><b>保守力 → 位能 → 能量守恆與平衡</b>：旋度為零就有 \(U\)，\(E = T + U\) 守恆；\(U' = 0\) 是平衡，\(U'' &gt; 0\) 是穩定（第 29–33 張）。</li>
+    </ol>
+    <p>接下來：<a href="../cm-lecture3/index.html">Lecture 3 振盪</a>就在穩定平衡附近展開位能；<a href="../cm-lecture9/index.html">Lecture 9 質點系</a>把這一講的守恆律推廣到很多質點。</p>
+    <p class="note warn">⚠️ 本頁修正了講義的三處疑點：Problem 2-1 的 \(f(x)g(\dot x)\) 其實可積（第 10 張）、slide 72 的指數（第 18 張）、slide 153 的正向力（第 32 張）。</p>
+    <div class="src">參考：Yu-Chen Tung，Classical Mechanics 講義，Lecture 2 Newtonian Mechanics – Single Particles（slide 1–168）；課本 S. T. Thornton &amp; J. B. Marion, <i>Classical Dynamics of Particles and Systems</i>, 5th ed.</div>
+  </div>
+  <div class="fig">
+    <svg viewBox="0 0 460 280" role="img" aria-label="Lecture 2 的推理鏈與後續講次">
+      <g font-size="13" fill="#1f2430" text-anchor="middle">
+        <rect x="20" y="14" width="130" height="52" rx="9" fill="#f3f0e9"/><text x="85" y="36" font-weight="700">慣性系</text><text x="85" y="55" font-size="12" fill="#5d6472">定律成立的地方</text>
+        <rect x="165" y="14" width="130" height="52" rx="9" fill="#e6efe9" stroke="#1f6f5c"/><text x="230" y="36" font-weight="700">F = mẍ</text><text x="230" y="55" font-size="12" fill="#5d6472">積分求運動</text>
+        <rect x="310" y="14" width="130" height="52" rx="9" fill="#fff" stroke="#5d6472"/><text x="375" y="36" font-weight="700">守恆律</text><text x="375" y="55" font-size="12" fill="#5d6472">p、L、E</text>
+        <line x1="150" y1="40" x2="161" y2="40" stroke="#5d6472" stroke-width="1.5" marker-end="url(#mMut)"/>
+        <line x1="295" y1="40" x2="306" y2="40" stroke="#5d6472" stroke-width="1.5" marker-end="url(#mMut)"/>
+        <line x1="375" y1="66" x2="375" y2="96" stroke="#5d6472" stroke-width="1.5" marker-end="url(#mMut)"/>
+        <rect x="310" y="100" width="130" height="52" rx="9" fill="#fff" stroke="#5d6472"/><text x="375" y="122" font-weight="700">位能與平衡</text><text x="375" y="141" font-size="12" fill="#5d6472">U′ = 0、U″ &gt; 0</text>
+        <line x1="340" y1="152" x2="250" y2="196" stroke="#6b5bb5" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#mAdd)"/>
+        <line x1="375" y1="152" x2="375" y2="196" stroke="#6b5bb5" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#mAdd)"/>
+        <rect x="150" y="200" width="150" height="52" rx="9" fill="#f4f1fc" stroke="#6b5bb5"/><text x="225" y="222" font-weight="700">Lecture 3</text><text x="225" y="241" font-size="12" fill="#5d6472">穩定平衡附近的振盪</text>
+        <rect x="310" y="200" width="130" height="52" rx="9" fill="#f4f1fc" stroke="#6b5bb5"/><text x="375" y="222" font-weight="700">Lecture 9</text><text x="375" y="241" font-size="12" fill="#5d6472">很多質點</text>
+      </g>
+    </svg>
+    <div class="cap">紫色虛線是之後的講次（講次之間的串接是整理，講義沒有這樣畫）</div>
+  </div>
+</section>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <marker id="mInk" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#1f2430"/></marker>
+    <marker id="mMut" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#5d6472" stroke-width="1.6"/></marker>
+    <marker id="mAcc" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#1f6f5c"/></marker>
+    <marker id="mAdd" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#6b5bb5"/></marker>
+    <marker id="mC1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#d9542b"/></marker>
+    <marker id="mC2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#2d7dd2"/></marker>
+    <marker id="mC3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#b7791f"/></marker>
+  </defs>
+</svg>
+
+<footer>本頁為學習筆記，內容以改寫方式整理，出處為 Yu-Chen Tung 古典力學講義 Lecture 2 的投影片編號。互動圖依講義的公式即時計算；標「補充」的數值與圖為講義以外的整理。　<a href="../index.html">回學期首頁</a></footer>
+</div>
+
+<script>
+(function () {
+  const $ = id => document.getElementById(id);
+  const FONT = '13px "Noto Sans TC", sans-serif', SMALL = '12px "Noto Sans TC", sans-serif';
+  const INK = '#1f2430', MUT = '#5d6472', ACC = '#1f6f5c', ADD = '#6b5bb5', C1 = '#d9542b', C2 = '#2d7dd2', C3 = '#b7791f', GRID = '#f0ede6', AX = '#b9b4a8';
+  const PI = Math.PI;
+
+  // ---------- 目錄 ----------
+  (function toc() {
+    const t = $('toc'); let part = '';
+    document.querySelectorAll('.slide').forEach(s => {
+      if (s.dataset.part !== part) { part = s.dataset.part; const b = document.createElement('b'); b.textContent = part; t.appendChild(b); }
+      const a = document.createElement('a'); a.href = '#' + s.id;
+      a.textContent = s.querySelector('.slide-no').textContent + '. ' + s.querySelector('h2').textContent; t.appendChild(a);
+    });
+  })();
+
+  window.addEventListener('load', () => {
+    if (window.renderMathInElement) renderMathInElement(document.body, {
+      delimiters: [{ left: '\\[', right: '\\]', display: true }, { left: '\\(', right: '\\)', display: false }], throwOnError: false
+    });
+  });
+
+  // ---------- 共用工具 ----------
+  function seg(attr, cb) {
+    const btns = document.querySelectorAll('[data-' + attr + ']');
+    btns.forEach(b => b.addEventListener('click', () => { btns.forEach(x => x.classList.toggle('on', x === b)); cb(b.dataset[attr]); }));
+  }
+  function label(ctx, text, x, y, color, align, font) {
+    ctx.font = font || FONT; ctx.textAlign = align || 'left'; const w = ctx.measureText(text).width, x0 = align === 'center' ? x - w / 2 : (align === 'right' ? x - w : x);
+    ctx.fillStyle = 'rgba(255,255,255,.85)'; ctx.fillRect(x0 - 3, y - 13, w + 6, 18); ctx.fillStyle = color || INK; ctx.fillText(text, x, y);
+  }
+  function dot(ctx, x, y, r, color) { ctx.fillStyle = color; ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill(); }
+  function clear(ctx, W, H) { ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, W, H); }
+  function loop(step) {
+    let id = null, last = null;
+    const f = ts => { const dt = last === null ? 0 : Math.min(0.1, (ts - last) / 1000); last = ts; if (step(dt) === false) { id = null; last = null; } else id = requestAnimationFrame(f); };
+    return { start() { if (id === null) { last = null; id = requestAnimationFrame(f); } }, stop() { if (id !== null) cancelAnimationFrame(id); id = null; last = null; } };
+  }
+  function whenVisible(el, on, off) {
+    el = el.closest('.slide') || el; // 觀察整張投影片：捲動版把圖移到固定舞台後，仍以投影片是否在畫面上為準
+    if (!('IntersectionObserver' in window)) { on(); return; }
+    new IntersectionObserver(es => es.forEach(e => (e.isIntersecting ? on : off)())).observe(el);
+  }
+  const fmt = (v, d) => v.toFixed(d === undefined ? 2 : d);
+  function niceStep(range) { const r = range / 4, p = Math.pow(10, Math.floor(Math.log10(r))), m = r / p; return (m < 1.5 ? 1 : m < 3.5 ? 2 : m < 7.5 ? 5 : 10) * p; }
+
+  // 座標框：o = {x0,x1,y0,y1,pad:[l,r,t,b],xt,yt,xl,yl,grid,keep}
+  function frame(ctx, W, H, o) {
+    const [l, r, t, b] = o.pad || [44, 14, 14, 32];
+    const F = { l, r, t, b, W, H, o, X: x => l + (x - o.x0) / (o.x1 - o.x0) * (W - l - r), Y: y => H - b - (y - o.y0) / (o.y1 - o.y0) * (H - t - b) };
+    if (!o.keep) clear(ctx, W, H);
+    const xt = o.xt || [], yt = o.yt || [];
+    ctx.lineWidth = 1;
+    if (o.grid !== false) {
+      ctx.strokeStyle = GRID;
+      xt.forEach(([v]) => { ctx.beginPath(); ctx.moveTo(F.X(v), t); ctx.lineTo(F.X(v), H - b); ctx.stroke(); });
+      yt.forEach(([v]) => { ctx.beginPath(); ctx.moveTo(l, F.Y(v)); ctx.lineTo(W - r, F.Y(v)); ctx.stroke(); });
+    }
+    ctx.strokeStyle = AX; ctx.lineWidth = 1.2;
+    const yAx = (o.y0 <= 0 && o.y1 >= 0) ? F.Y(0) : H - b, xAx = (o.x0 <= 0 && o.x1 >= 0) ? F.X(0) : l;
+    ctx.beginPath(); ctx.moveTo(l, yAx); ctx.lineTo(W - r, yAx); ctx.moveTo(xAx, t); ctx.lineTo(xAx, H - b); ctx.stroke();
+    ctx.font = SMALL; ctx.fillStyle = MUT;
+    ctx.textAlign = 'center'; xt.forEach(([v, s]) => ctx.fillText(s, F.X(v), H - b + 15));
+    ctx.textAlign = 'right'; yt.forEach(([v, s]) => ctx.fillText(s, l - 5, F.Y(v) + 4));
+    if (o.xl) { ctx.textAlign = 'right'; ctx.fillText(o.xl, W - r, H - b - 6); }
+    if (o.yl) { ctx.textAlign = 'left'; ctx.fillText(o.yl, xAx + 5, t + 11); }
+    return F;
+  }
+  function curve(ctx, F, f, color, w, dash, n, xa, xb) {
+    const o = F.o, a = xa === undefined ? o.x0 : xa, bb = xb === undefined ? o.x1 : xb, N = n || 400;
+    ctx.save(); ctx.beginPath(); ctx.rect(F.l, F.t - 2, F.W - F.l - F.r, F.H - F.t - F.b + 4); ctx.clip();
+    ctx.strokeStyle = color; ctx.lineWidth = w || 2; ctx.setLineDash(dash || []); ctx.beginPath();
+    let pen = false; const span = o.y1 - o.y0;
+    for (let i = 0; i <= N; i++) {
+      const x = a + (bb - a) * i / N, y = f(x);
+      if (!isFinite(y) || y > o.y1 + span || y < o.y0 - span) { pen = false; continue; }
+      if (pen) ctx.lineTo(F.X(x), F.Y(y)); else { ctx.moveTo(F.X(x), F.Y(y)); pen = true; }
+    }
+    ctx.stroke(); ctx.restore(); ctx.setLineDash([]);
+  }
+  function vline(ctx, F, x, color, dash) { ctx.strokeStyle = color; ctx.lineWidth = 1.3; ctx.setLineDash(dash || [4, 4]); ctx.beginPath(); ctx.moveTo(F.X(x), F.t); ctx.lineTo(F.X(x), F.H - F.b); ctx.stroke(); ctx.setLineDash([]); }
+  const piTicks = (max, step) => { const out = []; for (let k = 0; k * step <= max + 1e-9; k++) { const v = k * step, m = Math.round(v / PI * 2); out.push([v, m === 0 ? '0' : (m % 2 === 0 ? (m / 2 === 1 ? 'π' : m / 2 + 'π') : (m === 1 ? 'π/2' : m + 'π/2'))]); } return out; };
+  const numTicks = (a, b, st, d) => { const out = []; for (let v = Math.ceil(a / st - 1e-9) * st; v <= b + 1e-9; v += st) out.push([v, fmt(Math.abs(v) < 1e-9 ? 0 : v, d === undefined ? (st < 1 ? 1 : 0) : d)]); return out; };
+
+  // ---------- #4 伽利略的斜面 ----------
+  (function () {
+    const cv = $('cGal'), ctx = cv.getContext('2d'), W = cv.width, H = cv.height;
+    const BX = 170, BY = 232, HT = 150, AL = PI / 4, G = 400, L0 = HT / Math.sin(AL);
+    let aR = 30 * PI / 180, s = -L0, v = 0, running = false, maxH = 0;
+    const pos = s => s < 0 ? [BX + s * Math.cos(AL), BY + s * Math.sin(AL)] : [BX + s * Math.cos(aR), BY - s * Math.sin(aR)];
+    function draw() {
+      clear(ctx, W, H);
+      ctx.fillStyle = '#f3f0e9';
+      ctx.beginPath(); ctx.moveTo(BX - HT, BY - HT); ctx.lineTo(BX, BY); ctx.lineTo(W, BY - (W - BX) * Math.tan(aR)); ctx.lineTo(W, BY + 30); ctx.lineTo(BX - HT, BY + 30); ctx.closePath(); ctx.fill();
+      ctx.strokeStyle = INK; ctx.lineWidth = 2.4;
+      ctx.beginPath(); ctx.moveTo(BX - HT, BY - HT); ctx.lineTo(BX, BY); ctx.lineTo(W, BY - (W - BX) * Math.tan(aR)); ctx.stroke();
+      ctx.strokeStyle = ACC; ctx.lineWidth = 1.4; ctx.setLineDash([6, 4]); ctx.beginPath(); ctx.moveTo(10, BY - HT); ctx.lineTo(W - 6, BY - HT); ctx.stroke(); ctx.setLineDash([]);
+      label(ctx, '原來的高度', BX + 14, BY - HT - 8, ACC, 'left', SMALL);
+      if (maxH > 2) { const y = BY - maxH; ctx.strokeStyle = C3; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(BX + 6, y); ctx.lineTo(W - 6, y); ctx.stroke(); }
+      const [x, y] = pos(s), r = 9;
+      const ballX = s < 0 ? x + r * Math.sin(AL) : x - r * Math.sin(aR), ballY = y - r * (s < 0 ? Math.cos(AL) : Math.cos(aR));
+      if (ballX < W + r) dot(ctx, ballX, ballY, r, C2);
+      else label(ctx, '球在畫面外，還在往右' + (aR > 0 ? '爬…' : '滾…'), W - 10, BY - HT + 30, C2, 'right', SMALL);
+      ctx.strokeStyle = AX; ctx.lineWidth = 1; ctx.setLineDash([3, 3]); ctx.beginPath(); ctx.moveTo(BX, BY); ctx.lineTo(BX + 70, BY); ctx.stroke(); ctx.setLineDash([]);
+      ctx.strokeStyle = INK; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.arc(BX, BY, 34, -aR, 0); ctx.stroke();
+      label(ctx, (aR * 180 / PI).toFixed(0) + '°', BX + 40, BY - 6, INK, 'left', SMALL);
+    }
+    function readout() {
+      const d = aR * 180 / PI;
+      $('galOut').innerHTML = d < 0.5 ? '右邊是<b>水平面</b>：球永遠回不到原來的高度，就<b>一直滾下去</b>'
+        : '右側坡度 ' + d.toFixed(0) + '°：球爬回<b>原來的高度</b>，沿斜面要走左邊的 <b>' + fmt(Math.sin(AL) / Math.sin(aR), 2) + '</b> 倍距離';
+    }
+    const lp = loop(dt => {
+      if (!running) return false;
+      const n = 8, h = dt / n;
+      for (let i = 0; i < n; i++) { const a = s < 0 ? G * Math.sin(AL) : -G * Math.sin(aR); v += a * h; s += v * h; }
+      if (s > 0) maxH = Math.max(maxH, s * Math.sin(aR));
+      if (s < -L0) { s = -L0; v = 0; }
+      draw();
+      if (aR < 0.01 && pos(s)[0] > W + 400) { running = false; draw(); return false; }
+    });
+    function reset(go) { aR = +$('galA').value * PI / 180; $('galAv').textContent = $('galA').value + '°'; s = -L0; v = 0; maxH = 0; running = !!go; draw(); readout(); if (go) lp.start(); }
+    $('galA').addEventListener('input', () => reset(false));
+    $('galGo').addEventListener('click', () => reset(true));
+    whenVisible(cv, () => { if (running) lp.start(); }, () => lp.stop());
+    reset(false);
+  })();
+
+  // ---------- #5 對稱性 ----------
+  (function () {
+    const cv = $('cSym'), ctx = cv.getContext('2d'), W = cv.width, H = cv.height;
+    const R = 52, CY = 102, XS = [78, 220, 362];
+    function circle(c, col, w, dash) { ctx.strokeStyle = col; ctx.lineWidth = w; ctx.setLineDash(dash || []); ctx.beginPath(); ctx.arc(c, CY, R, 0, 2 * PI); ctx.stroke(); ctx.setLineDash([]); }
+    function square(c, ang, col, w, dash) {
+      ctx.strokeStyle = col; ctx.lineWidth = w; ctx.setLineDash(dash || []); ctx.beginPath();
+      for (let k = 0; k <= 4; k++) { const t = ang + PI / 4 + k * PI / 2, x = c + R * Math.cos(t), y = CY + R * Math.sin(t); k ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }
+      ctx.stroke(); ctx.setLineDash([]);
+    }
+    function flake(c, ang, col, w, dash) {
+      ctx.strokeStyle = col; ctx.lineWidth = w; ctx.setLineDash(dash || []); ctx.beginPath();
+      for (let k = 0; k < 6; k++) {
+        const t = ang - PI / 2 + k * PI / 3, ux = Math.cos(t), uy = Math.sin(t);
+        ctx.moveTo(c, CY); ctx.lineTo(c + R * ux, CY + R * uy);
+        [0.45, 0.72].forEach((f, j) => {
+          const bx = c + R * f * ux, by = CY + R * f * uy, L = R * (j ? 0.2 : 0.28);
+          [1, -1].forEach(sg => { const t2 = t + sg * PI / 4; ctx.moveTo(bx, by); ctx.lineTo(bx + L * Math.cos(t2), by + L * Math.sin(t2)); });
+        });
+      }
+      ctx.stroke(); ctx.setLineDash([]);
+    }
+    function marker(c, ang, col) { const t = ang - PI / 2; ctx.fillStyle = col; ctx.beginPath(); ctx.arc(c + (R + 10) * Math.cos(t), CY + (R + 10) * Math.sin(t), 3.5, 0, 7); ctx.fill(); }
+    function draw() {
+      const d = +$('symA').value, a = d * PI / 180;
+      $('symAv').textContent = d + '°';
+      clear(ctx, W, H);
+      const okC = true, okS = d % 90 === 0, okF = d % 60 === 0;
+      circle(XS[0], AX, 1.4, [4, 4]); square(XS[1], 0, AX, 1.4, [4, 4]); flake(XS[2], 0, AX, 1.4, [4, 4]);
+      circle(XS[0], okC ? ACC : C1, 2.6); square(XS[1], a, okS ? ACC : C1, 2.6); flake(XS[2], a, okF ? ACC : C1, 2.4);
+      XS.forEach(c => marker(c, a, MUT));
+      ctx.font = FONT; ctx.textAlign = 'center';
+      [['圓', okC, '任意角度'], ['正方形', okS, '90° 的倍數'], ['雪花', okF, '60° 的倍數']].forEach(([n, ok, rule], i) => {
+        ctx.fillStyle = INK; ctx.fillText(n, XS[i], CY + R + 32);
+        ctx.fillStyle = ok ? ACC : C1; ctx.fillText(ok ? '一樣 ✓' : '不一樣', XS[i], CY + R + 52);
+        ctx.fillStyle = MUT; ctx.font = SMALL; ctx.fillText(rule, XS[i], CY + R + 70); ctx.font = FONT;
+      });
+      $('symOut').innerHTML = '旋轉 ' + d + '°：連續對稱的圓<b>永遠一樣</b>；離散對稱的正方形要 90° 的倍數、雪花要 60° 的倍數';
+    }
+    $('symA').addEventListener('input', draw); draw();
+  })();
+
+  // ---------- #14 摩擦 ----------
+  (function () {
+    const cv = $('cFric'), ctx = cv.getContext('2d'), W = cv.width, H = cv.height;
+    const MS = 0.4, MK = 0.3, OX = 40, OY = 188, LEN = 250, TC = Math.atan(MS);
+    let th = 0, p = 0.78, v = 0, sliding = false;
+    function draw() {
+      clear(ctx, W, H);
+      const c = Math.cos(th), s = Math.sin(th), TX = OX + LEN * c, TY = OY - LEN * s;
+      ctx.fillStyle = '#f3f0e9'; ctx.beginPath(); ctx.moveTo(OX, OY); ctx.lineTo(TX, OY); ctx.lineTo(TX, TY); ctx.closePath(); ctx.fill();
+      ctx.strokeStyle = INK; ctx.lineWidth = 2; ctx.stroke();
+      ctx.strokeStyle = INK; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.arc(OX, OY, 38, -th, 0); ctx.stroke();
+      label(ctx, 'θ', OX + 44, OY - 6, INK, 'left', SMALL);
+      // 木塊
+      const bx = OX + LEN * p * c, by = OY - LEN * p * s, bw = 40, bh = 26;
+      ctx.save(); ctx.translate(bx, by); ctx.rotate(-th);
+      ctx.fillStyle = sliding ? '#fbe3da' : '#e6efe9'; ctx.strokeStyle = sliding ? C1 : ACC; ctx.lineWidth = 2;
+      ctx.fillRect(-bw / 2, -bh, bw, bh); ctx.strokeRect(-bw / 2, -bh, bw, bh);
+      ctx.restore();
+      // 長條
+      const S0 = 120, SC = 300, y1 = 226, y2 = 256, fd = s, fs = MS * c;
+      ctx.font = SMALL; ctx.textAlign = 'right'; ctx.fillStyle = INK;
+      ctx.fillText('下滑分力', S0 - 8, y1 + 4); ctx.fillText('最大靜摩擦', S0 - 8, y2 + 4);
+      ctx.fillStyle = C1; ctx.fillRect(S0, y1 - 9, fd * SC, 14);
+      ctx.fillStyle = C2; ctx.fillRect(S0, y2 - 9, fs * SC, 14);
+      ctx.textAlign = 'left'; ctx.fillStyle = C1; ctx.fillText(fmt(fd) + ' mg', S0 + fd * SC + 6, y1 + 3);
+      ctx.fillStyle = C2; ctx.fillText(fmt(fs) + ' mg', S0 + fs * SC + 6, y2 + 3);
+      ctx.strokeStyle = AX; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(S0, y1 - 16); ctx.lineTo(S0, y2 + 12); ctx.stroke();
+      label(ctx, sliding ? '滑動中' : '靜止', W - 16, 30, sliding ? C1 : ACC, 'right');
+      label(ctx, 'θc = tan⁻¹ 0.4 ≈ 21.8°', W - 16, 52, MUT, 'right', SMALL);
+    }
+    function readout() {
+      const d = th * 180 / PI, fd = Math.sin(th), fs = MS * Math.cos(th);
+      if (!sliding) $('frOut').innerHTML = 'θ = ' + d.toFixed(1) + '°：下滑分力 ' + fmt(fd) + ' mg ≤ 最大靜摩擦 ' + fmt(fs) + ' mg → <b class="ok">靜止</b>（靜摩擦剛好等於 ' + fmt(fd) + ' mg）';
+      else { const a = Math.sin(th) - MK * Math.cos(th); $('frOut').innerHTML = 'θ = ' + d.toFixed(1) + '°：超過 θc，<b class="pos">開始滑</b>；ẍ = g(sin θ − μ<sub>k</sub> cos θ) = <b>' + fmt(a) + 'g</b> = ' + fmt(a * 9.8) + ' m/s²'; }
+    }
+    const lp = loop(dt => {
+      if (!sliding) return false;
+      const a = (Math.sin(th) - MK * Math.cos(th)) * 1.2;
+      v += a * dt; p -= v * dt;
+      if (p < 0.1) { p = 0.78; v = 0; }
+      draw();
+    });
+    function update() {
+      th = +$('frA').value * PI / 180; $('frAv').textContent = (+$('frA').value).toFixed(1) + '°';
+      sliding = th > TC + 1e-9; p = 0.78; v = 0; draw(); readout();
+      if (sliding) lp.start(); else lp.stop();
+    }
+    $('frA').addEventListener('input', update);
+    whenVisible(cv, () => { if (sliding) lp.start(); }, () => lp.stop());
+    update();
+  })();
+
+  // ---------- #15 線性阻力（靜態） ----------
+  (function () {
+    const c1 = $('cDragT'), x1 = c1.getContext('2d');
+    const F1 = frame(x1, c1.width, c1.height, { x0: 0, x1: 5, y0: 0, y1: 1.15, xt: numTicks(0, 5, 1), yt: [[0.5, '0.5'], [1, '1']], xl: 'kt', yl: 'v / v₀', pad: [40, 14, 14, 30] });
+    curve(x1, F1, t => Math.exp(-t), C1, 2.6);
+    label(x1, 'v = v₀e^−kt', F1.X(1.6), F1.Y(0.55), C1, 'left');
+    label(x1, '越來越慢，但永遠不是零', F1.X(4.9), F1.Y(0.16), MUT, 'right', SMALL);
+    const c2 = $('cDragX'), x2 = c2.getContext('2d');
+    const F2 = frame(x2, c2.width, c2.height, { x0: 0, x1: 1.25, y0: 0, y1: 1.15, xt: [[0, '0'], [0.5, '0.5'], [1, '1']], yt: [[0.5, '0.5'], [1, '1']], xl: 'x ÷ (v₀/k)', yl: 'v / v₀', pad: [40, 14, 14, 30] });
+    curve(x2, F2, x => 1 - x, ACC, 2.6, null, 200, 0, 1);
+    vline(x2, F2, 1, MUT);
+    dot(x2, F2.X(1), F2.Y(0), 5, ACC);
+    label(x2, 'v = v₀ − kx', F2.X(0.42), F2.Y(0.72), ACC, 'left');
+    label(x2, '停在 x = v₀/k', F2.X(1.02), F2.Y(0.3), MUT, 'left', SMALL);
+  })();
+
+  // ---------- #16 終端速度 ----------
+  (function () {
+    const cv = $('cTerm'), ctx = cv.getContext('2d'), W = cv.width, H = cv.height, G = 9.8;
+    const zd = (t, k, v0) => -G / k + (k * v0 + G) / k * Math.exp(-k * t);
+    function draw() {
+      const k = +$('tmK').value, v0 = +$('tmV').value, vt = -G / k, T = Math.max(10, Math.ceil(5 / k / 5) * 5);
+      $('tmKv').textContent = fmt(k) + ' /s'; $('tmVv').textContent = v0 + ' m/s';
+      const lo = Math.min(vt, -30), hi = 30, st = niceStep(hi - lo);
+      const F = frame(ctx, W, H, { x0: 0, x1: T, y0: lo - 3, y1: hi + 3, xt: numTicks(0, T, T / 5), yt: numTicks(lo, hi, st), xl: 't（s）', yl: 'ż（m/s）', pad: [44, 14, 14, 32] });
+      [-30, -15, 0, 15, 30].forEach(u => curve(ctx, F, t => zd(t, k, u), '#d8d3c8', 1.4));
+      curve(ctx, F, () => vt, ADD, 2, [6, 4]);
+      curve(ctx, F, t => zd(t, k, v0), C1, 2.8);
+      dot(ctx, F.X(0), F.Y(v0), 5, C1);
+      label(ctx, '終端速度 −g/k = ' + fmt(vt, 1), F.X(T) - 4, F.Y(vt) + (vt > lo + 6 ? 18 : -8), ADD, 'right');
+      $('tmOut').innerHTML = '初速 ' + v0 + ' m/s（' + (v0 > 0 ? '向上' : v0 < 0 ? '向下' : '靜止放開') + '）→ 終端速度 <b>−g/k = ' + fmt(vt, 1) + ' m/s</b>' + (Math.abs(v0 - vt) < 0.5 ? '（一開始就是終端速度）' : '');
+    }
+    ['tmK', 'tmV'].forEach(id => $(id).addEventListener('input', draw)); draw();
+  })();
+
+  // ---------- #19 頻閃（靜態） ----------
+  (function () {
+    const cv = $('cStrobe'), ctx = cv.getContext('2d'), W = cv.width, H = cv.height;
+    clear(ctx, W, H);
+    const Y0 = 34, VX = 44, XA = 70, XB = 140;
+    for (let n = 0; n <= 6; n++) {
+      const y = Y0 + 6 * n * n;
+      ctx.strokeStyle = '#e6e2d9'; ctx.lineWidth = 1; ctx.setLineDash([3, 4]); ctx.beginPath(); ctx.moveTo(XA - 20, y); ctx.lineTo(W - 16, y); ctx.stroke(); ctx.setLineDash([]);
+      dot(ctx, XA, y, 8, C2);
+      dot(ctx, XB + VX * n, y, 8, C1);
+      if (n % 2 === 0) { ctx.font = SMALL; ctx.fillStyle = MUT; ctx.textAlign = 'right'; ctx.fillText(n ? n + 'Δt' : 't = 0', XA - 22, y + 4); }
+    }
+    label(ctx, '自由落下', XA, H - 10, C2, 'center', SMALL);
+    label(ctx, '水平拋出', XB + VX * 3, H - 10, C1, 'center', SMALL);
+    label(ctx, '同一條虛線上 = 同一時刻、同一高度', W - 16, 22, INK, 'right', SMALL);
+  })();
+
+  // ---------- #20 射程（靜態） ----------
+  (function () {
+    const cv = $('cRange'), ctx = cv.getContext('2d'), W = cv.width, H = cv.height;
+    const F = frame(ctx, W, H, { x0: 0, x1: 90, y0: 0, y1: 1.15, xt: numTicks(0, 90, 15), yt: [[0.5, '0.5'], [0.866, '0.87'], [1, '1']], xl: 'θ（度）', yl: 'R ÷ (v₀²/g)', pad: [46, 14, 18, 32] });
+    curve(ctx, F, d => Math.sin(2 * d * PI / 180), C1, 2.8);
+    ctx.strokeStyle = MUT; ctx.lineWidth = 1.2; ctx.setLineDash([4, 4]);
+    ctx.beginPath(); ctx.moveTo(F.X(30), F.Y(0.866)); ctx.lineTo(F.X(60), F.Y(0.866)); ctx.stroke(); ctx.setLineDash([]);
+    vline(ctx, F, 45, ACC);
+    dot(ctx, F.X(45), F.Y(1), 6, ACC); dot(ctx, F.X(30), F.Y(0.866), 5, C2); dot(ctx, F.X(60), F.Y(0.866), 5, C2);
+    label(ctx, '45° 最遠', F.X(45), F.Y(1) - 10, ACC, 'center');
+    label(ctx, '30° 與 60° 射程相同', F.X(45), F.Y(0.866) + 22, C2, 'center', SMALL);
+  })();
+
+  // ---------- #21 線性阻力的拋射體 ----------
+  (function () {
+    const cv = $('cProj'), ctx = cv.getContext('2d'), W = cv.width, H = cv.height, V = 20, G = 9.8;
+    const X = (t, th, k) => k < 1e-6 ? V * Math.cos(th) * t : V * Math.cos(th) / k * (1 - Math.exp(-k * t));
+    const Y = (t, th, k) => k < 1e-6 ? V * Math.sin(th) * t - 0.5 * G * t * t : -G * t / k + (k * V * Math.sin(th) + G) / (k * k) * (1 - Math.exp(-k * t));
+    function flight(th, k) {
+      if (k < 1e-6) return 2 * V * Math.sin(th) / G;
+      let a = 1e-3, b = 2 * V * Math.sin(th) / G + 0.01;
+      while (Y(b, th, k) > 0) b *= 1.5;
+      for (let i = 0; i < 60; i++) { const m = (a + b) / 2; if (Y(m, th, k) > 0) a = m; else b = m; }
+      return (a + b) / 2;
+    }
+    const range = (th, k) => X(flight(th, k), th, k);
+    function path(F, th, k, color, w, dash) {
+      const T = flight(th, k); ctx.strokeStyle = color; ctx.lineWidth = w; ctx.setLineDash(dash || []); ctx.beginPath();
+      for (let i = 0; i <= 200; i++) { const t = T * i / 200, x = F.X(X(t, th, k)), y = F.Y(Y(t, th, k)); i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }
+      ctx.stroke(); ctx.setLineDash([]);
+    }
+    function draw() {
+      const d = +$('pjA').value, th = d * PI / 180, k = +$('pjK').value;
+      $('pjAv').textContent = d + '°'; $('pjKv').textContent = fmt(k) + ' /s';
+      const F = frame(ctx, W, H, { x0: 0, x1: 44, y0: 0, y1: 23, xt: numTicks(0, 40, 10), yt: numTicks(0, 20, 5), xl: 'x（m）', yl: 'y（m）', pad: [38, 14, 14, 30] });
+      path(F, th, 0, AX, 2, [6, 4]);
+      if (k > 1e-6) {
+        const lim = V * Math.cos(th) / k;
+        if (lim < 44) { vline(ctx, F, lim, ADD, [3, 3]); label(ctx, '上限 v₀cosθ/k', F.X(lim) - 4, F.t + 14, ADD, 'right', SMALL); }
+        path(F, th, k, C3, 2.8);
+      }
+      const R0 = range(th, 0), Rk = range(th, k);
+      dot(ctx, F.X(Rk), F.Y(0), 5, k > 1e-6 ? C3 : INK);
+      let best = 45, bestR = -1;
+      for (let a = 10; a <= 80; a += 0.5) { const r = range(a * PI / 180, k); if (r > bestR) { bestR = r; best = a; } }
+      $('pjOut').innerHTML = '射程：無阻力 <b>' + fmt(R0, 1) + ' m</b>　有阻力 <b style="color:' + C3 + '">' + fmt(Rk, 1) + ' m</b>（數值解）<br>這個 k 下最遠的角度約 <b>' + best.toFixed(1) + '°</b>' + (k > 1e-6 ? '，小於 45°' : '');
+    }
+    ['pjA', 'pjK'].forEach(id => $(id).addEventListener('input', draw)); draw();
+  })();
+
+  // ---------- #22 回程速率（靜態） ----------
+  (function () {
+    const cv = $('cBack'), ctx = cv.getContext('2d'), W = cv.width, H = cv.height;
+    const F = frame(ctx, W, H, { x0: 0, x1: 5, y0: 0, y1: 1.12, xt: numTicks(0, 5, 1), yt: [[0.5, '0.5'], [1, '1']], xl: 'v₀ / v_t', pad: [36, 14, 14, 30] });
+    curve(ctx, F, u => 1 / Math.sqrt(1 + u * u), C1, 2.6);
+    curve(ctx, F, u => u / Math.sqrt(1 + u * u), C2, 2.2, [6, 4]);
+    label(ctx, '回程速率 ÷ v₀', F.X(2.4), F.Y(0.26), C1, 'left');
+    label(ctx, '回程速率 ÷ v_t → 1', F.X(4.9), F.Y(0.8), C2, 'right');
+  })();
+
+  // ---------- #23 電梯裡的阿特午機 ----------
+  (function () {
+    const cv = $('cAtw'), ctx = cv.getContext('2d'), W = cv.width, H = cv.height, G = 9.8;
+    const EX = 40, EY = 20, EW = 220, EH = 260, PX = EX + EW / 2, PY = EY + 40, PR = 30, Y0 = 150;
+    let t = 0, running = false;
+    const vals = () => { const m1 = +$('atM1').value, m2 = +$('atM2').value, al = +$('atA').value; return { m1, m2, al, a1: (m1 - m2) * (G - al) / (m1 + m2), T: 2 * m1 * m2 * (G - al) / (m1 + m2) }; };
+    function draw() {
+      const { m1, m2, al, a1, T } = vals();
+      clear(ctx, W, H);
+      ctx.strokeStyle = INK; ctx.lineWidth = 2.4; ctx.strokeRect(EX, EY, EW, EH);
+      ctx.fillStyle = '#5d6472'; ctx.fillRect(PX - 4, EY, 8, PY - EY);
+      ctx.strokeStyle = INK; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(PX, PY, PR, 0, 2 * PI); ctx.stroke(); dot(ctx, PX, PY, 4, INK);
+      const d = Math.max(-60, Math.min(60, 0.5 * a1 * t * t * 22));
+      const y1 = PY + Y0 - 60 + d, y2 = PY + Y0 - 60 - d;
+      const s1 = 18 + 6 * m1, s2 = 18 + 6 * m2;
+      ctx.strokeStyle = '#8a8475'; ctx.lineWidth = 1.6;
+      ctx.beginPath(); ctx.moveTo(PX - PR, PY); ctx.lineTo(PX - PR, y1); ctx.moveTo(PX + PR, PY); ctx.lineTo(PX + PR, y2); ctx.stroke();
+      ctx.fillStyle = '#fbe3da'; ctx.strokeStyle = C1; ctx.lineWidth = 2; ctx.fillRect(PX - PR - s1 / 2, y1, s1, s1); ctx.strokeRect(PX - PR - s1 / 2, y1, s1, s1);
+      ctx.fillStyle = '#dbe8f6'; ctx.strokeStyle = C2; ctx.fillRect(PX + PR - s2 / 2, y2, s2, s2); ctx.strokeRect(PX + PR - s2 / 2, y2, s2, s2);
+      label(ctx, 'm₁', PX - PR, y1 + s1 / 2 + 5, C1, 'center', SMALL); label(ctx, 'm₂', PX + PR, y2 + s2 / 2 + 5, C2, 'center', SMALL);
+      const arr = (x, y, len, col) => { if (Math.abs(len) < 2) return; ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineWidth = 2.4; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x, y + len); ctx.stroke(); const sg = Math.sign(len); ctx.beginPath(); ctx.moveTo(x - 5, y + len - 7 * sg); ctx.lineTo(x + 5, y + len - 7 * sg); ctx.lineTo(x, y + len); ctx.closePath(); ctx.fill(); };
+      arr(PX - PR - s1 / 2 - 16, y1 + s1 / 2, a1 * 7, C1); arr(PX + PR + s2 / 2 + 16, y2 + s2 / 2, -a1 * 7, C2);
+      arr(EX + EW + 26, EY + 90, al * 9, ADD);
+      if (al > 0.05) label(ctx, 'α', EX + EW + 34, EY + 80, ADD, 'left');
+      const x0 = 300;
+      ctx.font = FONT; ctx.textAlign = 'left'; ctx.fillStyle = INK;
+      ctx.fillText('g − α = ' + fmt(G - al, 1), x0, 196);
+      ctx.fillStyle = C1; ctx.fillText('ẍ₁ = ' + fmt(a1) + ' m/s²', x0, 220);
+      ctx.fillStyle = INK; ctx.fillText('T = ' + fmt(T) + ' N', x0, 244);
+      ctx.font = SMALL; ctx.fillStyle = MUT; ctx.fillText('相對電梯', x0, 268);
+    }
+    function readout() {
+      const { m1, m2, al, a1, T } = vals();
+      $('atM1v').textContent = fmt(m1, 1); $('atM2v').textContent = fmt(m2, 1); $('atAv').textContent = fmt(al, 1);
+      let msg = 'ẍ₁ = ' + fmt(a1) + ' m/s²（' + (a1 > 1e-9 ? 'm₁ 往下' : a1 < -1e-9 ? 'm₁ 往上' : '不動') + '）　T = ' + fmt(T) + ' N';
+      if (al >= 9.79) msg += '<br><b class="pos">α = g：張力為零，方塊相對電梯不動——失重</b>';
+      else if (al < 0.05) msg += '<br>α = 0：張力介於兩個重量 ' + fmt(Math.min(m1, m2) * G, 1) + ' N 與 ' + fmt(Math.max(m1, m2) * G, 1) + ' N 之間';
+      else msg += '<br>在電梯裡看，就像重力加速度只剩 g − α = ' + fmt(G - al, 1) + ' m/s²';
+      $('atOut').innerHTML = msg;
+    }
+    const lp = loop(dt => { if (!running) return false; t += dt; if (t > 2.6) t = 0; draw(); });
+    function update() { t = 0; draw(); readout(); }
+    ['atM1', 'atM2', 'atA'].forEach(id => $(id).addEventListener('input', update));
+    $('atGo').addEventListener('click', () => { t = 0; running = true; lp.start(); });
+    whenVisible(cv, () => { if (running) lp.start(); }, () => lp.stop());
+    update();
+  })();
+
+  // ---------- #28 與路徑無關 ----------
+  (function () {
+    const cv = $('cPath'), ctx = cv.getContext('2d'), W = cv.width, H = cv.height, MG = 9.8, FK = 2;
+    const F = frame(ctx, W, H, { x0: -0.4, x1: 4.6, y0: -0.4, y1: 4.9, pad: [30, 14, 14, 26], xt: numTicks(0, 4, 1), yt: numTicks(0, 4, 1), xl: 'x（m）', yl: 'z（m）' });
+    const N = 240, bez = (p, t) => { const u = 1 - t; return [u * u * u * p[0][0] + 3 * u * u * t * p[1][0] + 3 * u * t * t * p[2][0] + t * t * t * p[3][0], u * u * u * p[0][1] + 3 * u * u * t * p[1][1] + 3 * u * t * t * p[2][1] + t * t * t * p[3][1]]; };
+    const PATHS = [
+      t => [4 * t, 3 - 3 * t],
+      t => t < 4 / 7 ? [7 * t, 3] : [4, 3 - (t - 4 / 7) * 7],
+      t => bez([[0, 3], [0.6, 5.6], [3.2, 5.2], [4, 0]], t)
+    ].map(f => { const pts = [], cum = [0]; for (let i = 0; i <= N; i++) pts.push(f(i / N)); for (let i = 1; i <= N; i++) cum.push(cum[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1])); return { pts, cum }; });
+    const COL = [C1, C2, C3];
+    let sel = 0, i = 0, running = false;
+    function draw() {
+      frame(ctx, W, H, F.o);
+      PATHS.forEach((p, k) => { if (k === sel) return; ctx.strokeStyle = '#ddd8cd'; ctx.lineWidth = 2; ctx.beginPath(); p.pts.forEach(([x, z], j) => j ? ctx.lineTo(F.X(x), F.Y(z)) : ctx.moveTo(F.X(x), F.Y(z))); ctx.stroke(); });
+      const p = PATHS[sel];
+      ctx.strokeStyle = COL[sel]; ctx.lineWidth = 3; ctx.beginPath(); p.pts.forEach(([x, z], j) => j ? ctx.lineTo(F.X(x), F.Y(z)) : ctx.moveTo(F.X(x), F.Y(z))); ctx.stroke();
+      dot(ctx, F.X(0), F.Y(3), 6, INK); dot(ctx, F.X(4), F.Y(0), 6, INK);
+      label(ctx, 'A', F.X(0) - 10, F.Y(3) + 5, INK, 'right'); label(ctx, 'B', F.X(4) + 10, F.Y(0) - 8, INK, 'left');
+      const [x, z] = p.pts[i]; dot(ctx, F.X(x), F.Y(z), 8, COL[sel]);
+      const Wg = -MG * (z - 3), Wf = -FK * p.cum[i];
+      $('pathOut').innerHTML = '重力的功 <b>' + (Wg >= 0 ? '+' : '') + fmt(Wg, 1) + ' J</b>（只看高度差）　摩擦的功 <b style="color:' + COL[sel] + '">' + fmt(Wf, 1) + ' J</b>（已走 ' + fmt(p.cum[i]) + ' m）' + (i === N ? '<br>到 B 點：三條路徑的重力功都是 +29.4 J，摩擦功各不相同' : '');
+    }
+    const lp = loop(dt => { if (!running) return false; i = Math.min(N, i + Math.max(1, Math.round(dt * N / 2.4))); draw(); if (i >= N) { running = false; return false; } });
+    seg('path', v => { sel = +v; i = 0; running = true; draw(); lp.start(); });
+    let shown = false;
+    whenVisible(cv, () => { if (!shown) { shown = true; running = true; lp.start(); } else if (running) lp.start(); }, () => lp.stop());
+    draw();
+  })();
+
+  // ---------- #29 等高線與 −∇U（靜態） ----------
+  (function () {
+    const cv = $('cGrad'), ctx = cv.getContext('2d'), W = cv.width, H = cv.height;
+    clear(ctx, W, H);
+    const CX = W / 2, CY = H / 2 - 6, S = 52;
+    ctx.strokeStyle = '#cfc9bd'; ctx.lineWidth = 1.3;
+    [0.25, 0.75, 1.5, 2.5, 3.75, 5.25].forEach(c => { ctx.beginPath(); ctx.ellipse(CX, CY, Math.sqrt(c) * S, Math.sqrt(c / 2) * S, 0, 0, 2 * PI); ctx.stroke(); });
+    ctx.strokeStyle = ACC; ctx.fillStyle = ACC; ctx.lineWidth = 1.8;
+    for (let gx = -3.5; gx <= 3.51; gx += 0.7) for (let gy = -2.1; gy <= 2.11; gy += 0.7) {
+      const fx = -2 * gx, fy = -4 * gy, m = Math.hypot(fx, fy); if (m < 0.5) continue;
+      const L = Math.min(26, 8 + m * 2.2), ux = fx / m, uy = fy / m, x = CX + gx * S, y = CY - gy * S, x2 = x + ux * L, y2 = y - uy * L;
+      if (x < 16 || x > W - 16 || y < 14 || y > H - 30) continue;
+      ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x2, y2); ctx.stroke();
+      const a = Math.atan2(y2 - y, x2 - x); ctx.beginPath(); ctx.moveTo(x2, y2); ctx.lineTo(x2 - 7 * Math.cos(a - 0.4), y2 - 7 * Math.sin(a - 0.4)); ctx.lineTo(x2 - 7 * Math.cos(a + 0.4), y2 - 7 * Math.sin(a + 0.4)); ctx.closePath(); ctx.fill();
+    }
+    dot(ctx, CX, CY, 5, C1);
+    label(ctx, 'U 最低', CX + 8, CY - 8, C1, 'left', SMALL);
+    label(ctx, '箭頭 = −∇U：垂直等高線，指向下坡', W / 2, H - 10, ACC, 'center', SMALL);
+  })();
+
+  // ---------- #33 平衡點（靜態） ----------
+  (function () {
+    const cv = $('cEq'), ctx = cv.getContext('2d'), W = cv.width, H = cv.height;
+    const U = x => 0.8 * Math.cos(1.3 * x) + 0.06 * (x - 3.2) ** 2, h = 1e-4;
+    const d1 = x => (U(x + h) - U(x - h)) / (2 * h), d2 = x => (U(x + h) - 2 * U(x) + U(x - h)) / (h * h);
+    const F = frame(ctx, W, H, { x0: -0.9, x1: 7.6, y0: -1.05, y1: 1.85, pad: [20, 16, 18, 26], xl: 'x', yl: 'U(x)', grid: false });
+    curve(ctx, F, U, INK, 2.6);
+    const eqs = [];
+    for (let x = -0.85; x < 7.55; x += 0.01) if (d1(x) * d1(x + 0.01) < 0) { let a = x, b = x + 0.01; for (let k = 0; k < 40; k++) { const m = (a + b) / 2; if (d1(a) * d1(m) <= 0) b = m; else a = m; } eqs.push((a + b) / 2); }
+    eqs.forEach(x => { const st = d2(x) > 0; dot(ctx, F.X(x), F.Y(U(x)), 7, st ? ACC : C1); label(ctx, st ? '穩定' : '不穩定', F.X(x), F.Y(U(x)) + (st ? 24 : -14), st ? ACC : C1, 'center', SMALL); });
+    const xn = 3.75; dot(ctx, F.X(xn), F.Y(U(xn)), 6, AX);
+    const sl = d1(xn); ctx.strokeStyle = AX; ctx.lineWidth = 1.4; ctx.setLineDash([4, 3]); ctx.beginPath(); ctx.moveTo(F.X(xn - 0.5), F.Y(U(xn) - 0.5 * sl)); ctx.lineTo(F.X(xn + 0.5), F.Y(U(xn) + 0.5 * sl)); ctx.stroke(); ctx.setLineDash([]);
+    label(ctx, '斜率 ≠ 0，不是平衡點', F.X(xn) + 8, F.Y(U(xn)) + 34, MUT, 'left', SMALL);
+  })();
+
+  // ---------- #34 雙井位能 ----------
+  (function () {
+    const cv = $('cWell2'), ctx = cv.getContext('2d'), W = cv.width, H = cv.height;
+    const Z = y => -(y * y + 1) / (y ** 4 + 8), YM = 6;
+    function roots(E) {
+      const out = [], st = 0.002;
+      for (let y = -YM; y < YM; y += st) { const a = Z(y) - E, b = Z(y + st) - E; if (a === 0 || a * b < 0) { let lo = y, hi = y + st; for (let k = 0; k < 40; k++) { const m = (lo + hi) / 2; if ((Z(lo) - E) * (Z(m) - E) <= 0) hi = m; else lo = m; } out.push((lo + hi) / 2); } }
+      return out;
+    }
+    function draw() {
+      const E = +$('wlE').value; $('wlEv').textContent = fmt(E, 3);
+      const F = frame(ctx, W, H, { x0: -YM, x1: YM, y0: -0.29, y1: 0.06, xt: numTicks(-6, 6, 2), yt: [[-0.25, '−1/4'], [-0.125, '−1/8'], [0, '0']], xl: 'x / d', pad: [40, 14, 14, 30] });
+      // 可到達區域
+      ctx.fillStyle = 'rgba(31,111,92,.14)';
+      ctx.beginPath(); let on = false;
+      for (let i = 0; i <= 600; i++) { const y = -YM + 2 * YM * i / 600, z = Z(y); if (z <= E) { if (!on) { ctx.moveTo(F.X(y), F.Y(E)); on = true; } ctx.lineTo(F.X(y), F.Y(z)); } else if (on) { ctx.lineTo(F.X(y), F.Y(E)); ctx.closePath(); on = false; } }
+      if (on) { ctx.lineTo(F.X(YM), F.Y(E)); ctx.closePath(); }
+      ctx.fill();
+      curve(ctx, F, Z, INK, 2.6, null, 600);
+      ctx.strokeStyle = ACC; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(F.X(-YM), F.Y(E)); ctx.lineTo(F.X(YM), F.Y(E)); ctx.stroke();
+      dot(ctx, F.X(0), F.Y(-0.125), 5, C1); dot(ctx, F.X(-Math.SQRT2), F.Y(-0.25), 5, ACC); dot(ctx, F.X(Math.SQRT2), F.Y(-0.25), 5, ACC);
+      const rs = E < 0 ? roots(E) : [];
+      rs.forEach(y => dot(ctx, F.X(y), F.Y(E), 5.5, C1));
+      label(ctx, 'E', F.X(YM) - 6, F.Y(E) - 6, ACC, 'right');
+      let msg;
+      if (E < -0.25) msg = '能量低於谷底 −W/4：<b>不可能</b>';
+      else if (E < -0.125 - 1e-3) msg = '<b>困在一個井裡</b>（左或右，看從哪邊出發）';
+      else if (E <= -0.125 + 1e-3) msg = '<b>剛好到峰頂 −W/8</b>：轉折點在 ±2√2 d ≈ ±2.83 d';
+      else if (E < 0) msg = '越過中間的峰，<b>在兩井之間來回</b>';
+      else msg = 'E ≥ 0：沒有轉折點，<b>跑到無窮遠</b>（無界）';
+      if (rs.length && Math.abs(E + 0.125) > 1e-3) msg += '<br>轉折點 x/d = ' + rs.map(y => fmt(y)).join('、');
+      $('wlOut').innerHTML = msg;
+    }
+    $('wlE').addEventListener('input', draw); draw();
+  })();
+})();
+</script>
+
+<script>
+(function () {
+  const wrap = document.querySelector('.wrap');
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const firstPart = document.querySelector('.wrap > .part');
+  const scrolly = document.createElement('div'); scrolly.className = 'scrolly';
+  const steps = document.createElement('div'); steps.className = 'steps';
+  const stage = document.createElement('div'); stage.className = 'stage'; stage.setAttribute('aria-live', 'polite');
+  wrap.insertBefore(scrolly, firstPart);
+  Array.from(wrap.querySelectorAll(':scope > .part, :scope > .slide')).forEach(n => steps.appendChild(n));
+  scrolly.appendChild(steps); scrolly.appendChild(stage);
+
+  const items = slides.map(s => {
+    const it = document.createElement('div'); it.className = 'stage-item';
+    const lab = document.createElement('div'); lab.className = 'stage-label';
+    lab.textContent = s.dataset.part + '　·　' + s.querySelector('.slide-no').textContent + ' / ' + slides.length;
+    it.appendChild(lab); stage.appendChild(it);
+    return { s, it, fig: s.querySelector('.fig') };
+  });
+
+  const mq = window.matchMedia('(min-width: 900px)');
+  let current = null;
+  function layout() {
+    if (mq.matches) { items.forEach(o => o.it.appendChild(o.fig)); document.body.classList.add('is-scrolly'); }
+    else { items.forEach(o => o.s.appendChild(o.fig)); document.body.classList.remove('is-scrolly'); current = null; }
+    pick();
+  }
+  function pick() {
+    const h = document.documentElement;
+    document.querySelector('.progress').style.width = (h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight) * 100) + '%';
+    if (!mq.matches) return;
+    const line = window.innerHeight * 0.45;
+    let best = items[0], dist = Infinity;
+    items.forEach(o => { const r = o.s.getBoundingClientRect(); const d = line < r.top ? r.top - line : (line > r.bottom ? line - r.bottom : 0); if (d < dist) { dist = d; best = o; } });
+    if (best === current) return;
+    current = best;
+    items.forEach(o => { o.s.classList.toggle('is-active', o === best); o.it.classList.toggle('on', o === best); });
+  }
+  // 窄螢幕：捲到時淡入
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -12% 0px' });
+    slides.forEach(s => { if (!mq.matches) { s.classList.add('reveal'); io.observe(s); } });
+  }
+  window.addEventListener('scroll', () => requestAnimationFrame(pick), { passive: true });
+  window.addEventListener('resize', pick);
+  if (mq.addEventListener) mq.addEventListener('change', layout); else mq.addListener(layout);
+  layout();
+})();
+</script>
+</body>
+</html>
