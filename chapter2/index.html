@@ -1,0 +1,1654 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>從庫侖定律到電容——Griffiths 第 2 章導讀</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+<style>
+  :root {
+    color-scheme: light;
+    --bg: #f4f2ed; --card: #ffffff; --ink: #1f2430; --muted: #5d6472; --line: #e2ded5; --soft: #f3f0e9;
+    --pos: #d9542b; --neg: #2d7dd2; --accent: #1f6f5c; --warn: #b7791f; --add: #6b5bb5;
+    --font: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+    --serif: "Noto Serif TC", "Songti TC", serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font); font-size: 15px; line-height: 1.7; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 32px 20px 80px; }
+  .review { background: #fff8e8; border: 1px solid #ecd9a8; border-radius: 10px; padding: 12px 16px; font-size: 13.5px; margin-bottom: 20px; }
+  h1 { font-family: var(--serif); font-size: 32px; line-height: 1.25; margin: 0 0 6px; }
+  .sub { color: var(--muted); margin: 0 0 18px; }
+  .toc { columns: 3 240px; font-size: 13px; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px 18px; margin-bottom: 30px; }
+  .toc a { color: var(--ink); text-decoration: none; display: block; }
+  .toc a:hover { color: var(--accent); }
+  .toc b { display: block; color: var(--accent); margin-top: 4px; break-after: avoid; }
+  .part { font-family: var(--serif); font-size: 22px; margin: 36px 0 12px; padding-top: 8px; border-top: 2px solid var(--ink); }
+
+  .slide { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 26px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 24px 26px; margin-bottom: 18px; position: relative; scroll-margin-top: 16px; }
+  .slide-no { position: absolute; top: -10px; left: 18px; background: var(--ink); color: #fff; font-size: 12px; font-weight: 700; padding: 1px 10px; border-radius: 999px; }
+  .kicker { font-size: 12px; letter-spacing: .1em; color: var(--accent); font-weight: 700; }
+  .slide h2 { font-family: var(--serif); font-size: 22px; line-height: 1.35; margin: 4px 0 10px; }
+  .slide p { margin: 0 0 9px; }
+  .slide ul, .slide ol { margin: 0 0 9px; padding-left: 1.25em; }
+  .slide li { margin-bottom: 3px; }
+  .eq { overflow-x: auto; overflow-y: hidden; margin: 4px 0 10px; position: relative; }
+  .text { min-width: 0; }
+  .src { font-size: 12.5px; color: var(--muted); margin-top: 6px; }
+  .tag { display: inline-block; font-size: 11.5px; font-weight: 700; color: var(--add); border: 1px solid #c9c0ea; background: #f4f1fc; border-radius: 4px; padding: 0 6px; margin-right: 4px; vertical-align: 1px; }
+  .note { background: var(--soft); border-radius: 8px; padding: 9px 12px; font-size: 14px; margin: 6px 0 9px; }
+  .note.warn { border-left: 3px solid var(--warn); border-radius: 0 8px 8px 0; }
+  .note.good { border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; }
+  .ex { font-size: 13.5px; color: var(--muted); border-top: 1px dashed var(--line); padding-top: 8px; margin-top: 10px; }
+  .ex b { color: var(--ink); }
+  .pos { color: var(--pos); font-weight: 700; } .neg { color: var(--neg); font-weight: 700; } .ok { color: var(--accent); font-weight: 700; }
+
+  .fig { display: flex; flex-direction: column; align-items: center; justify-content: center; min-width: 0; }
+  .fig svg, .fig canvas { width: 100%; height: auto; display: block; max-width: 460px; }
+  .fig canvas { border-radius: 8px; border: 1px solid var(--line); }
+  .fig canvas + canvas { margin-top: 8px; }
+  .cap { font-size: 12.5px; color: var(--muted); text-align: center; margin-top: 6px; }
+  .ctl { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 12px; margin-top: 8px; font-size: 13px; }
+  .ctl button { font: inherit; font-size: 12.5px; border: 1px solid var(--ink); background: #fff; color: var(--ink); padding: 3px 12px; border-radius: 999px; cursor: pointer; }
+  .ctl button.on { background: var(--ink); color: #fff; }
+  .ctl input[type=range] { width: 170px; accent-color: var(--accent); }
+  .ctl label { display: inline-flex; align-items: center; gap: 4px; }
+  .ctl output { min-width: 3.2em; font-variant-numeric: tabular-nums; }
+  .readout { font-size: 13px; text-align: center; margin-top: 6px; font-variant-numeric: tabular-nums; max-width: 460px; }
+  .formula-card { width: 100%; max-width: 460px; background: var(--soft); border-radius: 10px; padding: 14px 16px; }
+  .formula-card .eq { margin: 4px 0; }
+  .formula-card .step { font-size: 12.5px; color: var(--muted); margin-top: 6px; }
+  table.mini { border-collapse: collapse; font-size: 13px; width: 100%; max-width: 460px; }
+  table.mini th, table.mini td { border-bottom: 1px solid var(--line); padding: 5px 6px; text-align: left; vertical-align: top; }
+  table.mini th { background: var(--soft); font-weight: 700; }
+  footer { margin-top: 40px; font-size: 13px; color: var(--muted); }
+
+  @media (max-width: 820px) {
+    .slide { grid-template-columns: minmax(0, 1fr); padding: 20px 16px; }
+    .wrap { padding: 20px 14px 60px; }
+  }
+
+  /* ===== 第 4 階段：捲動版面 ===== */
+  html { scroll-behavior: smooth; }
+  .progress { position: fixed; left: 0; top: 0; height: 3px; width: 0; background: var(--accent); z-index: 30; }
+  .hero { min-height: 86vh; display: flex; flex-direction: column; justify-content: center; max-width: 760px; }
+  .hero .kicker { font-size: 13px; }
+  .hero h1 { font-size: clamp(34px, 6vw, 58px); margin: 10px 0 12px; }
+  .hero .sub { font-size: 16px; }
+  .hero .cue { margin-top: 26px; font-size: 13px; color: var(--muted); }
+  .hero .cue span { display: inline-block; animation: bob 1.6s ease-in-out infinite; }
+  @keyframes bob { 50% { transform: translateY(5px); } }
+  details.toc-box { margin-top: 18px; font-size: 13px; }
+  details.toc-box summary { cursor: pointer; color: var(--accent); font-weight: 700; }
+  details.toc-box .toc { margin: 10px 0 0; }
+
+  .scrolly { display: block; }
+  .stage { display: none; }
+  .slide.reveal { opacity: 0; transform: translateY(18px); transition: opacity .5s ease, transform .5s ease; }
+  .slide.reveal.in { opacity: 1; transform: none; }
+
+  @media (min-width: 900px) {
+    .wrap { max-width: 1260px; }
+    body.is-scrolly .scrolly { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 36px; align-items: start; }
+    body.is-scrolly .steps .eq .katex { font-size: 1.02em; }
+    body.is-scrolly .steps { padding: 6vh 0 40vh; }
+    body.is-scrolly .steps .slide { display: block; margin: 0 0 42vh; opacity: .42; transition: opacity .35s ease, border-color .35s ease, box-shadow .35s ease; }
+    body.is-scrolly .steps .slide.is-active { opacity: 1; border-color: #b9d3c8; box-shadow: 0 8px 28px rgba(31,36,48,.07); }
+    body.is-scrolly .steps .part { margin: 10vh 0 18px; }
+    body.is-scrolly .stage { display: block; position: sticky; top: 3vh; height: 94vh; }
+    .stage-item { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; align-items: center;
+      background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 44px 22px 22px; overflow: auto;
+      opacity: 0; transform: translateY(16px) scale(.985); transition: opacity .45s ease, transform .45s ease; pointer-events: none; }
+    .stage-item.on { opacity: 1; transform: none; pointer-events: auto; }
+    .stage-item .fig { width: 100%; }
+    .stage-item .fig svg, .stage-item .fig canvas { max-width: 520px; max-height: 66vh; width: auto; max-width: min(520px, 100%); }
+    .stage-item .fig table.mini { max-width: 520px; }
+    .stage-label { position: absolute; top: 14px; left: 18px; font-size: 12px; color: var(--muted); letter-spacing: .06em; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .slide.reveal, .stage-item, .steps .slide { transition: none !important; }
+    .hero .cue span { animation: none; }
+  }
+
+  /* ===== 學期講義：回首頁連結 ===== */
+  .home-link { align-self: flex-start; font-size: 13px; font-weight: 700; color: var(--accent); text-decoration: none; margin-bottom: 6px; }
+  .home-link:hover { text-decoration: underline; }
+  footer a { color: var(--accent); }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="progress"></div>
+<header class="hero">
+  <a class="home-link" href="../index.html">← 回學期首頁</a>
+  <h1>從庫侖定律到電容</h1>
+  <p class="sub">Griffiths《Introduction to Electrodynamics》第 4 版・第 2 章 Electrostatics 導讀｜學期講義</p>
+  <details class="toc-box"><summary>目錄（36 張）</summary><nav class="toc" id="toc"></nav></details>
+  <div class="cue">往下捲動 <span>↓</span></div>
+</header>
+
+<!-- ================= 開場 ================= -->
+<div class="part">開場</div>
+
+<section class="slide" id="s1" data-part="開場">
+  <span class="slide-no">1</span>
+  <div class="text">
+    <div class="kicker">開場 · §2.1.1</div>
+    <h2>靜電學</h2>
+    <p>電動力學要解的基本問題：一組<b>源電荷</b>（source charges）\(q_1, q_2, \dots\) 對另一個<b>試驗電荷</b>（test charge）\(Q\) 施多大的力？源電荷的位置（作為時間的函數）是已知的，要求的是試驗電荷的軌跡。</p>
+    <p>一般情況很複雜：\(Q\) 受的力還依賴兩者的速度和源電荷的加速度，而且電磁訊息以光速傳遞，要看的是「訊息出發時」源電荷的狀態。完整的答案要到第 10 章。</p>
+    <p>所以第 2 章先處理最簡單的特例：<b>靜電學</b>（electrostatics），也就是<b>源電荷全部靜止</b>（試驗電荷可以動）。</p>
+    <div class="src">原書 p.57–58</div>
+  </div>
+  <div class="fig">
+    <svg viewBox="0 0 460 260" role="img" aria-label="三個源電荷對試驗電荷施力">
+      <defs><marker id="arK" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#1f2430"/></marker></defs>
+      <g stroke="#d6d2c8" stroke-dasharray="4 4" stroke-width="1.2">
+        <line x1="90" y1="70" x2="360" y2="120"/><line x1="70" y1="170" x2="360" y2="120"/><line x1="150" y1="215" x2="360" y2="120"/>
+      </g>
+      <g stroke="#1f2430" stroke-width="2.2" marker-end="url(#arK)">
+        <line x1="360" y1="120" x2="414" y2="130"/><line x1="360" y1="120" x2="318" y2="127"/><line x1="360" y1="120" x2="405" y2="100"/>
+      </g>
+      <circle cx="90" cy="70" r="13" fill="#d9542b"/><text x="90" y="75" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">+</text>
+      <circle cx="70" cy="170" r="13" fill="#2d7dd2"/><text x="70" y="175" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">−</text>
+      <circle cx="150" cy="215" r="13" fill="#d9542b"/><text x="150" y="220" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">+</text>
+      <g font-size="13" fill="#1f2430"><text x="112" y="66">q₁</text><text x="40" y="196">q₂</text><text x="172" y="232">q₃</text></g>
+      <circle cx="360" cy="120" r="12" fill="#5d6472"/><text x="360" y="125" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">Q</text>
+      <text x="100" y="30" text-anchor="middle" font-size="13.5" fill="#5d6472">源電荷（靜止）</text>
+      <text x="370" y="170" text-anchor="middle" font-size="13.5" fill="#5d6472">試驗電荷</text>
+    </svg>
+    <div class="cap">源電荷對試驗電荷施力（仿原書 Fig. 2.1）</div>
+  </div>
+</section>
+
+<section class="slide" id="s2" data-part="開場">
+  <span class="slide-no">2</span>
+  <div class="text">
+    <div class="kicker">開場 · §2.1.2</div>
+    <h2>兩條物理輸入</h2>
+    <p>靜電學的物理只有兩條，兩條都是實驗事實：</p>
+    <ol>
+      <li><b>庫侖定律</b>（Coulomb's law）：兩個靜止點電荷之間的力。</li>
+      <li><b>疊加原理</b>（principle of superposition）：多個電荷對 \(Q\) 的總力，就是每個電荷單獨作用時的力相加。</li>
+    </ol>
+    <p>作者的總結：這兩條構成了靜電學的物理輸入；其餘的部分，除了物質的某些特殊性質之外，都只是這兩條規則的數學展開。</p>
+    <p>本章後面的電場、高斯定律、電位、能量、導體，都是從這兩條推出來的。</p>
+    <div class="src">原書 p.57–58</div>
+  </div>
+  <div class="fig">
+    <svg viewBox="0 0 460 280" role="img" aria-label="兩條規則推出整章">
+      <defs><marker id="arG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#5d6472" stroke-width="1.6"/></marker></defs>
+      <g font-size="14" fill="#1f2430">
+        <rect x="40" y="16" width="170" height="54" rx="8" fill="#e6efe9" stroke="#1f6f5c"/><text x="125" y="40" text-anchor="middle" font-weight="700">庫侖定律</text><text x="125" y="60" text-anchor="middle" font-size="12.5" fill="#1f6f5c">實驗 · Eq. 2.1</text>
+        <rect x="250" y="16" width="170" height="54" rx="8" fill="#e6efe9" stroke="#1f6f5c"/><text x="335" y="40" text-anchor="middle" font-weight="700">疊加原理</text><text x="335" y="60" text-anchor="middle" font-size="12.5" fill="#1f6f5c">實驗</text>
+        <line x1="125" y1="70" x2="215" y2="100" stroke="#5d6472" stroke-width="1.5" marker-end="url(#arG)"/><line x1="335" y1="70" x2="245" y2="100" stroke="#5d6472" stroke-width="1.5" marker-end="url(#arG)"/>
+        <rect x="150" y="104" width="160" height="34" rx="8" fill="#fff" stroke="#5d6472"/><text x="230" y="126" text-anchor="middle">電場 E（§2.1）</text>
+        <rect x="70" y="160" width="150" height="34" rx="8" fill="#fff" stroke="#5d6472"/><text x="145" y="182" text-anchor="middle">高斯定律（§2.2）</text>
+        <rect x="240" y="160" width="150" height="34" rx="8" fill="#fff" stroke="#5d6472"/><text x="315" y="182" text-anchor="middle">∇×E = 0（§2.2）</text>
+        <line x1="210" y1="138" x2="160" y2="158" stroke="#5d6472" stroke-width="1.3" marker-end="url(#arG)"/><line x1="250" y1="138" x2="300" y2="158" stroke="#5d6472" stroke-width="1.3" marker-end="url(#arG)"/>
+        <rect x="40" y="216" width="120" height="34" rx="8" fill="#f3f0e9"/><text x="100" y="238" text-anchor="middle">電位（§2.3）</text>
+        <rect x="170" y="216" width="120" height="34" rx="8" fill="#f3f0e9"/><text x="230" y="238" text-anchor="middle">能量（§2.4）</text>
+        <rect x="300" y="216" width="120" height="34" rx="8" fill="#f3f0e9"/><text x="360" y="238" text-anchor="middle">導體（§2.5）</text>
+        <text x="230" y="272" text-anchor="middle" font-size="12.5" fill="#5d6472">下面三層都只是數學展開</text>
+      </g>
+    </svg>
+  </div>
+</section>
+
+<section class="slide" id="s3" data-part="開場">
+  <span class="slide-no">3</span>
+  <div class="text">
+    <div class="kicker">開場</div>
+    <h2>本章地圖</h2>
+    <p>靜電學有三個基本量：電荷密度 \(\rho\)、電場 \(\mathbf E\)、電位 \(V\)。到 §2.3 結束時，連接它們的六條關係會全部到齊（原書 Fig. 2.35）：</p>
+    <ul>
+      <li><b>§2.1</b>：由 \(\rho\) 積分求 \(\mathbf E\)。</li>
+      <li><b>§2.2</b>：反過來，\(\mathbf E\) 的散度與旋度給出 \(\rho\)。</li>
+      <li><b>§2.3</b>：引入 \(V\)，補上 \(\mathbf E \leftrightarrow V\) 與 \(\rho \leftrightarrow V\) 四條邊。</li>
+      <li><b>§2.4–2.5</b>：用這套語言談能量，以及導體和電容。</li>
+    </ul>
+    <div class="note"><b>閱讀前</b>：會用到第 1 章的散度定理、Stokes 定理與 δ 函數。<br><b>符號</b>：課本裡的手寫體 r（源點到場點的分離向量），本頁一律寫成 \(\mathbf r - \mathbf r'\)；它的單位向量寫成 \(\frac{\mathbf r-\mathbf r'}{|\mathbf r-\mathbf r'|}\)。</div>
+    <div class="src">原書 p.85–86，Fig. 2.35</div>
+  </div>
+  <div class="fig">
+    <svg viewBox="0 0 460 290" role="img" aria-label="rho、E、V 三角形與各節">
+      <g stroke-width="2" fill="none">
+        <line x1="230" y1="50" x2="88" y2="222" stroke="#b7791f"/>
+        <line x1="88" y1="222" x2="372" y2="222" stroke="#1f6f5c"/>
+        <line x1="372" y1="222" x2="230" y2="50" stroke="#6b5bb5"/>
+      </g>
+      <g font-family="serif" font-size="24" font-weight="700" text-anchor="middle" fill="#1f2430">
+        <circle cx="230" cy="42" r="24" fill="#fff" stroke="#1f2430"/><text x="230" y="50">ρ</text>
+        <circle cx="80" cy="228" r="24" fill="#fff" stroke="#1f2430"/><text x="80" y="236">E</text>
+        <circle cx="380" cy="228" r="24" fill="#fff" stroke="#1f2430"/><text x="380" y="236">V</text>
+      </g>
+      <g font-size="13" fill="#1f2430">
+        <text x="70" y="120" fill="#b7791f" font-weight="700">§2.1 積分</text><text x="70" y="138" fill="#b7791f" font-weight="700">§2.2 散度、旋度</text>
+        <text x="230" y="250" text-anchor="middle" fill="#1f6f5c" font-weight="700">§2.3 線積分 ⇄ 梯度</text>
+        <text x="304" y="120" fill="#6b5bb5" font-weight="700">§2.3 積分</text><text x="304" y="138" fill="#6b5bb5" font-weight="700">§2.3 泊松方程</text>
+      </g>
+      <text x="230" y="282" text-anchor="middle" font-size="12.5" fill="#5d6472">§2.4 能量・§2.5 導體：把三者用在實際物體上</text>
+    </svg>
+  </div>
+</section>
+
+<!-- ================= Part 1 ================= -->
+<div class="part">Part 1　§2.1 電場</div>
+
+<section class="slide" id="s4" data-part="Part 1">
+  <span class="slide-no">4</span>
+  <div class="text">
+    <div class="kicker">Part 1 · §2.1.2</div>
+    <h2>庫侖定律</h2>
+    <p>靜止點電荷 \(q\) 對試驗電荷 \(Q\) 的力（Eq. 2.1）：</p>
+    <div class="eq">\[ \mathbf F = \frac{1}{4\pi\epsilon_0}\frac{qQ}{|\mathbf r-\mathbf r'|^2}\,\frac{\mathbf r-\mathbf r'}{|\mathbf r-\mathbf r'|} \]</div>
+    <ul>
+      <li>\(\mathbf r'\) 是源電荷 \(q\) 的位置，\(\mathbf r\) 是試驗電荷 \(Q\) 的位置；分離向量 \(\mathbf r - \mathbf r'\) 從源點指向場點（Eq. 2.2）。</li>
+      <li>力沿兩者連線，大小與距離平方成反比；同號相斥、異號相吸。</li>
+      <li>\(\epsilon_0 = 8.85\times10^{-12}\ \text{C}^2/(\text{N}\cdot\text{m}^2)\) 叫真空電容率（permittivity of free space），作者說這個名字「可笑」。</li>
+    </ul>
+    <p>這是實驗結果，不是推導出來的。</p>
+    <div class="src">原書 p.58，Eq. 2.1–2.2</div>
+  </div>
+  <div class="fig">
+    <svg viewBox="0 0 460 260" role="img" aria-label="源點、場點與分離向量">
+      <defs>
+        <marker id="arD" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#5d6472"/></marker>
+        <marker id="arA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#1f6f5c"/></marker>
+      </defs>
+      <circle cx="60" cy="220" r="4" fill="#1f2430"/><text x="44" y="240" font-size="13" fill="#5d6472">原點</text>
+      <line x1="60" y1="220" x2="160" y2="156" stroke="#5d6472" stroke-width="1.8" marker-end="url(#arD)"/>
+      <line x1="60" y1="220" x2="348" y2="86" stroke="#5d6472" stroke-width="1.8" marker-end="url(#arD)"/>
+      <line x1="178" y1="146" x2="344" y2="90" stroke="#1f6f5c" stroke-width="3" marker-end="url(#arA)"/>
+      <circle cx="170" cy="150" r="12" fill="#d9542b"/><text x="170" y="155" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">q</text>
+      <circle cx="360" cy="80" r="12" fill="#5d6472"/><text x="360" y="85" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">Q</text>
+      <g font-size="15" fill="#1f2430" font-family="serif" font-weight="700">
+        <text x="92" y="176">r′</text><text x="214" y="170">r</text>
+        <text x="236" y="104" fill="#1f6f5c">r − r′</text>
+      </g>
+      <text x="170" y="128" text-anchor="middle" font-size="12.5" fill="#5d6472">源點</text><text x="398" y="74" font-size="12.5" fill="#5d6472">場點</text>
+    </svg>
+    <div class="cap">分離向量從源點 r′ 指向場點 r（仿原書 Fig. 2.2）</div>
+  </div>
+</section>
+
+<section class="slide" id="s5" data-part="Part 1">
+  <span class="slide-no">5</span>
+  <div class="text">
+    <div class="kicker">Part 1 · §2.1.1</div>
+    <h2>疊加原理是實驗事實</h2>
+    <p>任兩個電荷之間的作用，完全不受其他電荷存在與否的影響。所以總力就是逐一相加：</p>
+    <div class="eq">\[ \mathbf F = \mathbf F_1 + \mathbf F_2 + \mathbf F_3 + \cdots \]</div>
+    <p>作者在註腳強調，這<b>不是邏輯必然</b>：如果力正比於總電荷的平方，\((q_1+q_2)^2 \neq q_1^2 + q_2^2\)，就會出現交叉項，疊加原理便不成立。</p>
+    <p>後面會看到，電場和電位都能疊加；但<b>能量不能</b>（§2.4），原因正是能量是場的二次式。</p>
+    <div class="src">原書 p.57（註 1）</div>
+  </div>
+  <div class="fig">
+    <svg viewBox="0 0 460 250" role="img" aria-label="三個力頭尾相接得到合力">
+      <defs><marker id="arK5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="context-stroke"/></marker></defs>
+      <circle cx="60" cy="60" r="12" fill="#d9542b"/><circle cx="50" cy="180" r="12" fill="#2d7dd2"/><circle cx="140" cy="220" r="12" fill="#d9542b"/>
+      <g font-size="13" fill="#1f2430"><text x="78" y="56">q₁</text><text x="20" y="208">q₂</text><text x="158" y="236">q₃</text></g>
+      <circle cx="230" cy="130" r="11" fill="#5d6472"/><text x="230" y="135" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">Q</text>
+      <g stroke-width="2.4" fill="none">
+        <line x1="240" y1="128" x2="308" y2="110" stroke="#b7791f" marker-end="url(#arK5)"/>
+        <line x1="310" y1="110" x2="296" y2="166" stroke="#6b5bb5" marker-end="url(#arK5)"/>
+        <line x1="298" y1="168" x2="360" y2="170" stroke="#1f6f5c" marker-end="url(#arK5)"/>
+        <line x1="241" y1="133" x2="356" y2="168" stroke="#1f2430" stroke-width="3.4" marker-end="url(#arK5)"/>
+      </g>
+      <g font-size="14" font-weight="700"><text x="262" y="106" fill="#b7791f">F₁</text><text x="312" y="146" fill="#6b5bb5">F₂</text><text x="330" y="194" fill="#1f6f5c">F₃</text><text x="276" y="170" fill="#1f2430">F</text></g>
+      <text x="300" y="232" text-anchor="middle" font-size="12.5" fill="#5d6472">頭尾相接：總力是向量和</text>
+    </svg>
+  </div>
+</section>
+
+<section class="slide" id="s6" data-part="Part 1">
+  <span class="slide-no">6</span>
+  <div class="text">
+    <div class="kicker">Part 1 · §2.1.3</div>
+    <h2>電場</h2>
+    <p>把各個庫侖力相加，\(Q\) 可以提出來（Eq. 2.3–2.4）：</p>
+    <div class="eq">\[ \mathbf F = Q\mathbf E, \qquad \mathbf E(\mathbf r) \equiv \frac{1}{4\pi\epsilon_0}\sum_{i=1}^{n}\frac{q_i}{|\mathbf r-\mathbf r_i'|^2}\,\frac{\mathbf r-\mathbf r_i'}{|\mathbf r-\mathbf r_i'|} \]</div>
+    <ul>
+      <li>\(\mathbf E\) 是源電荷的<b>電場</b>（electric field）。它依賴場點的位置，但和試驗電荷 \(Q\) 無關：它是「如果在這裡放一個試驗電荷，每單位電荷會受的力」。</li>
+      <li>場「是」什麼？作者說他只能告訴你怎麼算場、算出來之後它能為你做什麼，不能告訴你它是什麼；但他鼓勵你把它看成真實的物理實體。</li>
+    </ul>
+    <p class="ex" style="margin-top:4px">順帶：書中 Ex. 2.1 算的是兩個等量電荷中垂線上的場，就是右圖把 P 放在中垂線上的情況。</p>
+    <div class="src">原書 p.59–60，Eq. 2.3–2.4</div>
+  </div>
+  <div class="fig">
+    <canvas id="cVec" width="420" height="340" aria-label="兩個點電荷在 P 點的電場與向量和"></canvas>
+    <div class="ctl"><span>q₂ 與 q₁：</span><button class="on" data-vs="same">同號</button><button data-vs="opp">異號</button></div>
+    <div class="cap">拖動 q₁、q₂ 或 P（觸控：先點一下，再點要放的位置）。E₁、E₂、E 用同一比例畫</div>
+  </div>
+</section>
+
+<section class="slide" id="s7" data-part="Part 1">
+  <span class="slide-no">7</span>
+  <div class="text">
+    <div class="kicker">Part 1 · §2.1.4</div>
+    <h2>連續分布</h2>
+    <p>電荷連續分布時，求和換成積分（Eq. 2.5）：</p>
+    <div class="eq">\[ \mathbf E(\mathbf r) = \frac{1}{4\pi\epsilon_0}\int\frac{1}{|\mathbf r-\mathbf r'|^2}\,\frac{\mathbf r-\mathbf r'}{|\mathbf r-\mathbf r'|}\,dq \]</div>
+    <p>\(dq\) 依分布方式換成線電荷 \(\lambda\,dl'\)、面電荷 \(\sigma\,da'\) 或體電荷 \(\rho\,d\tau'\)（Eq. 2.6–2.8）。體電荷的版本是：</p>
+    <div class="eq">\[ \mathbf E(\mathbf r) = \frac{1}{4\pi\epsilon_0}\int\frac{\rho(\mathbf r')}{|\mathbf r-\mathbf r'|^2}\,\frac{\mathbf r-\mathbf r'}{|\mathbf r-\mathbf r'|}\,d\tau' \]</div>
+    <ul>
+      <li>Eq. 2.8 本身也常被叫做「庫侖定律」：它離 Eq. 2.1 只有一步，而體電荷在某種意義上是最一般、最真實的情況。</li>
+      <li>源點的座標一律加撇號（\(\mathbf r'\)），和場點 \(\mathbf r\) 區分。</li>
+    </ul>
+    <div class="src">原書 p.61–62，Eq. 2.5–2.8</div>
+  </div>
+  <div class="fig">
+    <svg viewBox="0 0 460 230" role="img" aria-label="線、面、體三種電荷元素">
+      <defs><marker id="arK7" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#1f6f5c"/></marker></defs>
+      <g font-size="13" fill="#1f2430">
+        <path d="M20 190 C 50 150, 90 200, 130 160" fill="none" stroke="#d9542b" stroke-width="3"/>
+        <path d="M72 178 C 80 176, 90 180, 98 178" fill="none" stroke="#1f2430" stroke-width="6" stroke-linecap="round"/>
+        <line x1="85" y1="172" x2="85" y2="70" stroke="#1f6f5c" stroke-width="1.6" marker-end="url(#arK7)"/>
+        <text x="75" y="222" text-anchor="middle" font-weight="700">線：λ dl′</text>
+        <path d="M170 200 L 210 150 L 300 150 L 260 200 Z" fill="#f6d5c8" stroke="#d9542b"/>
+        <path d="M222 182 L 230 172 L 248 172 L 240 182 Z" fill="#1f2430"/>
+        <line x1="235" y1="172" x2="235" y2="70" stroke="#1f6f5c" stroke-width="1.6" marker-end="url(#arK7)"/>
+        <text x="235" y="222" text-anchor="middle" font-weight="700">面：σ da′</text>
+        <ellipse cx="385" cy="170" rx="58" ry="36" fill="#f6d5c8" stroke="#d9542b"/>
+        <rect x="378" y="163" width="14" height="14" fill="#1f2430"/>
+        <line x1="385" y1="160" x2="385" y2="70" stroke="#1f6f5c" stroke-width="1.6" marker-end="url(#arK7)"/>
+        <text x="385" y="222" text-anchor="middle" font-weight="700">體：ρ dτ′</text>
+      </g>
+      <g font-size="13" fill="#1f2430"><circle cx="85" cy="54" r="5"/><circle cx="235" cy="54" r="5"/><circle cx="385" cy="54" r="5"/><text x="96" y="50">P</text><text x="246" y="50">P</text><text x="396" y="50">P</text></g>
+      <text x="230" y="24" text-anchor="middle" font-size="12.5" fill="#5d6472">每一小塊都當成點電荷 dq，再全部加起來</text>
+    </svg>
+  </div>
+</section>
+
+<section class="slide" id="s8" data-part="Part 1">
+  <span class="slide-no">8</span>
+  <div class="text">
+    <div class="kicker">Part 1 · §2.1.4</div>
+    <h2>單位向量不能提出積分</h2>
+    <p>積分裡的單位向量 \(\frac{\mathbf r-\mathbf r'}{|\mathbf r-\mathbf r'|}\) <b>不是常數</b>：源點 \(\mathbf r'\) 一動，它的方向就跟著變。所以不能把它提到積分外面。</p>
+    <ul>
+      <li>實際計算時要拆成直角座標分量：\(\hat{\mathbf x}, \hat{\mathbf y}, \hat{\mathbf z}\) 是常數，可以提出來。</li>
+      <li>即使用曲線座標做積分，分量也要用直角座標的。</li>
+    </ul>
+    <p>書中 Ex. 2.2 用這個方法算有限長線電荷中垂線上的場；讓長度趨於無限，得到無限長直線電荷的場（Eq. 2.9）：</p>
+    <div class="eq">\[ E = \frac{1}{4\pi\epsilon_0}\frac{2\lambda}{z} \]</div>
+    <div class="src">原書 p.62–63（註 2），Eq. 2.9</div>
+    <div class="ex"><b>課本練習 §2.1</b>：Prob. 2.1 正 12、13 邊形頂點上的電荷｜2.2 等量異號電荷中垂線上的場｜2.3 有限長線電荷一端的上方｜2.4 正方形線圈的軸上｜2.5 圓形線圈的軸上｜2.6 帶電圓盤的軸上與兩個極限｜2.7 球殼內外的場（直接積分）｜2.8 由 2.7 求實心球內外的場</div>
+  </div>
+  <div class="fig">
+    <svg viewBox="0 0 460 260" role="img" aria-label="線電荷上不同源點的分離向量方向不同">
+      <defs><marker id="arK8" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="context-stroke"/></marker></defs>
+      <line x1="40" y1="210" x2="420" y2="210" stroke="#d9542b" stroke-width="4"/>
+      <text x="425" y="214" font-size="13" fill="#d9542b">λ</text>
+      <circle cx="230" cy="50" r="5" fill="#1f2430"/><text x="240" y="46" font-size="13">P</text>
+      <g stroke-width="1.8" fill="none">
+        <line x1="70" y1="210" x2="225" y2="54" stroke="#b7791f" marker-end="url(#arK8)"/>
+        <line x1="150" y1="210" x2="227" y2="56" stroke="#1f6f5c" marker-end="url(#arK8)"/>
+        <line x1="310" y1="210" x2="233" y2="56" stroke="#1f6f5c" marker-end="url(#arK8)"/>
+        <line x1="390" y1="210" x2="235" y2="54" stroke="#b7791f" marker-end="url(#arK8)"/>
+      </g>
+      <g fill="#1f2430"><circle cx="70" cy="210" r="5"/><circle cx="150" cy="210" r="5"/><circle cx="310" cy="210" r="5"/><circle cx="390" cy="210" r="5"/></g>
+      <g stroke="#6b5bb5" stroke-width="2" stroke-dasharray="5 4">
+        <line x1="150" y1="232" x2="190" y2="232" marker-end="url(#arK8)"/><line x1="310" y1="232" x2="270" y2="232" marker-end="url(#arK8)"/>
+      </g>
+      <text x="230" y="252" text-anchor="middle" font-size="12.5" fill="#6b5bb5">對稱的一對：x 分量互相抵消</text>
+      <text x="230" y="140" text-anchor="middle" font-size="12.5" fill="#5d6472">每個源點的方向都不同</text>
+    </svg>
+    <div class="cap">分離向量的方向隨源點改變，只能拆成分量再積分</div>
+  </div>
+</section>
+
+<!-- ================= Part 2 ================= -->
+<div class="part">Part 2　§2.2 靜電場的散度與旋度</div>
+
+<section class="slide" id="s9" data-part="Part 2">
+  <span class="slide-no">9</span>
+  <div class="text">
+    <div class="kicker">Part 2 · §2.2</div>
+    <h2>積分太難，改看散度與旋度</h2>
+    <p>原則上，到 Eq. 2.8 靜電學已經「做完了」：給定 \(\rho\)，就能算出 \(\mathbf E\)。但即使是很簡單的電荷分布，這個積分也很難算。</p>
+    <p>作者說，靜電學後面的大部分內容，就是在收集<b>避開這些積分的工具與技巧</b>，而一切都從 \(\mathbf E\) 的<b>散度</b>（divergence）與<b>旋度</b>（curl）開始：</p>
+    <ul>
+      <li>散度 → 高斯定律（§2.2.1–2.2.3）</li>
+      <li>旋度 → 恆為零（§2.2.4），下一節的電位由此而來</li>
+    </ul>
+    <div class="src">原書 p.64</div>
+  </div>
+  <div class="fig">
+    <svg viewBox="0 0 460 250" role="img" aria-label="從積分分成散度與旋度兩條路">
+      <defs><marker id="arG9" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#5d6472" stroke-width="1.6"/></marker></defs>
+      <g font-size="14" fill="#1f2430">
+        <rect x="130" y="14" width="200" height="56" rx="8" fill="#fff" stroke="#b7791f"/><text x="230" y="38" text-anchor="middle" font-weight="700">Eq. 2.8 的積分</text><text x="230" y="58" text-anchor="middle" font-size="12.5" fill="#b7791f">原則上可以，實際上很難</text>
+        <line x1="190" y1="70" x2="120" y2="110" stroke="#5d6472" stroke-width="1.5" marker-end="url(#arG9)"/><line x1="270" y1="70" x2="340" y2="110" stroke="#5d6472" stroke-width="1.5" marker-end="url(#arG9)"/>
+        <rect x="30" y="114" width="180" height="56" rx="8" fill="#e6efe9" stroke="#1f6f5c"/><text x="120" y="138" text-anchor="middle" font-weight="700">∇·E = ρ/ε₀</text><text x="120" y="158" text-anchor="middle" font-size="12.5" fill="#1f6f5c">高斯定律</text>
+        <rect x="250" y="114" width="180" height="56" rx="8" fill="#e6efe9" stroke="#1f6f5c"/><text x="340" y="138" text-anchor="middle" font-weight="700">∇×E = 0</text><text x="340" y="158" text-anchor="middle" font-size="12.5" fill="#1f6f5c">旋度為零</text>
+        <line x1="120" y1="170" x2="120" y2="196" stroke="#5d6472" stroke-width="1.5" marker-end="url(#arG9)"/><line x1="340" y1="170" x2="340" y2="196" stroke="#5d6472" stroke-width="1.5" marker-end="url(#arG9)"/>
+        <rect x="30" y="200" width="180" height="36" rx="8" fill="#f3f0e9"/><text x="120" y="223" text-anchor="middle">對稱時直接求 E</text>
+        <rect x="250" y="200" width="180" height="36" rx="8" fill="#f3f0e9"/><text x="340" y="223" text-anchor="middle">可以用電位 V</text>
+      </g>
+    </svg>
+  </div>
+</section>
+
+<section class="slide" id="s10" data-part="Part 2">
+  <span class="slide-no">10</span>
+  <div class="text">
+    <div class="kicker">Part 2 · §2.2.1</div>
+    <h2>電力線</h2>
+    <p>把點電荷電場的箭頭連起來，就是<b>電力線</b>（field lines）。場的強弱由電力線的<b>密度</b>表示。</p>
+    <ul>
+      <li>電荷量加倍，線數也要加倍。</li>
+      <li>電力線從正電荷出發、在負電荷結束（或延伸到無限遠），不能在半空中斷掉。</li>
+      <li>電力線不能相交。</li>
+    </ul>
+    <p>平面圖會騙人：畫在紙上時，通過半徑 \(r\) 的圓的線密度按 \(1/r\) 變化。要想像成三維的「針插」，密度才是 \(1/r^2\)。</p>
+    <div class="src">原書 p.64–66，Fig. 2.13–2.14</div>
+  </div>
+  <div class="fig">
+    <canvas id="cLines" width="420" height="420" aria-label="兩個點電荷的電力線"></canvas>
+    <div class="ctl"><button data-fl="1">同號</button><button class="on" data-fl="-1">異號</button>
+      <label>|q₂| / q₁ <input type="range" id="flR" min="1" max="3" step="0.5" value="1"><output id="flRv">1.0</output></label></div>
+    <div class="cap">線數正比於電荷量。這是平面圖，疏密只能定性地看</div>
+  </div>
+</section>
+
+<section class="slide" id="s11" data-part="Part 2">
+  <span class="slide-no">11</span>
+  <div class="text">
+    <div class="kicker">Part 2 · §2.2.1</div>
+    <h2>通量與高斯定律</h2>
+    <p>電場穿過曲面 \(\mathcal S\) 的<b>通量</b>（flux）（Eq. 2.11）量的是穿過曲面的「電力線條數」：</p>
+    <div class="eq">\[ \Phi_E \equiv \int_{\mathcal S}\mathbf E\cdot d\mathbf a \]</div>
+    <p>對<b>封閉</b>曲面：裡面的正電荷發出的線，要嘛穿出去、要嘛停在裡面的負電荷上；外面的電荷的線從一側進、另一側出，不貢獻淨通量。</p>
+    <p>點電荷在球心時，球面面積按 \(r^2\) 增加、電場按 \(1/r^2\) 減少，半徑消掉（Eq. 2.12）。換成任何形狀、再用疊加原理推廣，就得到<b>高斯定律</b>（Gauss's law）（Eq. 2.13）：</p>
+    <div class="eq">\[ \oint\mathbf E\cdot d\mathbf a = \frac{1}{\epsilon_0}Q_{\text{enc}} \]</div>
+    <p>作者提醒：這一切都取決於庫侖定律的 \(1/r^2\) 形式。萬有引力也是 \(1/r^2\)，所以也有自己的高斯定律。</p>
+    <div class="src">原書 p.65–67，Eq. 2.11–2.13</div>
+  </div>
+  <div class="fig">
+    <canvas id="cFlux" width="420" height="420" aria-label="球面的通量數值積分"></canvas>
+    <div class="ctl"><label>球面半徑 <input type="range" id="fxR" min="0.3" max="2.6" step="0.05" value="1"><output id="fxRv">1.00</output></label></div>
+    <div class="readout" id="fxOut"></div>
+    <div class="cap"><span class="tag">補充</span>三個電荷都在紙面上，球面畫成它和紙面的交線（圓）。拖動圓心，通量是對整個球面的數值積分</div>
+  </div>
+</section>
+
+<section class="slide" id="s12" data-part="Part 2">
+  <span class="slide-no">12</span>
+  <div class="text">
+    <div class="kicker">Part 2 · §2.2.1–2.2.2</div>
+    <h2>微分形式</h2>
+    <p>用散度定理把左邊改成 \(\int(\nabla\cdot\mathbf E)\,d\tau\)，右邊寫成 \(\int(\rho/\epsilon_0)\,d\tau\)。對任何體積都成立，所以被積函數相等（Eq. 2.14）：</p>
+    <div class="eq">\[ \nabla\cdot\mathbf E = \frac{1}{\epsilon_0}\rho \]</div>
+    <p>另一條路：直接對 Eq. 2.8 取散度。\(\mathbf r\) 只出現在分離向量裡，用第 1 章的 δ 函數結果，積分把 \(\rho(\mathbf r)\) 挑出來（Eq. 2.16）：</p>
+    <div class="eq">\[ \nabla\cdot\mathbf E = \frac{1}{4\pi\epsilon_0}\int 4\pi\delta^3(\mathbf r-\mathbf r')\rho(\mathbf r')\,d\tau' = \frac{1}{\epsilon_0}\rho(\mathbf r) \]</div>
+    <ul>
+      <li>兩種形式等價：微分形式比較整齊，積分形式比較容易處理點、線、面電荷。</li>
+      <li>高斯定律沒有庫侖定律加疊加原理之外的新資訊，但作者說它「近乎神奇」地好用。</li>
+    </ul>
+    <div class="src">原書 p.67–69，Eq. 2.14、2.16</div>
+  </div>
+  <div class="fig">
+    <div class="formula-card">
+      <div class="step">積分形式（Eq. 2.13）</div>
+      <div class="eq">\[ \oint\mathbf E\cdot d\mathbf a = \frac{1}{\epsilon_0}Q_{\text{enc}} \]</div>
+      <div class="step">⇅　散度定理（第 1 章）＋「對任何體積都成立」</div>
+      <div class="step">微分形式（Eq. 2.14）</div>
+      <div class="eq">\[ \nabla\cdot\mathbf E = \frac{1}{\epsilon_0}\rho \]</div>
+      <div class="step">⇡　對 Eq. 2.8 取散度，用 δ 函數（第 1 章 Eq. 1.100）</div>
+      <div class="step">庫侖定律＋疊加（Eq. 2.8）</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="s13" data-part="Part 2">
+  <span class="slide-no">13</span>
+  <div class="text">
+    <div class="kicker">Part 2 · §2.2.3</div>
+    <h2>用高斯定律求 E</h2>
+    <p>"Gauss's law is always true, but it is not always useful."（高斯定律永遠成立，但不一定有用。p.70）要<b>求出</b> \(\mathbf E\)，必須能把 \(|\mathbf E|\) 從積分裡提出來，這需要對稱性。作者說就他所知只有三種：</p>
+    <ul>
+      <li><b>球對稱</b>：同心球面，相關面積 \(4\pi r^2\)</li>
+      <li><b>圓柱對稱</b>：同軸圓柱，側面 \(2\pi s l\)</li>
+      <li><b>平面對稱</b>：跨過平面的<b>高斯盒</b>（Gaussian pillbox），上下兩個蓋子 \(2A\)</li>
+    </ul>
+    <p>步驟：(1) 用對稱性判斷 \(\mathbf E\) 的方向；(2) 選<b>高斯面</b>（Gaussian surface），讓 \(\mathbf E\) 和 \(d\mathbf a\) 處處平行或垂直；(3) 算包住的電荷，密度不均勻就要積分；(4) 代入解出 \(|\mathbf E|\)。</p>
+    <p>後兩種嚴格說要無限長、無限大，實務上用來近似「很長」「很大」且不靠近邊緣的情況。</p>
+    <p class="ex" style="margin-top:4px">順帶：書中 Ex. 2.3 用球面算出實心球外的場，和電荷全部集中在球心時完全一樣；Ex. 2.4 示範不均勻密度要積分。</p>
+    <div class="src">原書 p.69–71，Fig. 2.18–2.20</div>
+  </div>
+  <div class="fig">
+    <svg viewBox="0 0 460 230" role="img" aria-label="三種高斯面">
+      <g font-size="13" fill="#1f2430" text-anchor="middle">
+        <circle cx="80" cy="100" r="34" fill="#f6d5c8" stroke="#d9542b"/>
+        <circle cx="80" cy="100" r="58" fill="none" stroke="#1f6f5c" stroke-width="2" stroke-dasharray="6 5"/>
+        <text x="80" y="190" font-weight="700">球對稱</text><text x="80" y="208" fill="#1f6f5c">4πr²</text>
+        <rect x="216" y="30" width="18" height="140" fill="#f6d5c8" stroke="#d9542b"/>
+        <ellipse cx="225" cy="60" rx="44" ry="10" fill="none" stroke="#1f6f5c" stroke-width="2" stroke-dasharray="6 5"/>
+        <ellipse cx="225" cy="140" rx="44" ry="10" fill="none" stroke="#1f6f5c" stroke-width="2" stroke-dasharray="6 5"/>
+        <line x1="181" y1="60" x2="181" y2="140" stroke="#1f6f5c" stroke-width="2" stroke-dasharray="6 5"/><line x1="269" y1="60" x2="269" y2="140" stroke="#1f6f5c" stroke-width="2" stroke-dasharray="6 5"/>
+        <text x="225" y="190" font-weight="700">圓柱對稱</text><text x="225" y="208" fill="#1f6f5c">2πsl</text>
+        <path d="M310 120 L 350 90 L 450 90 L 410 120 Z" fill="#f6d5c8" stroke="#d9542b"/>
+        <rect x="360" y="70" width="40" height="60" fill="none" stroke="#1f6f5c" stroke-width="2" stroke-dasharray="6 5"/>
+        <text x="380" y="190" font-weight="700">平面對稱</text><text x="380" y="208" fill="#1f6f5c">2A</text>
+      </g>
+    </svg>
+    <div class="cap">虛線是高斯面；下方是把 |E| 提出積分後的「相關面積」</div>
+  </div>
+</section>
+
+<section class="slide" id="s14" data-part="Part 2">
+  <span class="slide-no">14</span>
+  <div class="text">
+    <div class="kicker">Part 2 · §2.2.3</div>
+    <h2>點、線、面的衰減</h2>
+    <p>三種對稱各給出一個基本結果：</p>
+    <table class="mini">
+      <tr><th>分布</th><th>電場大小</th><th>衰減</th></tr>
+      <tr><td>點電荷（或球外）</td><td>\(\frac{1}{4\pi\epsilon_0}\frac{q}{r^2}\)（Eq. 2.10）</td><td>\(1/r^2\)</td></tr>
+      <tr><td>無限長直線</td><td>\(\frac{1}{4\pi\epsilon_0}\frac{2\lambda}{s}\)（Eq. 2.9）</td><td>\(1/s\)</td></tr>
+      <tr><td>無限大平面</td><td>\(\frac{\sigma}{2\epsilon_0}\)（Eq. 2.17）</td><td>不衰減</td></tr>
+    </table>
+    <p style="margin-top:9px">平面的場和距離無關。作者的解釋：離平面越遠，「視野」（從眼睛往外的錐形）裡包含的電荷越多，剛好補償了每一小塊影響的減弱。</p>
+    <p>不對稱的配置可以拆成具有對稱的部分再疊加。例如兩片等量異號的平行平面：兩片之間是 \(\sigma/\epsilon_0\)，外面是零（順帶 Ex. 2.5–2.6）。</p>
+    <p><span class="tag">補充</span>一個記法：電荷分布每多一個「無限延伸」的方向，衰減就少一次方。</p>
+    <div class="src">原書 p.63–64、72–73，Eq. 2.9、2.10、2.17</div>
+  </div>
+  <div class="fig">
+    <canvas id="cDecay" width="420" height="300" aria-label="點、線、面的電場隨距離變化"></canvas>
+    <div class="ctl"><label>距離 <input type="range" id="dyD" min="0.3" max="4" step="0.05" value="2"><output id="dyDv">2.00</output></label></div>
+    <div class="readout" id="dyOut"></div>
+    <div class="cap">三條曲線都把距離 1 處的場設為 1，只比較隨距離的變化</div>
+  </div>
+</section>
+
+<section class="slide" id="s15" data-part="Part 2">
+  <span class="slide-no">15</span>
+  <div class="text">
+    <div class="kicker">Part 2 · §2.2.4</div>
+    <h2>旋度為零</h2>
+    <p>點電荷在原點時，從 \(\mathbf a\) 到 \(\mathbf b\) 的線積分只依賴兩端到原點的距離（Eq. 2.18）：</p>
+    <div class="eq">\[ \int_{\mathbf a}^{\mathbf b}\mathbf E\cdot d\mathbf l = \frac{1}{4\pi\epsilon_0}\left(\frac{q}{r_a} - \frac{q}{r_b}\right) \]</div>
+    <p>封閉路徑時 \(r_a = r_b\)，積分為零（Eq. 2.19）；再用 Stokes 定理（第 1 章）得到旋度為零（Eq. 2.20）：</p>
+    <div class="eq">\[ \oint\mathbf E\cdot d\mathbf l = 0, \qquad \nabla\times\mathbf E = \mathbf 0 \]</div>
+    <p>這個結論和座標的選擇無關，所以電荷在哪裡都成立；多個電荷再用疊加原理。因此它對<b>任何靜態電荷分布</b>都成立。</p>
+    <p>這是很強的限制：例如 \(\mathbf E = y\,\hat{\mathbf x}\) 的旋度不為零，所以它不可能是任何電荷配置產生的靜電場（p.76）。</p>
+    <div class="src">原書 p.74–76，Eq. 2.18–2.20</div>
+    <div class="ex"><b>課本練習 §2.2</b>：Prob. 2.9 由 E 求 ρ（兩種方法）｜2.10 立方體一面的通量｜2.11 實心球的電力線｜2.12–2.13 用高斯定律重做球殼、實心球｜2.14 無限長直線｜2.15 ρ = kr 的球｜2.16 厚球殼｜2.17 同軸電纜｜2.18 厚平板｜2.19 兩個部分重疊的球｜2.20 直接算 ∇×E</div>
+  </div>
+  <div class="fig">
+    <svg viewBox="0 0 460 280" role="img" aria-label="兩條路徑的線積分相同">
+      <defs><marker id="arK15" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="context-stroke"/></marker></defs>
+      <circle cx="200" cy="150" r="70" fill="none" stroke="#d6d2c8" stroke-dasharray="5 5"/>
+      <circle cx="200" cy="150" r="130" fill="none" stroke="#d6d2c8" stroke-dasharray="5 5"/>
+      <circle cx="200" cy="150" r="12" fill="#d9542b"/><text x="200" y="155" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">q</text>
+      <circle cx="150" cy="101" r="5" fill="#1f2430"/><text x="132" y="96" font-size="14" font-weight="700">a</text>
+      <circle cx="320" cy="200" r="5" fill="#1f2430"/><text x="330" y="214" font-size="14" font-weight="700">b</text>
+      <path d="M150 101 C 200 70, 290 120, 318 196" fill="none" stroke="#1f6f5c" stroke-width="2.4" marker-end="url(#arK15)"/>
+      <path d="M150 101 C 90 170, 150 240, 210 210 S 280 260, 316 204" fill="none" stroke="#b7791f" stroke-width="2.4" marker-end="url(#arK15)"/>
+      <g font-size="12.5" fill="#5d6472"><text x="214" y="92">rₐ</text><text x="300" y="58">r_b</text></g>
+      <text x="230" y="272" text-anchor="middle" font-size="12.5" fill="#5d6472">兩條路徑的積分相同：只看兩端到電荷的距離</text>
+    </svg>
+  </div>
+</section>
+
+<!-- ================= Part 3 ================= -->
+<div class="part">Part 3　§2.3 電位</div>
+
+<section class="slide" id="s16" data-part="Part 3">
+  <span class="slide-no">16</span>
+  <div class="text">
+    <div class="kicker">Part 3 · §2.3.1</div>
+    <h2>由旋度為零定義電位</h2>
+    <p>論證鏈：\(\nabla\times\mathbf E = 0\) ⟹（Stokes 定理）封閉迴路積分為零 ⟹ 從 \(\mathbf a\) 到 \(\mathbf b\) 的線積分與路徑無關（否則沿路徑 (i) 去、(ii) 回，迴路積分就不為零）⟹ 可以定義一個函數（Eq. 2.21）：</p>
+    <div class="eq">\[ V(\mathbf r) \equiv -\int_{\mathcal O}^{\mathbf r}\mathbf E\cdot d\mathbf l \]</div>
+    <p>\(\mathcal O\) 是事先約定的參考點。兩點之間的電位差是 \(\mathbf E\) 的線積分（Eq. 2.22）；再用梯度的基本定理，對任意兩點都成立，所以被積函數相等（Eq. 2.23）：</p>
+    <div class="eq">\[ \mathbf E = -\nabla V \]</div>
+    <p>作者說路徑無關是這個論證「微妙但關鍵」的一環：線積分若依賴路徑，Eq. 2.21 就定義不出函數。負號只是慣例。</p>
+    <div class="src">原書 p.76–77，Eq. 2.21–2.23</div>
+  </div>
+  <div class="fig">
+    <svg viewBox="0 0 460 250" role="img" aria-label="從 a 到 b 的兩條路徑">
+      <defs><marker id="arK16" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="context-stroke"/></marker></defs>
+      <circle cx="90" cy="180" r="6" fill="#1f2430"/><text x="68" y="206" font-size="15" font-weight="700">a</text>
+      <circle cx="370" cy="80" r="6" fill="#1f2430"/><text x="382" y="76" font-size="15" font-weight="700">b</text>
+      <path d="M90 180 C 150 60, 260 40, 364 78" fill="none" stroke="#1f6f5c" stroke-width="2.4" marker-end="url(#arK16)"/>
+      <path d="M90 180 C 200 230, 330 200, 366 86" fill="none" stroke="#b7791f" stroke-width="2.4" marker-end="url(#arK16)"/>
+      <text x="170" y="78" font-size="14" fill="#1f6f5c" font-weight="700">(i)</text><text x="290" y="214" font-size="14" fill="#b7791f" font-weight="700">(ii)</text>
+      <circle cx="60" cy="50" r="6" fill="none" stroke="#5d6472" stroke-width="2"/><text x="72" y="46" font-size="13" fill="#5d6472">參考點 𝒪</text>
+      <text x="230" y="242" text-anchor="middle" font-size="12.5" fill="#5d6472">∇×E = 0 ⟹ (i) 和 (ii) 的積分相同</text>
+    </svg>
+    <div class="cap">仿原書 Fig. 2.30</div>
+  </div>
+</section>
+
+<section class="slide" id="s17" data-part="Part 3">
+  <span class="slide-no">17</span>
+  <div class="text">
+    <div class="kicker">Part 3 · §2.3.2</div>
+    <h2>「電位」不是位能</h2>
+    <p>作者說 "potential" 這個名字是 "a hideous misnomer"（可怕的誤稱），因為它免不了讓人聯想到位能（potential energy）。兩者有關係（§2.4 會看到：電位是每單位電荷的位能），但是完全不同的量。</p>
+    <ul>
+      <li>電位處處相同的區域（通常是曲面）叫<b>等位面</b>（equipotential）。</li>
+      <li><b>電位表述的好處</b>：一個純量 \(V\) 就能給出 \(\mathbf E\) 的三個分量。這不是魔術：\(\mathbf E\) 的三個分量本來就不獨立，它們被 \(\nabla\times\mathbf E = 0\) 的三條分量關係綁在一起。</li>
+    </ul>
+    <div class="src">原書 p.78</div>
+  </div>
+  <div class="fig">
+    <svg viewBox="0 0 460 220" role="img" aria-label="三個分量被旋度為零綁在一起，等於一個純量">
+      <defs><marker id="arG17" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#5d6472" stroke-width="1.6"/></marker></defs>
+      <g font-size="16" fill="#1f2430" text-anchor="middle" font-weight="700">
+        <rect x="30" y="30" width="70" height="40" rx="8" fill="#fff" stroke="#5d6472"/><text x="65" y="56">Eₓ</text>
+        <rect x="30" y="90" width="70" height="40" rx="8" fill="#fff" stroke="#5d6472"/><text x="65" y="116">E_y</text>
+        <rect x="30" y="150" width="70" height="40" rx="8" fill="#fff" stroke="#5d6472"/><text x="65" y="176">E_z</text>
+      </g>
+      <path d="M112 34 Q 132 34 132 70 L 132 98 Q 132 110 144 110 Q 132 110 132 122 L 132 150 Q 132 186 112 186" fill="none" stroke="#1f6f5c" stroke-width="2"/>
+      <text x="200" y="102" text-anchor="middle" font-size="13" fill="#1f6f5c" font-weight="700">∇×E = 0</text>
+      <text x="200" y="122" text-anchor="middle" font-size="12" fill="#1f6f5c">三條分量關係</text>
+      <line x1="258" y1="110" x2="320" y2="110" stroke="#5d6472" stroke-width="1.6" marker-end="url(#arG17)"/>
+      <rect x="326" y="80" width="110" height="60" rx="10" fill="#e6efe9" stroke="#1f6f5c"/>
+      <text x="381" y="108" text-anchor="middle" font-size="16" font-weight="700">一個純量 V</text>
+      <text x="381" y="128" text-anchor="middle" font-size="12.5" fill="#1f6f5c">E = −∇V</text>
+    </svg>
+  </div>
+</section>
+
+<section class="slide" id="s18" data-part="Part 3">
+  <span class="slide-no">18</span>
+  <div class="text">
+    <div class="kicker">Part 3 · §2.3.2</div>
+    <h2>參考點</h2>
+    <ul>
+      <li>換參考點只是給 \(V\) 加一個常數 \(K\)：電位差不變，梯度也不變。</li>
+      <li>所以電位本身沒有物理意義。作者用海拔比喻：只有高度差有意義，海平面只是方便的約定。</li>
+      <li>自然的選擇是<b>無限遠處</b>。但<b>電荷分布本身延伸到無限遠時，這個慣例會失效</b>，症狀是電位發散，例如無限大平面；這時要改用別的點當參考點。作者說這種情況只發生在教科書的題目裡。</li>
+      <li>單位：電場是 N/C，電位是 N·m/C = J/C，也就是<b>伏特</b>（volt）。</li>
+    </ul>
+    <div class="src">原書 p.78–79</div>
+  </div>
+  <div class="fig">
+    <svg viewBox="0 0 460 240" role="img" aria-label="海拔比喻：換基準只改變常數">
+      <path d="M10 200 L 80 150 L 130 170 L 200 80 L 260 130 L 320 100 L 380 160 L 450 140 L 450 230 L 10 230 Z" fill="#e6efe9" stroke="#1f6f5c" stroke-width="2"/>
+      <line x1="10" y1="200" x2="450" y2="200" stroke="#2d7dd2" stroke-width="1.8" stroke-dasharray="6 5"/>
+      <line x1="10" y1="170" x2="450" y2="170" stroke="#b7791f" stroke-width="1.8" stroke-dasharray="6 5"/>
+      <text x="16" y="216" font-size="12.5" fill="#2d7dd2">海平面（基準 1）</text>
+      <text x="300" y="186" font-size="12.5" fill="#b7791f">另一個基準（差一個常數 K）</text>
+      <circle cx="200" cy="80" r="5" fill="#1f2430"/><circle cx="320" cy="100" r="5" fill="#1f2430"/>
+      <line x1="200" y1="80" x2="200" y2="60" stroke="#5d6472"/><line x1="320" y1="100" x2="320" y2="60" stroke="#5d6472"/>
+      <line x1="200" y1="62" x2="320" y2="62" stroke="#5d6472"/>
+      <text x="260" y="52" text-anchor="middle" font-size="12.5" fill="#1f2430">兩點的高度差：不管用哪個基準都一樣</text>
+    </svg>
+  </div>
+</section>
+
+<section class="slide" id="s19" data-part="Part 3">
+  <span class="slide-no">19</span>
+  <div class="text">
+    <div class="kicker">Part 3 · §2.3.2、§2.3.4</div>
+    <h2>山丘與山谷</h2>
+    <p>參考點取在無限遠時，點電荷的電位是（Eq. 2.26）：</p>
+    <div class="eq">\[ V(\mathbf r) = \frac{1}{4\pi\epsilon_0}\frac{q}{|\mathbf r-\mathbf r'|} \]</div>
+    <p>負號慣例讓正電荷的電位為正：<b>正電荷是電位的山丘，負電荷是山谷，電場往下坡指</b>。</p>
+    <p>電位也滿足疊加原理，而且是<b>純量和</b>（Eq. 2.27），比電場的向量和好算得多：</p>
+    <div class="eq">\[ V(\mathbf r) = \frac{1}{4\pi\epsilon_0}\sum_{i=1}^n\frac{q_i}{|\mathbf r-\mathbf r_i'|} \]</div>
+    <p><span class="tag">補充</span>延伸海拔的比喻：等位線就是等高線，電場就是坡度，所以電場處處垂直於等位線。</p>
+    <div class="src">原書 p.79、82，Eq. 2.26–2.27</div>
+  </div>
+  <div class="fig">
+    <canvas id="cPot" width="420" height="420" aria-label="點電荷的電位與電場"></canvas>
+    <div class="ctl"><button id="ptAddP">加正電荷</button><button id="ptAddN">加負電荷</button><button id="ptReset">重設</button></div>
+    <div class="cap">紅色是高電位、藍色是低電位，細線是等位線，箭頭是電場方向。可拖動電荷（觸控：先點一下，再點要放的位置）</div>
+  </div>
+</section>
+
+<section class="slide" id="s20" data-part="Part 3">
+  <span class="slide-no">20</span>
+  <div class="text">
+    <div class="kicker">Part 3 · §2.3.2</div>
+    <h2>E 為零，V 不為零</h2>
+    <p>半徑 \(R\)、總電荷 \(q\) 的球殼：由高斯定律，殼外的場和點電荷一樣，殼內 \(\mathbf E = 0\)。從參考點（無限遠）沿徑向積進來：</p>
+    <ul>
+      <li>殼外：和點電荷相同，\(V = \frac{1}{4\pi\epsilon_0}\frac{q}{r}\)</li>
+      <li>殼內：\(\mathbf E = 0\)，所以 \(V\) 不再變化，停在殼面的值 \(\frac{1}{4\pi\epsilon_0}\frac{q}{R}\)</li>
+    </ul>
+    <p><b>殼內電場為零，電位卻不為零</b>：\(V\) 在那裡是常數，所以梯度為零。</p>
+    <p>作者的提醒：電位是在參考點那裡被「釘住」的，一定要從參考點往內算。只看殼內的場算不出殼內的電位：在更外面（\(R' > R\)）再放一層帶電球殼，殼內的電位會改變，電場卻仍然為零。高斯定律保證外面的球對稱電荷不會在裡面產生淨電場，電位卻沒有這樣的規則。</p>
+    <p class="ex" style="margin-top:4px">順帶：書中 Ex. 2.7 就是這樣算的；Ex. 2.8 改用電荷的積分（Eq. 2.30），得到同樣的結果，但麻煩得多。</p>
+    <div class="src">原書 p.80、84</div>
+  </div>
+  <div class="fig">
+    <canvas id="cShE" width="420" height="190" aria-label="球殼的電場"></canvas>
+    <canvas id="cShV" width="420" height="190" aria-label="球殼的電位"></canvas>
+    <div class="ctl"><button class="on" data-sh="0">只有球殼 R</button><button data-sh="1">外面再加一層 R′ = 2R</button>
+      <label>外層電荷 <input type="range" id="shQ" min="-1" max="1" step="0.25" value="1"><output id="shQv">+1.00 q</output></label></div>
+    <div class="readout" id="shOut"></div>
+    <div class="cap">E 以 q/(4πε₀R²) 為單位、V 以 q/(4πε₀R) 為單位；虛線是只有內殼時的 V</div>
+  </div>
+</section>
+
+<section class="slide" id="s21" data-part="Part 3">
+  <span class="slide-no">21</span>
+  <div class="text">
+    <div class="kicker">Part 3 · §2.3.3</div>
+    <h2>泊松方程</h2>
+    <p>把 \(\mathbf E = -\nabla V\) 代入高斯定律的微分形式，得到<b>泊松方程</b>（Poisson's equation）（Eq. 2.24）；沒有電荷的區域則是<b>拉普拉斯方程</b>（Laplace's equation）（Eq. 2.25）：</p>
+    <div class="eq">\[ \nabla^2 V = -\frac{\rho}{\epsilon_0}, \qquad \nabla^2 V = 0 \]</div>
+    <p>旋度那條方程呢？梯度的旋度恆為零，所以它對 \(V\) 不構成任何條件：\(\nabla\times\mathbf E = 0\) <b>允許</b> \(\mathbf E = -\nabla V\)，而 \(\mathbf E = -\nabla V\) 反過來<b>保證</b> \(\nabla\times\mathbf E = 0\)。</p>
+    <p>決定 \(V\) 只需要一條方程，因為 \(V\) 是純量；決定 \(\mathbf E\) 則需要散度和旋度兩條。</p>
+    <p>第 3 章整章就是在解這條方程。</p>
+    <div class="src">原書 p.81，Eq. 2.24–2.25</div>
+  </div>
+  <div class="fig">
+    <div class="formula-card">
+      <div class="step">高斯定律（Eq. 2.14）</div>
+      <div class="eq">\[ \nabla\cdot\mathbf E = \frac{1}{\epsilon_0}\rho \]</div>
+      <div class="step">代入 \(\mathbf E = -\nabla V\)（Eq. 2.23）</div>
+      <div class="eq">\[ \nabla^2 V = -\frac{\rho}{\epsilon_0} \]</div>
+      <div class="step">沒有電荷的區域（\(\rho = 0\)）</div>
+      <div class="eq">\[ \nabla^2 V = 0 \]</div>
+      <div class="step">→ 第 3 章：拉普拉斯方程與它的解法</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="s22" data-part="Part 3">
+  <span class="slide-no">22</span>
+  <div class="text">
+    <div class="kicker">Part 3 · §2.3.4</div>
+    <h2>由電荷直接求電位</h2>
+    <p>通常我們知道 \(\rho\)、想求 \(V\)；泊松方程卻是「反過來」的（知道 \(V\) 才能算 \(\rho\)），所以要反解它。從點電荷出發（Eq. 2.26），疊加成點電荷組（Eq. 2.27），再換成連續分布（Eq. 2.28–2.29）：</p>
+    <div class="eq">\[ V(\mathbf r) = \frac{1}{4\pi\epsilon_0}\int\frac{\rho(\mathbf r')}{|\mathbf r-\mathbf r'|}\,d\tau' \]</div>
+    <p>線、面電荷把 \(\rho\,d\tau'\) 換成 \(\lambda\,dl'\)、\(\sigma\,da'\)（Eq. 2.30）。</p>
+    <ul>
+      <li>和 Eq. 2.8 比，最大的好處是：惱人的單位向量不見了，不必再處理分量。</li>
+      <li><b>警告</b>：這些公式都建立在「參考點在無限遠」上。拿去算延伸到無限遠的電荷分布，積分會發散，那是要你回頭修正參考點的警鈴。</li>
+      <li>作者在註腳提到，Eq. 2.29 是 Helmholtz 定理的一個例子。</li>
+    </ul>
+    <div class="src">原書 p.82–83，Eq. 2.26–2.30</div>
+  </div>
+  <div class="fig">
+    <div class="formula-card">
+      <div class="step">求 E（Eq. 2.8）：向量積分，單位向量的方向隨源點改變</div>
+      <div class="eq">\[ \mathbf E(\mathbf r) = \frac{1}{4\pi\epsilon_0}\int\frac{\rho(\mathbf r')}{|\mathbf r-\mathbf r'|^2}\,\frac{\mathbf r-\mathbf r'}{|\mathbf r-\mathbf r'|}\,d\tau' \]</div>
+      <div class="step">求 V（Eq. 2.29）：純量積分，沒有單位向量</div>
+      <div class="eq">\[ V(\mathbf r) = \frac{1}{4\pi\epsilon_0}\int\frac{\rho(\mathbf r')}{|\mathbf r-\mathbf r'|}\,d\tau' \]</div>
+      <div class="step">再取 \(\mathbf E = -\nabla V\)，通常比直接積 E 省事</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="s23" data-part="Part 3">
+  <span class="slide-no">23</span>
+  <div class="text">
+    <div class="kicker">Part 3 · §2.3.5</div>
+    <h2>ρ–E–V 三角形</h2>
+    <p>靜電學的三個基本量 \(\rho\)、\(\mathbf E\)、\(V\)，到這裡已經推出連接它們的<b>全部六條關係</b>（原書 Fig. 2.35）。</p>
+    <p>作者強調，整套理論只從兩個實驗觀察出發：疊加原理與庫侖定律。</p>
+    <p>後面的章節不會再加新的「規則」，只是在這個三角形上找更好走的路。例如第 3 章的方法都落在「由 \(\rho\) 求 \(V\)」這條邊上。</p>
+    <div class="src">原書 p.85–86，Fig. 2.35</div>
+  </div>
+  <div class="fig">
+    <table class="mini">
+      <tr><th>從 → 到</th><th>關係</th></tr>
+      <tr><td>ρ → E</td><td>\(\mathbf E = \frac{1}{4\pi\epsilon_0}\int\frac{\rho(\mathbf r')(\mathbf r-\mathbf r')}{|\mathbf r-\mathbf r'|^3}\,d\tau'\)</td></tr>
+      <tr><td>E → ρ</td><td>\(\nabla\cdot\mathbf E = \rho/\epsilon_0\)，\(\nabla\times\mathbf E = 0\)</td></tr>
+      <tr><td>ρ → V</td><td>\(V = \frac{1}{4\pi\epsilon_0}\int\frac{\rho}{|\mathbf r-\mathbf r'|}\,d\tau'\)</td></tr>
+      <tr><td>V → ρ</td><td>\(\nabla^2V = -\rho/\epsilon_0\)</td></tr>
+      <tr><td>E → V</td><td>\(V = -\int\mathbf E\cdot d\mathbf l\)</td></tr>
+      <tr><td>V → E</td><td>\(\mathbf E = -\nabla V\)</td></tr>
+    </table>
+    <div class="cap">原書 Fig. 2.35 的六條關係</div>
+  </div>
+</section>
+
+<section class="slide" id="s24" data-part="Part 3">
+  <span class="slide-no">24</span>
+  <div class="text">
+    <div class="kicker">Part 3 · §2.3.5</div>
+    <h2>邊界條件</h2>
+    <p>跨過帶面電荷 \(\sigma\) 的曲面時（\(\hat{\mathbf n}\) 由下方指向上方）：</p>
+    <ul>
+      <li><b>法向分量</b>：取極薄的高斯盒，得 \(E^{\perp}_{\text{above}} - E^{\perp}_{\text{below}} = \frac{1}{\epsilon_0}\sigma\)（Eq. 2.31）。</li>
+      <li><b>切向分量</b>：取細長的矩形迴路，用 \(\oint\mathbf E\cdot d\mathbf l = 0\)，得切向分量連續（Eq. 2.32）。</li>
+    </ul>
+    <p>合併起來（Eq. 2.33）：</p>
+    <div class="eq">\[ \mathbf E_{\text{above}} - \mathbf E_{\text{below}} = \frac{\sigma}{\epsilon_0}\hat{\mathbf n} \]</div>
+    <p>電位則連續，但它的法向導數繼承了電場的跳躍（Eq. 2.34、2.36）：</p>
+    <div class="eq">\[ V_{\text{above}} = V_{\text{below}}, \qquad \frac{\partial V_{\text{above}}}{\partial n} - \frac{\partial V_{\text{below}}}{\partial n} = -\frac{1}{\epsilon_0}\sigma \]</div>
+    <p>\(\partial V/\partial n \equiv \nabla V\cdot\hat{\mathbf n}\) 是<b>法向導數</b>（normal derivative）（Eq. 2.37）。這些條件只聯繫表面正上方與正下方的值。</p>
+    <div class="src">原書 p.86–88，Eq. 2.31–2.37</div>
+    <div class="ex"><b>課本練習 §2.3</b>：Prob. 2.21 哪個不可能是靜電場｜2.22 實心球的電位｜2.23 無限長直線的電位｜2.24 厚球殼中心的電位｜2.25 同軸電纜的電位差｜2.26 用電位重做 Ex. 2.1、2.2 與 Prob. 2.6｜2.27 圓錐面的電位差｜2.28 實心圓柱軸上的電位｜2.29 用 Eq. 2.29 求實心球內的電位｜2.30 驗證 Eq. 2.29 滿足泊松方程｜2.31 用邊界條件檢查之前的結果</div>
+  </div>
+  <div class="fig">
+    <svg viewBox="0 0 460 260" role="img" aria-label="高斯盒與矩形迴路跨過面電荷">
+      <defs><marker id="arK24" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="context-stroke"/></marker></defs>
+      <path d="M10 150 C 120 120, 320 180, 450 140" fill="none" stroke="#d9542b" stroke-width="4"/>
+      <text x="420" y="128" font-size="14" fill="#d9542b" font-weight="700">σ</text>
+      <rect x="90" y="118" width="70" height="34" rx="4" fill="rgba(31,111,92,.08)" stroke="#1f6f5c" stroke-width="2" transform="rotate(-6 125 135)"/>
+      <text x="125" y="104" text-anchor="middle" font-size="12.5" fill="#1f6f5c">高斯盒 → 法向</text>
+      <rect x="270" y="146" width="90" height="16" fill="none" stroke="#b7791f" stroke-width="2" transform="rotate(4 315 154)"/>
+      <text x="315" y="196" text-anchor="middle" font-size="12.5" fill="#b7791f">細長迴路 → 切向</text>
+      <line x1="215" y1="150" x2="215" y2="90" stroke="#1f2430" stroke-width="2" marker-end="url(#arK24)"/><text x="222" y="94" font-size="14" font-weight="700">n̂</text>
+      <g stroke-width="2.4" fill="none">
+        <line x1="60" y1="60" x2="110" y2="30" stroke="#1f6f5c" marker-end="url(#arK24)"/>
+        <line x1="60" y1="230" x2="100" y2="215" stroke="#1f6f5c" marker-end="url(#arK24)"/>
+      </g>
+      <g font-size="12.5" fill="#1f6f5c"><text x="20" y="54">E_above</text><text x="20" y="250">E_below</text></g>
+      <text x="300" y="240" text-anchor="middle" font-size="12.5" fill="#5d6472">切向分量相同，法向分量跳 σ/ε₀</text>
+    </svg>
+    <div class="cap">仿原書 Fig. 2.36–2.37</div>
+  </div>
+</section>
+
+<!-- ================= Part 4 ================= -->
+<div class="part">Part 4　§2.4 靜電學中的功與能量</div>
+
+<section class="slide" id="s25" data-part="Part 4">
+  <span class="slide-no">25</span>
+  <div class="text">
+    <div class="kicker">Part 4 · §2.4.1</div>
+    <h2>搬運電荷的功</h2>
+    <p>源電荷靜止，把試驗電荷 \(Q\) 從 \(\mathbf a\) 搬到 \(\mathbf b\)。電力是 \(Q\mathbf E\)，你至少要施 \(-Q\mathbf E\)（就像舉磚頭：施更大的力只會讓它加速，多出來的功浪費在動能上）。你做的功是：</p>
+    <div class="eq">\[ W = Q[V(\mathbf b) - V(\mathbf a)] \]</div>
+    <ul>
+      <li>答案和路徑無關，所以靜電力是<b>保守力</b>（conservative force）。</li>
+      <li>電位差就是每單位電荷搬運所需的功（Eq. 2.38）；從無限遠搬來、參考點也在無限遠時（Eq. 2.39）：</li>
+    </ul>
+    <div class="eq">\[ V(\mathbf b) - V(\mathbf a) = \frac{W}{Q}, \qquad W = QV(\mathbf r) \]</div>
+    <p>作者："potential is potential energy … per unit charge (just as the field is the force per unit charge)"（電位是每單位電荷的位能，就像電場是每單位電荷的力）。</p>
+    <div class="src">原書 p.88–89，Eq. 2.38–2.39</div>
+  </div>
+  <div class="fig">
+    <svg viewBox="0 0 460 170" role="img" aria-label="從 a 搬到 b">
+      <defs><marker id="arK25" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="context-stroke"/></marker></defs>
+      <path d="M60 130 C 160 40, 300 40, 400 110" fill="none" stroke="#5d6472" stroke-width="1.6" stroke-dasharray="6 5"/>
+      <circle cx="60" cy="130" r="6" fill="#1f2430"/><text x="44" y="156" font-size="15" font-weight="700">a</text>
+      <circle cx="400" cy="110" r="6" fill="#1f2430"/><text x="410" y="136" font-size="15" font-weight="700">b</text>
+      <circle cx="230" cy="64" r="11" fill="#5d6472"/><text x="230" y="69" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">Q</text>
+      <line x1="230" y1="76" x2="230" y2="132" stroke="#d9542b" stroke-width="2.4" marker-end="url(#arK25)"/><text x="240" y="128" font-size="13" fill="#d9542b">電力 QE</text>
+      <line x1="230" y1="52" x2="230" y2="8" stroke="#1f6f5c" stroke-width="2.4" marker-end="url(#arK25)"/><text x="240" y="18" font-size="13" fill="#1f6f5c">你施的力 −QE</text>
+    </svg>
+    <table class="mini" style="margin-top:10px">
+      <tr><th>每單位電荷的…</th><th>叫做</th></tr>
+      <tr><td>力（÷ Q）</td><td>電場 E</td></tr>
+      <tr><td>位能（÷ Q）</td><td>電位 V</td></tr>
+    </table>
+  </div>
+</section>
+
+<section class="slide" id="s26" data-part="Part 4">
+  <span class="slide-no">26</span>
+  <div class="text">
+    <div class="kicker">Part 4 · §2.4.2</div>
+    <h2>點電荷組的能量</h2>
+    <p>把電荷一個個從遠處搬來，每搬好一個就釘住：第一個不用功；第二個要對抗第一個；第三個要對抗前兩個……一般規則是：<b>每一對電荷的乘積除以距離，全部加起來</b>（Eq. 2.40）：</p>
+    <div class="eq">\[ W = \frac{1}{4\pi\epsilon_0}\sum_{i=1}^n\sum_{j>i}^n\frac{q_iq_j}{|\mathbf r_i-\mathbf r_j|} \]</div>
+    <p>故意每對算兩次再除以 2（Eq. 2.41），可以看出答案和組裝順序無關。把 \(q_i\) 提出來，括號裡就是<b>其他所有</b>電荷在 \(q_i\) 處的電位（Eq. 2.42）：</p>
+    <div class="eq">\[ W = \frac12\sum_{i=1}^n q_iV(\mathbf r_i) \]</div>
+    <p>這是組裝的功，也是拆散時能拿回的功，在這期間就是儲存在配置裡的能量。作者說可以叫它位能，但在這裡寧可避開這個詞。</p>
+    <div class="src">原書 p.89–90，Eq. 2.40–2.42</div>
+  </div>
+  <div class="fig">
+    <canvas id="cEn" width="420" height="340" aria-label="三個點電荷的組裝能量"></canvas>
+    <div class="ctl"><button id="enS0">q₁：+</button><button id="enS1">q₂：+</button><button id="enS2">q₃：−</button></div>
+    <div class="readout" id="enOut"></div>
+    <div class="cap">以 1/(4πε₀) = 1、格線間距 = 1 為單位，三個電荷大小都是 1。紅線是正的交互能、藍線是負的</div>
+  </div>
+</section>
+
+<section class="slide" id="s27" data-part="Part 4">
+  <span class="slide-no">27</span>
+  <div class="text">
+    <div class="kicker">Part 4 · §2.4.3</div>
+    <h2>連續分布：電荷上或場上</h2>
+    <p>體電荷時，Eq. 2.42 變成（Eq. 2.43）：</p>
+    <div class="eq">\[ W = \frac12\int\rho V\,d\tau \]</div>
+    <p>改寫成場的積分只要三步：</p>
+    <ol>
+      <li>用高斯定律把 \(\rho\) 換成 \(\epsilon_0\nabla\cdot\mathbf E\)。</li>
+      <li>分部積分，把導數移到 \(V\) 上，再用 \(\nabla V = -\mathbf E\)，得到 Eq. 2.44：
+        <div class="eq">\[ W = \frac{\epsilon_0}{2}\left(\int_{\mathcal V}E^2\,d\tau + \oint_{\mathcal S}V\mathbf E\cdot d\mathbf a\right) \]</div></li>
+      <li>區域放大時，體積分變大、面積分變小，總和不變；取全空間時面積分趨於零（Eq. 2.45）：
+        <div class="eq">\[ W = \frac{\epsilon_0}{2}\int_{\text{all space}}E^2\,d\tau \]</div></li>
+    </ol>
+    <p class="ex" style="margin-top:4px">順帶：書中 Ex. 2.9 用 Eq. 2.43 和 Eq. 2.45 兩種方法算均勻帶電球殼的能量，結果都是 \(\frac{1}{8\pi\epsilon_0}\frac{q^2}{R}\)。</p>
+    <div class="src">原書 p.91–92，Eq. 2.43–2.45</div>
+  </div>
+  <div class="fig">
+    <svg viewBox="0 0 460 260" role="img" aria-label="區域變大時體積分增加、面積分減少">
+      <circle cx="170" cy="130" r="24" fill="#f6d5c8" stroke="#d9542b"/><text x="170" y="135" text-anchor="middle" font-size="13" font-weight="700">ρ</text>
+      <circle cx="170" cy="130" r="56" fill="none" stroke="#1f6f5c" stroke-width="1.6" stroke-dasharray="5 5"/>
+      <circle cx="170" cy="130" r="88" fill="none" stroke="#1f6f5c" stroke-width="1.6" stroke-dasharray="5 5"/>
+      <circle cx="170" cy="130" r="118" fill="none" stroke="#1f6f5c" stroke-width="1.6" stroke-dasharray="5 5"/>
+      <g font-size="13" fill="#1f2430">
+        <text x="300" y="60">區域變大：</text>
+        <text x="300" y="86" fill="#1f6f5c">∫E² dτ　↑</text>
+        <text x="300" y="110" fill="#b7791f">∮VE·da　↓</text>
+        <text x="300" y="134">總和不變</text>
+        <text x="300" y="172" font-size="12" fill="#5d6472">遠處 E ~ 1/r²、V ~ 1/r、</text>
+        <text x="300" y="190" font-size="12" fill="#5d6472">面積 ~ r²，面積分 ~ 1/r</text>
+      </g>
+    </svg>
+  </div>
+</section>
+
+<section class="slide" id="s28" data-part="Part 4">
+  <span class="slide-no">28</span>
+  <div class="text">
+    <div class="kicker">Part 4 · §2.4.4 (i)</div>
+    <h2>點電荷的能量是無限大</h2>
+    <p>一個令人困惑的「矛盾」：Eq. 2.45 顯示能量恆為正；Eq. 2.42 卻可正可負，例如一對等量異號的電荷就是負的。</p>
+    <p>作者的回答：兩者都對，但回答的是不同的問題。</p>
+    <ul>
+      <li>Eq. 2.42 沒有算「製造點電荷本身」的功：我們是從現成的點電荷開始組裝的。</li>
+      <li>Eq. 2.45 算的是全部，而它說明一個點電荷的能量其實是<b>無限大</b>：</li>
+    </ul>
+    <div class="eq">\[ W = \frac{\epsilon_0}{2(4\pi\epsilon_0)^2}\int\left(\frac{q^2}{r^4}\right)(r^2\sin\theta\,dr\,d\theta\,d\phi) \]</div>
+    <div class="eq">\[ = \frac{q^2}{8\pi\epsilon_0}\int_0^\infty\frac{1}{r^2}\,dr = \infty \]</div>
+    <ul>
+      <li>「漏洞」在 Eq. 2.42 到 2.43 之間：前者的 \(V(\mathbf r_i)\) 是<b>其他</b>電荷的電位，後者的 \(V\) 是<b>全部</b>電荷的電位。連續分布時沒有差別；有點電荷時要用 Eq. 2.42。</li>
+      <li>實際上點電荷（例如電子）是現成給我們的，我們只是搬動它們。但點電荷能量無限大，一直是電磁理論（包括量子版本）的尷尬之處，第 11 章會再回來討論。</li>
+    </ul>
+    <div class="src">原書 p.93</div>
+  </div>
+  <div class="fig">
+    <svg viewBox="0 0 460 250" role="img" aria-label="兩條能量公式的對照">
+      <g font-size="13.5" fill="#1f2430" text-anchor="middle">
+        <rect x="16" y="20" width="200" height="150" rx="10" fill="#fff" stroke="#2d7dd2"/>
+        <text x="116" y="48" font-weight="700">Eq. 2.42</text><text x="116" y="72">½ Σ qᵢ V(rᵢ)</text>
+        <text x="116" y="102" font-size="12.5" fill="#5d6472">V 不含 qᵢ 自己</text><text x="116" y="124" font-size="12.5" fill="#5d6472">不算製造點電荷的能量</text>
+        <text x="116" y="152" font-weight="700" fill="#2d7dd2">可正可負</text>
+        <rect x="244" y="20" width="200" height="150" rx="10" fill="#fff" stroke="#d9542b"/>
+        <text x="344" y="48" font-weight="700">Eq. 2.45</text><text x="344" y="72">(ε₀/2) ∫ E² dτ</text>
+        <text x="344" y="102" font-size="12.5" fill="#5d6472">包含每個電荷的自身能量</text><text x="344" y="124" font-size="12.5" fill="#5d6472">點電荷 → ∞</text>
+        <text x="344" y="152" font-weight="700" fill="#d9542b">恆為正</text>
+        <rect x="80" y="192" width="300" height="40" rx="8" fill="#f3f0e9"/><text x="230" y="217">差別 ＝ 製造點電荷本身的能量</text>
+      </g>
+    </svg>
+  </div>
+</section>
+
+<section class="slide" id="s29" data-part="Part 4">
+  <span class="slide-no">29</span>
+  <div class="text">
+    <div class="kicker">Part 4 · §2.4.4 (ii)–(iii)</div>
+    <h2>能量在哪裡？能量不疊加</h2>
+    <p><b>能量存在哪裡？</b>Eq. 2.43 是對電荷的積分，Eq. 2.45 是對場的積分，兩者可以涉及完全不同的區域：球殼的電荷只在殼上，場卻在殼外。</p>
+    <ul>
+      <li>作者說，在靜電學裡這是無法回答、也不必在意的問題。說能量存在場裡，密度是 \(\frac{\epsilon_0}{2}E^2\)（Eq. 2.46）；說它存在電荷裡，密度是 \(\frac12\rho V\)。兩者都行，"The difference is purely a question of bookkeeping."（差別純粹是記帳方式）</li>
+      <li>在輻射理論（第 11 章）中，把能量看成存在場裡是有用的；在廣義相對論中更是必要的。</li>
+    </ul>
+    <p><b>能量不疊加</b>：能量是場的二次式，會有交叉項（Eq. 2.47）：</p>
+    <div class="eq">\[ W_{\text{tot}} = W_1 + W_2 + \epsilon_0\int\mathbf E_1\cdot\mathbf E_2\,d\tau \]</div>
+    <p>例如電荷處處加倍，總能量會變成四倍。</p>
+    <div class="src">原書 p.93–94，Eq. 2.46–2.47</div>
+    <div class="ex"><b>課本練習 §2.4</b>：Prob. 2.32 正方形角上的電荷｜2.33 剪斷細線後的速度｜2.34 交錯電荷鏈的 Madelung 常數｜2.35 實心球的能量（三種方法）｜2.36 滾雪球組裝法｜2.37 兩個同心球殼的能量｜2.38 兩個點電荷的交互作用能</div>
+  </div>
+  <div class="fig">
+    <svg viewBox="0 0 460 250" role="img" aria-label="球殼：電荷在殼上，場在殼外">
+      <defs><radialGradient id="gF" cx="50%" cy="50%" r="50%"><stop offset="45%" stop-color="#f3c59f" stop-opacity=".9"/><stop offset="100%" stop-color="#f3c59f" stop-opacity="0"/></radialGradient></defs>
+      <g transform="translate(110,120)">
+        <circle r="62" fill="none" stroke="#d9542b" stroke-width="6"/>
+        <text y="100" text-anchor="middle" font-size="13" font-weight="700">½∫σV da</text>
+        <text y="118" text-anchor="middle" font-size="12" fill="#5d6472">只積殼上（電荷所在）</text>
+      </g>
+      <g transform="translate(330,120)">
+        <circle r="110" fill="url(#gF)"/>
+        <circle r="62" fill="#fff" stroke="#d9542b" stroke-width="2"/>
+        <text y="4" text-anchor="middle" font-size="12" fill="#5d6472">殼內 E = 0</text>
+        <text y="100" text-anchor="middle" font-size="13" font-weight="700">(ε₀/2)∫E² dτ</text>
+        <text y="118" text-anchor="middle" font-size="12" fill="#5d6472">只積殼外（場所在）</text>
+      </g>
+      <text x="230" y="22" text-anchor="middle" font-size="12.5" fill="#5d6472">同一個答案，兩種記帳方式</text>
+    </svg>
+  </div>
+</section>
+
+<!-- ================= Part 5 ================= -->
+<div class="part">Part 5　§2.5 導體</div>
+
+<section class="slide" id="s30" data-part="Part 5">
+  <span class="slide-no">30</span>
+  <div class="text">
+    <div class="kicker">Part 5 · §2.5.1</div>
+    <h2>導體的五個性質</h2>
+    <p><b>導體</b>（conductor）裡有可以自由移動的電荷：金屬是電子，液體導體是離子。理想導體有無限多的自由電荷；現實中沒有，但金屬在大多數情況下很接近。靜電平衡時：</p>
+    <ol>
+      <li><b>內部 \(\mathbf E = 0\)</b>：放進外加電場 \(\mathbf E_0\)，自由電荷移動、堆在兩側，產生反向的感應場 \(\mathbf E_1\)，直到內部完全抵消為止，過程幾乎是瞬間的。</li>
+      <li><b>內部 \(\rho = 0\)</b>：由高斯定律。內部仍有正負電荷，只是正好相等。</li>
+      <li><b>淨電荷都在表面</b>：只剩那裡可以放。</li>
+      <li><b>導體是等位體</b>：內部或表面任兩點之間的線積分為零。</li>
+      <li><b>表面外側的 \(\mathbf E\) 垂直於表面</b>：否則電荷會沿表面流動，直到切向分量消失。</li>
+    </ol>
+    <p>導體外的場不為零，因為那裡 \(\mathbf E_0\) 和 \(\mathbf E_1\) 不會互相抵消。</p>
+    <div class="src">原書 p.95–96，Fig. 2.42–2.43</div>
+  </div>
+  <div class="fig">
+    <canvas id="cCond" width="420" height="300" aria-label="導體放進外加電場"></canvas>
+    <div class="ctl"><button id="cdPlay">播放</button><label>感應進度 <input type="range" id="cdS" min="0" max="1" step="0.01" value="0"><output id="cdSv">0%</output></label></div>
+    <div class="cap">仿原書 Fig. 2.42。灰：外加 E₀　紫：感應 E₁　黑：合成。示意：把導體畫成很大的平板，感應電荷的場只在板內</div>
+  </div>
+</section>
+
+<section class="slide" id="s31" data-part="Part 5">
+  <span class="slide-no">31</span>
+  <div class="text">
+    <div class="kicker">Part 5 · §2.5.1</div>
+    <h2>為什麼電荷全跑到表面</h2>
+    <p>作者覺得這很驚人：照理說灑一些電荷在內部，能讓彼此離得更遠，但事實並非如此，<b>所有</b>電荷都在表面，不論導體的大小形狀。</p>
+    <p>用能量說：電荷會找能量最低的配置。同樣半徑 \(R\)、總電荷 \(q\) 的球：</p>
+    <ul>
+      <li>均勻分布在表面：\(\frac{1}{8\pi\epsilon_0}\frac{q^2}{R}\)（Ex. 2.9）</li>
+      <li>均勻分布在整個球內：\(\frac{3}{20\pi\epsilon_0}\frac{q^2}{R}\)（Prob. 2.35）</li>
+    </ul>
+    <p>後者比較大，所以電荷選擇表面。</p>
+    <p>作者在註腳補充：一維、二維的情況不同（導電圓盤的電荷不會全跑到邊緣、導電針的電荷不會全跑到兩端）；而且<b>如果庫侖定律的指數不剛好是 2</b>，實心導體的電荷也不會全跑到表面。</p>
+    <div class="src">原書 p.96（註 14）</div>
+  </div>
+  <div class="fig">
+    <svg viewBox="0 0 460 250" role="img" aria-label="表面分布與體內分布的能量比較">
+      <g transform="translate(110,95)">
+        <circle r="62" fill="#fff" stroke="#8b8f97"/>
+        <g fill="#d9542b"><circle cx="62" cy="0" r="4"/><circle cx="-62" cy="0" r="4"/><circle cx="0" cy="62" r="4"/><circle cx="0" cy="-62" r="4"/><circle cx="44" cy="44" r="4"/><circle cx="-44" cy="44" r="4"/><circle cx="44" cy="-44" r="4"/><circle cx="-44" cy="-44" r="4"/><circle cx="57" cy="24" r="4"/><circle cx="-57" cy="-24" r="4"/><circle cx="24" cy="-57" r="4"/><circle cx="-24" cy="57" r="4"/></g>
+        <text y="88" text-anchor="middle" font-size="13" font-weight="700">表面</text>
+      </g>
+      <g transform="translate(340,95)">
+        <circle r="62" fill="#fff" stroke="#8b8f97"/>
+        <g fill="#d9542b"><circle cx="0" cy="0" r="4"/><circle cx="30" cy="10" r="4"/><circle cx="-28" cy="-14" r="4"/><circle cx="12" cy="-36" r="4"/><circle cx="-14" cy="34" r="4"/><circle cx="44" cy="-20" r="4"/><circle cx="-44" cy="18" r="4"/><circle cx="22" cy="44" r="4"/><circle cx="-36" cy="-40" r="4"/><circle cx="40" cy="30" r="4"/><circle cx="-6" cy="-54" r="4"/><circle cx="-50" cy="-4" r="4"/></g>
+        <text y="88" text-anchor="middle" font-size="13" font-weight="700">整個球內</text>
+      </g>
+      <g font-size="12.5">
+        <rect x="60" y="200" width="125" height="18" fill="#1f6f5c"/><text x="192" y="214">1/8 = 0.125</text>
+        <rect x="60" y="226" width="150" height="18" fill="#b7791f"/><text x="217" y="240">3/20 = 0.150</text>
+        <text x="300" y="226" fill="#5d6472">單位：q²/(πε₀R)</text>
+      </g>
+    </svg>
+  </div>
+</section>
+
+<section class="slide" id="s32" data-part="Part 5">
+  <span class="slide-no">32</span>
+  <div class="text">
+    <div class="kicker">Part 5 · §2.5.2</div>
+    <h2>空腔</h2>
+    <p>作者說導體的「內部」指的是導體的「肉」；空腔是另一回事。</p>
+    <p><b>腔內有電荷 \(q\)</b>：腔內的場不為零，但空腔和裡面的東西被導體與外界「電隔離」。用一個完全在導體內的高斯面包住空腔，通量為零，所以腔壁感應出 \(-q\)；導體整體中性時，外表面帶 \(+q\)。外面只「看到」\(q\) 的總量，看不到空腔的形狀和 \(q\) 的位置。</p>
+    <p class="ex" style="margin-top:0">順帶：書中 Ex. 2.10 就是這個情況。作者坦言「腔內電荷的場和腔壁感應電荷的場在外面單獨抵消」要等第 3 章的唯一性定理才說得完整。</p>
+    <p><b>腔內沒有電荷</b>：腔內 \(\mathbf E = 0\)，腔壁也沒有電荷。若腔內有電力線，它必須從腔壁的正電荷走到負電荷；接上導體內的路徑成為迴路，\(\oint\mathbf E\cdot d\mathbf l > 0\)，違反旋度為零。這就是<b>法拉第籠</b>（Faraday cage）：雷雨中待在金屬車裡相對安全，接地的籠子能擋掉雜散電場，連雞籠鐵網常常都夠用。</p>
+    <div class="src">原書 p.97–99，Fig. 2.45、2.47</div>
+  </div>
+  <div class="fig">
+    <svg viewBox="0 0 460 250" role="img" aria-label="有電荷與沒有電荷的空腔">
+      <g transform="translate(115,115)">
+        <path d="M-95 -20 C -90 -80, 60 -95, 92 -30 C 110 20, 60 90, -10 92 C -80 92, -100 30, -95 -20 Z" fill="#dfe1e5" stroke="#8b8f97"/>
+        <ellipse cx="-5" cy="5" rx="38" ry="28" fill="#fff" stroke="#8b8f97"/>
+        <circle cx="0" cy="2" r="7" fill="#d9542b"/><text x="10" y="-4" font-size="12" font-weight="700">q</text>
+        <ellipse cx="-5" cy="5" rx="54" ry="44" fill="none" stroke="#1f6f5c" stroke-dasharray="4 4"/>
+        <g font-size="12" font-weight="700" fill="#2d7dd2"><text x="-44" y="-18">−</text><text x="28" y="-18">−</text><text x="-46" y="30">−</text><text x="28" y="32">−</text></g>
+        <g font-size="12" font-weight="700" fill="#d9542b"><text x="-98" y="-34">+</text><text x="84" y="-40">+</text><text x="96" y="16">+</text><text x="-14" y="106">+</text><text x="-96" y="40">+</text><text x="40" y="-90">+</text></g>
+        <text x="0" y="128" text-anchor="middle" font-size="12.5" font-weight="700">腔內有電荷</text>
+      </g>
+      <g transform="translate(345,115)">
+        <path d="M-95 -20 C -90 -80, 60 -95, 92 -30 C 110 20, 60 90, -10 92 C -80 92, -100 30, -95 -20 Z" fill="#dfe1e5" stroke="#8b8f97"/>
+        <ellipse cx="-5" cy="5" rx="42" ry="30" fill="#fff" stroke="#8b8f97"/>
+        <path d="M-30 -10 C -10 -24, 14 -24, 30 -8" fill="none" stroke="#b7791f" stroke-width="2" stroke-dasharray="4 3"/>
+        <path d="M30 -8 C 60 30, -50 40, -30 -10" fill="none" stroke="#5d6472" stroke-width="1.4" stroke-dasharray="2 3"/>
+        <line x1="-22" y1="-24" x2="22" y2="8" stroke="#d9542b" stroke-width="2.4"/><line x1="22" y1="-24" x2="-22" y2="8" stroke="#d9542b" stroke-width="2.4"/>
+        <text x="-5" y="24" text-anchor="middle" font-size="12" fill="#1f6f5c" font-weight="700">E = 0</text>
+        <text x="0" y="128" text-anchor="middle" font-size="12.5" font-weight="700">腔內沒有電荷</text>
+      </g>
+    </svg>
+    <div class="cap">左：虛線是完全在導體內的高斯面。右：假想的電力線接上導體內的路徑，迴路積分會大於零，所以不存在</div>
+  </div>
+</section>
+
+<section class="slide" id="s33" data-part="Part 5">
+  <span class="slide-no">33</span>
+  <div class="text">
+    <div class="kicker">Part 5 · §2.5.3</div>
+    <h2>表面電荷受的力</h2>
+    <p>導體內 \(\mathbf E = 0\)，所以由邊界條件，表面外側是（Eq. 2.48–2.49）：</p>
+    <div class="eq">\[ \mathbf E = \frac{\sigma}{\epsilon_0}\hat{\mathbf n}, \qquad \sigma = -\epsilon_0\frac{\partial V}{\partial n} \]</div>
+    <p>知道 \(\mathbf E\) 或 \(V\)，就能算出導體上的面電荷，第 3 章會一直用到。</p>
+    <p>面電荷在電場中受力，每單位面積是 \(\sigma\mathbf E\)。但 \(\mathbf E\) 在面電荷處不連續，要用哪一側？答案是<b>平均</b>（Eq. 2.50）：</p>
+    <div class="eq">\[ \mathbf f = \sigma\mathbf E_{\text{average}} = \frac12\sigma(\mathbf E_{\text{above}} + \mathbf E_{\text{below}}) \]</div>
+    <p>理由：總場 = 那一小塊（patch）自己的場 + 其他一切的場。小塊不能對自己施力，就像站在籃子裡拉提把舉不起自己，所以受力只來自 \(\mathbf E_{\text{other}}\)。小塊在兩側各產生 \(\pm\sigma/(2\epsilon_0)\)，所以 \(\mathbf E_{\text{other}}\) 剛好是兩側的平均。</p>
+    <p>對導體：內側 0、外側 \(\sigma/\epsilon_0\)，平均是 \(\sigma/(2\epsilon_0)\)。結果是向外的<b>靜電壓力</b>（electrostatic pressure），不論 \(\sigma\) 正負都把導體往場裡拉（Eq. 2.51–2.52）：</p>
+    <div class="eq">\[ \mathbf f = \frac{1}{2\epsilon_0}\sigma^2\hat{\mathbf n}, \qquad P = \frac{\epsilon_0}{2}E^2 \]</div>
+    <div class="src">原書 p.100–101，Eq. 2.48–2.52，Fig. 2.50</div>
+  </div>
+  <div class="fig">
+    <canvas id="cPatch" width="420" height="320" aria-label="面電荷兩側的場"></canvas>
+    <div class="ctl"><button data-pm="patch">小塊的場</button><button data-pm="other">其他的場</button><button class="on" data-pm="total">合成</button></div>
+    <div class="ctl"><button class="on" data-pc="general">一般面電荷</button><button data-pc="cond">導體表面</button></div>
+    <div class="readout" id="pmOut"></div>
+    <div class="cap">仿原書 Fig. 2.50。箭頭以 σ/(2ε₀) 為單位長，σ &gt; 0</div>
+  </div>
+</section>
+
+<section class="slide" id="s34" data-part="Part 5">
+  <span class="slide-no">34</span>
+  <div class="text">
+    <div class="kicker">Part 5 · §2.5.4</div>
+    <h2>電容</h2>
+    <p>兩個導體分別帶 \(+Q\) 與 \(-Q\)。導體是等位體，所以可以明確談兩者的電位差 \(V\)。\(\mathbf E\) 由庫侖定律給出，\(\rho\) 加倍 \(\mathbf E\) 就加倍，所以 \(V\) 正比於 \(Q\)；比例常數就是<b>電容</b>（capacitance）（Eq. 2.53）：</p>
+    <div class="eq">\[ C \equiv \frac{Q}{V} \]</div>
+    <ul>
+      <li>電容是純幾何量，只由兩個導體的大小、形狀與間距決定。單位是<b>法拉</b>（farad, F = C/V），實務上常用 μF 和 pF。</li>
+      <li>作者自問：\(Q\) 加倍時，電荷會不會重新排列，而不只是等比例放大？他說不會，但證明要等第 3 章，「現在只能先相信我」。</li>
+      <li><b>平行板</b>（順帶 Ex. 2.11）：放 \(\pm Q\)，\(\sigma = Q/A\)，兩板之間的場是 \(\sigma/\epsilon_0\)，所以 \(V = Qd/(A\epsilon_0)\)（Eq. 2.54）；同心球殼是 \(4\pi\epsilon_0\,ab/(b-a)\)（Ex. 2.12）。</li>
+    </ul>
+    <div class="eq">\[ C = \frac{A\epsilon_0}{d} \]</div>
+    <p><b>充電的功</b>：中途正板帶 \(q\) 時電位差是 \(q/C\)，再搬 \(dq\) 要 \((q/C)\,dq\) 的功；從 0 積到 \(Q\)（Eq. 2.55）：</p>
+    <div class="eq">\[ W = \frac12\frac{Q^2}{C} = \frac12CV^2 \]</div>
+    <div class="src">原書 p.102–104，Eq. 2.53–2.55</div>
+    <div class="ex"><b>課本練習 §2.5</b>：Prob. 2.39 金屬球外包一層金屬殼｜2.40 兩個球形空腔裡的電荷｜2.41 空腔內電荷受的力；點電荷與中性導體一定相吸嗎｜2.42 兩片金屬板的靜電壓力｜2.43 帶電金屬球南北兩半的斥力｜2.44 同軸圓柱的電容｜2.45 平行板靠近時靜電力做的功（原書檔案只到 (a)）</div>
+  </div>
+  <div class="fig">
+    <canvas id="cCap" width="420" height="300" aria-label="平行板電容器"></canvas>
+    <div class="ctl"><label>邊長 <input type="range" id="capL" min="0.5" max="10" step="0.5" value="1"><output id="capLv">1.0 cm</output></label>
+      <label>間距 <input type="range" id="capD" min="0.2" max="5" step="0.1" value="1"><output id="capDv">1.0 mm</output></label></div>
+    <div class="readout" id="capOut"></div>
+    <div class="cap">正方形平板，C = Aε₀/d。書中的例子：1 cm 見方、相距 1 mm，約 9 × 10⁻¹³ F</div>
+  </div>
+</section>
+
+<!-- ================= 結尾 ================= -->
+<div class="part">結尾</div>
+
+<section class="slide" id="s35" data-part="結尾">
+  <span class="slide-no">35</span>
+  <div class="text">
+    <div class="kicker">結尾</div>
+    <h2>留給第 3 章的事</h2>
+    <p><b>有導體時，\(\rho\) 事先不知道</b>：感應電荷是未知數，我們只能控制每個導體的總電荷或電位。Eq. 2.29 的積分派不上用場，要改解泊松方程加上邊界條件。</p>
+    <p>第 2 章兩次說「要等第 3 章」：</p>
+    <ol>
+      <li><b>空腔裡的電荷</b>（Ex. 2.10）：它的場和腔壁感應電荷的場，在外面真的會「單獨」抵消嗎？作者說，第 3 章的唯一性定理會告訴我們：靜電學給的選項非常吝嗇。</li>
+      <li><b>電容器的 \(Q\) 加倍</b>（§2.5.4）：電荷只是等比例放大，不會重新排列嗎？</li>
+    </ol>
+    <p><span class="tag">補充</span>書中沒有點名是哪一個唯一性定理。第 2 點給的是每個導體的總電荷，對應第二唯一性定理：把原來的解處處乘 2，各導體仍是等位體、總電荷剛好是 \(\pm 2Q\)，由唯一性它就是新的解。</p>
+    <p><a href="../chapter3/index.html">→ 接著讀第 3 章：電位的四種解法</a></p>
+    <div class="src">原書 p.98–99、102</div>
+  </div>
+  <div class="fig">
+    <svg viewBox="0 0 460 260" role="img" aria-label="兩個伏筆由第 3 章補上">
+      <defs><marker id="arG35" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#5d6472" stroke-width="1.6"/></marker></defs>
+      <g font-size="13.5" fill="#1f2430">
+        <rect x="16" y="20" width="200" height="60" rx="8" fill="#fff" stroke="#b7791f"/><text x="116" y="46" text-anchor="middle" font-weight="700">空腔的屏蔽</text><text x="116" y="66" text-anchor="middle" font-size="12" fill="#5d6472">Ex. 2.10</text>
+        <rect x="244" y="20" width="200" height="60" rx="8" fill="#fff" stroke="#b7791f"/><text x="344" y="46" text-anchor="middle" font-weight="700">Q 加倍，ρ 也只是加倍</text><text x="344" y="66" text-anchor="middle" font-size="12" fill="#5d6472">§2.5.4 電容</text>
+        <line x1="116" y1="80" x2="200" y2="128" stroke="#5d6472" stroke-width="1.5" marker-end="url(#arG35)"/><line x1="344" y1="80" x2="260" y2="128" stroke="#5d6472" stroke-width="1.5" marker-end="url(#arG35)"/>
+        <rect x="110" y="132" width="240" height="56" rx="10" fill="#e6efe9" stroke="#1f6f5c"/><text x="230" y="156" text-anchor="middle" font-weight="700" fill="#1f6f5c">第 3 章：唯一性定理</text><text x="230" y="176" text-anchor="middle" font-size="12" fill="#1f6f5c">找到一個解，就保證沒有別的</text>
+        <rect x="70" y="206" width="320" height="40" rx="8" fill="#f3f0e9"/><text x="230" y="231" text-anchor="middle">ρ 未知 → 解 ∇²V = −ρ/ε₀ ＋ 邊界條件</text>
+      </g>
+    </svg>
+  </div>
+</section>
+
+<section class="slide" id="s36" data-part="結尾">
+  <span class="slide-no">36</span>
+  <div class="text">
+    <div class="kicker">結尾</div>
+    <h2>三件事帶走</h2>
+    <ol>
+      <li><b>庫侖定律加疊加原理就是全部的物理</b>：電場、高斯定律、電位、能量，都是這兩條的數學展開。</li>
+      <li><b>散度與旋度引出電位</b>：\(\nabla\times\mathbf E = 0\) 讓一個純量 \(V\) 就能描述電場；代入高斯定律得到泊松方程。</li>
+      <li><b>導體讓 \(\rho\) 變成未知數</b>：內部 \(\mathbf E = 0\)、表面是等位面，這些變成邊界條件，第 3 章由此出發。</li>
+    </ol>
+    <div class="src">參考：D. J. Griffiths, <i>Introduction to Electrodynamics</i>, 4th ed., Ch. 2（pp.57–104）</div>
+  </div>
+  <div class="fig">
+    <svg viewBox="0 0 460 250" role="img" aria-label="第 2 章的推理鏈">
+      <defs><marker id="arG36" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#5d6472" stroke-width="1.6"/></marker></defs>
+      <g font-size="13.5" fill="#1f2430" text-anchor="middle">
+        <rect x="20" y="20" width="180" height="44" rx="8" fill="#e6efe9" stroke="#1f6f5c"/><text x="110" y="47" font-weight="700">庫侖定律＋疊加</text>
+        <line x1="200" y1="42" x2="252" y2="42" stroke="#5d6472" stroke-width="1.5" marker-end="url(#arG36)"/>
+        <rect x="258" y="20" width="180" height="44" rx="8" fill="#fff" stroke="#5d6472"/><text x="348" y="47">∇·E = ρ/ε₀、∇×E = 0</text>
+        <line x1="348" y1="64" x2="348" y2="96" stroke="#5d6472" stroke-width="1.5" marker-end="url(#arG36)"/>
+        <rect x="258" y="100" width="180" height="44" rx="8" fill="#fff" stroke="#5d6472"/><text x="348" y="127">E = −∇V → ∇²V = −ρ/ε₀</text>
+        <line x1="258" y1="122" x2="206" y2="122" stroke="#5d6472" stroke-width="1.5" marker-end="url(#arG36)"/>
+        <rect x="20" y="100" width="180" height="44" rx="8" fill="#fff" stroke="#5d6472"/><text x="110" y="127">導體 → 邊界條件</text>
+        <line x1="110" y1="144" x2="110" y2="176" stroke="#5d6472" stroke-width="1.5" marker-end="url(#arG36)"/>
+        <rect x="20" y="180" width="420" height="44" rx="8" fill="#f3f0e9"/><text x="230" y="207" font-weight="700">第 3 章：解邊界值問題</text>
+      </g>
+    </svg>
+  </div>
+</section>
+
+<footer>本頁為學習筆記，內容以改寫方式整理，公式編號與頁碼對應原書第 4 版。互動圖依原書公式即時計算。　<a href="../index.html">回學期首頁</a></footer>
+</div>
+
+<script>
+(function () {
+  const $ = id => document.getElementById(id);
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const POS = [217, 84, 43], NEG = [45, 125, 210];
+  const FONT = '13px "Noto Sans TC", sans-serif';
+
+  // ---------- 目錄 ----------
+  (function toc() {
+    const t = $('toc'); let part = '';
+    document.querySelectorAll('.slide').forEach(s => {
+      if (s.dataset.part !== part) { part = s.dataset.part; const b = document.createElement('b'); b.textContent = part; t.appendChild(b); }
+      const a = document.createElement('a'); a.href = '#' + s.id;
+      a.textContent = s.querySelector('.slide-no').textContent + '. ' + s.querySelector('h2').textContent; t.appendChild(a);
+    });
+  })();
+
+  window.addEventListener('load', () => {
+    if (window.renderMathInElement) renderMathInElement(document.body, {
+      delimiters: [{ left: '\\[', right: '\\]', display: true }, { left: '\\(', right: '\\)', display: false }], throwOnError: false
+    });
+  });
+
+  // 按鈕群組：同一組 data 屬性互斥
+  function seg(attr, cb) {
+    const btns = document.querySelectorAll('[data-' + attr + ']');
+    btns.forEach(b => b.addEventListener('click', () => { btns.forEach(x => x.classList.toggle('on', x === b)); cb(b.dataset[attr]); }));
+  }
+  // 座標軸
+  function axes(ctx, W, H, pad, xr, yr, xt, yt, xl, yl) {
+    const px = x => pad.l + (x - xr[0]) / (xr[1] - xr[0]) * (W - pad.l - pad.r);
+    const py = y => pad.t + (yr[1] - y) / (yr[1] - yr[0]) * (H - pad.t - pad.b);
+    ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, W, H);
+    ctx.strokeStyle = '#ece9e2'; ctx.lineWidth = 1; ctx.font = '12px "Noto Sans TC", sans-serif'; ctx.fillStyle = '#5d6472';
+    xt.forEach(v => { ctx.beginPath(); ctx.moveTo(px(v), pad.t); ctx.lineTo(px(v), H - pad.b); ctx.stroke(); ctx.textAlign = 'center'; ctx.fillText(v, px(v), H - pad.b + 16); });
+    yt.forEach(v => { ctx.beginPath(); ctx.moveTo(pad.l, py(v)); ctx.lineTo(W - pad.r, py(v)); ctx.stroke(); ctx.textAlign = 'right'; ctx.fillText(v, pad.l - 6, py(v) + 4); });
+    ctx.strokeStyle = '#5d6472'; ctx.lineWidth = 1.2; ctx.strokeRect(pad.l, pad.t, W - pad.l - pad.r, H - pad.t - pad.b);
+    ctx.textAlign = 'center'; if (xl) ctx.fillText(xl, (pad.l + W - pad.r) / 2, H - 4);
+    if (yl) { ctx.save(); ctx.translate(13, (pad.t + H - pad.b) / 2); ctx.rotate(-Math.PI / 2); ctx.fillText(yl, 0, 0); ctx.restore(); }
+    return { px, py };
+  }
+  // 色彩圖與等位線
+  function fieldMap(cv, o) {
+    const ctx = cv.getContext('2d'), W = cv.width, H = cv.height, img = ctx.createImageData(W, H);
+    const val = new Float32Array(W * H), lvl = new Int32Array(W * H);
+    for (let j = 0; j < H; j++) { const y = lerp(o.y1, o.y0, j / (H - 1));
+      for (let i = 0; i < W; i++) { const x = lerp(o.x0, o.x1, i / (W - 1)), k = j * W + i;
+        const v = o.f(x, y); val[k] = v; lvl[k] = Math.floor(v / (o.step || 1e9)); } }
+    for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) {
+      const k = j * W + i, p = k * 4; let c = o.color(val[k]);
+      if (o.step) { const e = (i + 1 < W && lvl[k] !== lvl[k + 1]) || (j + 1 < H && lvl[k] !== lvl[k + W]);
+        if (e && Math.abs(val[k]) < (o.lineMax || 3)) c = c.map(v => v * 0.55); }
+      img.data[p] = c[0]; img.data[p + 1] = c[1]; img.data[p + 2] = c[2]; img.data[p + 3] = 255;
+    }
+    ctx.putImageData(img, 0, 0);
+    return ctx;
+  }
+  const diverging = s => v => { const t = Math.tanh(v * s), c = t >= 0 ? POS : NEG, a = Math.abs(t); return [lerp(255, c[0], a), lerp(255, c[1], a), lerp(255, c[2], a)]; };
+  function drawCharge(ctx, x, y, sign, r) {
+    r = r || 11;
+    ctx.fillStyle = sign > 0 ? '#d9542b' : '#2d7dd2'; ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill();
+    ctx.strokeStyle = '#fff'; ctx.lineWidth = 2.4; ctx.beginPath(); ctx.moveTo(x - r * 0.45, y); ctx.lineTo(x + r * 0.45, y);
+    if (sign > 0) { ctx.moveTo(x, y - r * 0.45); ctx.lineTo(x, y + r * 0.45); } ctx.stroke();
+  }
+  function ring(ctx, x, y) { ctx.strokeStyle = '#b7791f'; ctx.lineWidth = 2.5; ctx.setLineDash([4, 3]); ctx.beginPath(); ctx.arc(x, y, 18, 0, 7); ctx.stroke(); ctx.setLineDash([]); }
+  function arrow(ctx, x0, y0, x1, y1, color, w, head) {
+    const dx = x1 - x0, dy = y1 - y0, L = Math.hypot(dx, dy); if (L < 0.5) return;
+    const h = Math.min(head || 9, L * 0.5), ux = dx / L, uy = dy / L;
+    ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = w || 2;
+    ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1 - ux * h * 0.7, y1 - uy * h * 0.7); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x1 - ux * h - uy * h * 0.45, y1 - uy * h + ux * h * 0.45); ctx.lineTo(x1 - ux * h + uy * h * 0.45, y1 - uy * h - ux * h * 0.45); ctx.closePath(); ctx.fill();
+  }
+  function label(ctx, text, x, y, color, align) {
+    ctx.font = FONT; ctx.textAlign = align || 'left'; const w = ctx.measureText(text).width, x0 = align === 'center' ? x - w / 2 : x;
+    ctx.fillStyle = 'rgba(255,255,255,.85)'; ctx.fillRect(x0 - 3, y - 13, w + 6, 18); ctx.fillStyle = color || '#1f2430'; ctx.fillText(text, x, y);
+  }
+  // 拖動（滑鼠）與點選後放置（觸控），座標用 canvas 像素
+  function picker(cv, getPts, redraw) {
+    let drag = -1, sel = -1, ptype = 'mouse';
+    const pos = e => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) * cv.width / r.width, (e.clientY - r.top) * cv.height / r.height]; };
+    const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+    const hit = (x, y) => { let b = -1, bd = 30 * 30; getPts().forEach((p, i) => { const d = (p.x - x) ** 2 + (p.y - y) ** 2; if (d < bd) { bd = d; b = i; } }); return b; };
+    const put = (p, x, y) => { p.x = clamp(x, 14, cv.width - 14); p.y = clamp(y, 14, cv.height - 14); };
+    cv.style.touchAction = 'manipulation'; cv.style.cursor = 'grab';
+    cv.addEventListener('pointerdown', e => { ptype = e.pointerType; if (ptype !== 'mouse') return; const [x, y] = pos(e); drag = hit(x, y); if (drag >= 0) { cv.setPointerCapture(e.pointerId); cv.style.cursor = 'grabbing'; e.preventDefault(); } });
+    cv.addEventListener('pointermove', e => { if (drag < 0) return; const [x, y] = pos(e); put(getPts()[drag], x, y); redraw(); });
+    cv.addEventListener('pointerup', () => { drag = -1; cv.style.cursor = 'grab'; });
+    cv.addEventListener('click', e => { if (ptype === 'mouse') return; const [x, y] = pos(e); const h = hit(x, y);
+      if (h >= 0) sel = (sel === h ? -1 : h); else if (sel >= 0) { put(getPts()[sel], x, y); sel = -1; }
+      getPts().forEach((p, i) => { p.sel = i === sel; }); redraw(); });
+  }
+
+  // ---------- #6 電場的向量疊加 ----------
+  (function () {
+    const cv = $('cVec'), ctx = cv.getContext('2d'), W = cv.width, H = cv.height;
+    const pts = [{ x: 130, y: 230, q: 1 }, { x: 290, y: 230, q: 1 }, { x: 210, y: 110 }];
+    const Ef = (c, P) => { const dx = P.x - c.x, dy = P.y - c.y, r2 = Math.max(dx * dx + dy * dy, 100), r = Math.sqrt(r2); return [c.q * dx / (r2 * r), c.q * dy / (r2 * r)]; };
+    function draw() {
+      ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, W, H);
+      const P = pts[2], E1 = Ef(pts[0], P), E2 = Ef(pts[1], P), E = [E1[0] + E2[0], E1[1] + E2[1]];
+      const m = Math.max(Math.hypot(E1[0], E1[1]), Math.hypot(E2[0], E2[1]), Math.hypot(E[0], E[1]), 1e-12);
+      const f = Math.min(1.6e6, 150 / m);
+      const a1 = [P.x + f * E1[0], P.y + f * E1[1]], a2 = [P.x + f * E2[0], P.y + f * E2[1]], a = [P.x + f * E[0], P.y + f * E[1]];
+      ctx.setLineDash([4, 4]); ctx.strokeStyle = '#d6d2c8'; ctx.lineWidth = 1;
+      pts.slice(0, 2).forEach(c => { ctx.beginPath(); ctx.moveTo(c.x, c.y); ctx.lineTo(P.x, P.y); ctx.stroke(); });
+      ctx.strokeStyle = '#b9b4a8'; ctx.beginPath(); ctx.moveTo(a1[0], a1[1]); ctx.lineTo(a[0], a[1]); ctx.lineTo(a2[0], a2[1]); ctx.stroke(); ctx.setLineDash([]);
+      arrow(ctx, P.x, P.y, a1[0], a1[1], '#b7791f', 2.2); arrow(ctx, P.x, P.y, a2[0], a2[1], '#6b5bb5', 2.2); arrow(ctx, P.x, P.y, a[0], a[1], '#1f2430', 3.2, 11);
+      label(ctx, 'E₁', a1[0] + 6, a1[1] + 4, '#b7791f'); label(ctx, 'E₂', a2[0] + 6, a2[1] + 4, '#6b5bb5'); label(ctx, 'E', a[0] + 8, a[1] - 4, '#1f2430');
+      pts.slice(0, 2).forEach((c, i) => { drawCharge(ctx, c.x, c.y, c.q); if (c.sel) ring(ctx, c.x, c.y); label(ctx, i ? 'q₂' : 'q₁', c.x + 15, c.y + 20); });
+      ctx.fillStyle = '#1f2430'; ctx.beginPath(); ctx.arc(P.x, P.y, 6, 0, 7); ctx.fill(); if (P.sel) ring(ctx, P.x, P.y); label(ctx, 'P', P.x - 22, P.y - 8);
+    }
+    picker(cv, () => pts, draw);
+    seg('vs', v => { pts[1].q = v === 'same' ? 1 : -1; draw(); });
+    draw();
+  })();
+
+  // ---------- #10 電力線 ----------
+  (function () {
+    const cv = $('cLines'), ctx = cv.getContext('2d'), W = cv.width, H = cv.height, S = 3;
+    const X = x => (x + S) / (2 * S) * W, Y = y => (S - y) / (2 * S) * H;
+    let sign = -1;
+    function draw() {
+      const ratio = +$('flR').value; $('flRv').textContent = ratio.toFixed(1);
+      const Q = [{ x: -1, y: 0, q: 1 }, { x: 1, y: 0, q: sign * ratio }];
+      const E = (x, y) => { let ex = 0, ey = 0; for (const c of Q) { const dx = x - c.x, dy = y - c.y, r2 = dx * dx + dy * dy, r3 = r2 * Math.sqrt(r2) + 1e-12; ex += c.q * dx / r3; ey += c.q * dy / r3; } return [ex, ey]; };
+      ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, W, H);
+      const h = 0.012;
+      function trace(x, y, dir) {
+        const p = [[x, y]]; let end = null;
+        for (let s = 0; s < 3000; s++) {
+          let [ex, ey] = E(x, y), m = Math.hypot(ex, ey) || 1e-12;
+          const mx = x + dir * h * ex / m / 2, my = y + dir * h * ey / m / 2;
+          [ex, ey] = E(mx, my); m = Math.hypot(ex, ey) || 1e-12;
+          x += dir * h * ex / m; y += dir * h * ey / m; p.push([x, y]);
+          for (const c of Q) if (Math.hypot(x - c.x, y - c.y) < 0.07) { end = c; break; }
+          if (end || Math.abs(x) > S * 1.3 || Math.abs(y) > S * 1.3) break;
+        }
+        return { p, end };
+      }
+      ctx.strokeStyle = '#1f6f5c'; ctx.fillStyle = '#1f6f5c'; ctx.lineWidth = 1.4;
+      function stroke(p, dir) {
+        ctx.beginPath(); p.forEach(([x, y], i) => i ? ctx.lineTo(X(x), Y(y)) : ctx.moveTo(X(x), Y(y))); ctx.stroke();
+        const k = Math.min(p.length - 2, 55); if (k < 2) return;
+        let dx = X(p[k + 1][0]) - X(p[k - 1][0]), dy = Y(p[k + 1][1]) - Y(p[k - 1][1]); if (dir < 0) { dx = -dx; dy = -dy; }
+        const L = Math.hypot(dx, dy) || 1, ux = dx / L, uy = dy / L, cx = X(p[k][0]), cy = Y(p[k][1]);
+        ctx.beginPath(); ctx.moveTo(cx + ux * 5, cy + uy * 5); ctx.lineTo(cx - ux * 4 - uy * 4, cy - uy * 4 + ux * 4); ctx.lineTo(cx - ux * 4 + uy * 4, cy - uy * 4 - ux * 4); ctx.closePath(); ctx.fill();
+      }
+      Q.forEach(c => {
+        const n = Math.round(12 * Math.abs(c.q)), dir = c.q > 0 ? 1 : -1;
+        for (let k = 0; k < n; k++) { const a = (k + 0.5) / n * 2 * Math.PI; const t = trace(c.x + 0.08 * Math.cos(a), c.y + 0.08 * Math.sin(a), dir);
+          if (dir < 0 && t.end && t.end.q > 0) continue; stroke(t.p, dir); }
+      });
+      Q.forEach(c => drawCharge(ctx, X(c.x), Y(c.y), Math.sign(c.q), 11));
+      label(ctx, 'q₁', X(-1) - 8, Y(0) + 32, '#1f2430', 'center'); label(ctx, 'q₂', X(1) + 8, Y(0) + 32, '#1f2430', 'center');
+    }
+    seg('fl', v => { sign = +v; draw(); });
+    $('flR').addEventListener('input', draw); draw();
+  })();
+
+  // ---------- #11 通量（球面的數值積分） ----------
+  (function () {
+    const cv = $('cFlux'), ctx = cv.getContext('2d'), W = cv.width, H = cv.height, S = 3;
+    const X = x => (x + S) / (2 * S) * W, Y = y => (S - y) / (2 * S) * H, wx = p => p / W * 2 * S - S, wy = p => S - p / H * 2 * S;
+    const Q = [{ x: -1.3, y: 0.8, q: 2, n: 'A' }, { x: 0.4, y: -0.6, q: -1, n: 'B' }, { x: 1.6, y: 1.4, q: 1, n: 'C' }];
+    const ctr = [{ x: X(-0.9), y: Y(0.3) }];
+    function flux(cx, cy, R, c) {
+      const NZ = 120, NP = 240; let s = 0;
+      for (let i = 0; i < NZ; i++) { const z = -1 + (i + 0.5) * 2 / NZ, rr = Math.sqrt(1 - z * z);
+        for (let j = 0; j < NP; j++) { const ph = (j + 0.5) * 2 * Math.PI / NP, nx = rr * Math.cos(ph), ny = rr * Math.sin(ph);
+          const dx = cx + R * nx - c.x, dy = cy + R * ny - c.y, dz = R * z, r2 = dx * dx + dy * dy + dz * dz;
+          s += (dx * nx + dy * ny + dz * z) / (r2 * Math.sqrt(r2)); } }
+      return s * R * R * (2 / NZ) * (2 * Math.PI / NP) / (4 * Math.PI);
+    }
+    function draw() {
+      const R = +$('fxR').value; $('fxRv').textContent = R.toFixed(2);
+      const cx = wx(ctr[0].x), cy = wy(ctr[0].y);
+      ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, W, H);
+      for (let py = 15; py < H; py += 30) for (let px = 15; px < W; px += 30) {
+        const x = wx(px), y = wy(py); let ex = 0, ey = 0;
+        Q.forEach(c => { const dx = x - c.x, dy = y - c.y, r3 = Math.pow(dx * dx + dy * dy, 1.5) + 1e-9; ex += c.q * dx / r3; ey += c.q * dy / r3; });
+        const m = Math.hypot(ex, ey); if (Q.some(c => Math.hypot(X(c.x) - px, Y(c.y) - py) < 16)) continue;
+        ctx.globalAlpha = Math.min(0.8, 0.15 + 0.3 * Math.log10(1 + 6 * m)); arrow(ctx, px - 7 * ex / m, py + 7 * ey / m, px + 7 * ex / m, py - 7 * ey / m, '#5d6472', 1.2, 4.5); ctx.globalAlpha = 1;
+      }
+      ctx.fillStyle = 'rgba(31,111,92,.08)'; ctx.strokeStyle = '#1f6f5c'; ctx.lineWidth = 2.2; ctx.setLineDash([7, 5]);
+      ctx.beginPath(); ctx.arc(ctr[0].x, ctr[0].y, R / (2 * S) * W, 0, 7); ctx.fill(); ctx.stroke(); ctx.setLineDash([]);
+      ctx.fillStyle = '#1f6f5c'; ctx.beginPath(); ctx.arc(ctr[0].x, ctr[0].y, 5, 0, 7); ctx.fill(); if (ctr[0].sel) ring(ctx, ctr[0].x, ctr[0].y);
+      Q.forEach(c => { drawCharge(ctx, X(c.x), Y(c.y), c.q, 10 + 2 * Math.abs(c.q)); label(ctx, c.n + '（' + (c.q > 0 ? '+' : '−') + Math.abs(c.q) + '）', X(c.x) + 16, Y(c.y) - 12); });
+      let tot = 0, enc = 0, near = false; const parts = [];
+      Q.forEach(c => { let f = flux(cx, cy, R, c) * c.q; if (Math.abs(f) < 0.005) f = 0; tot += f; const d = Math.hypot(c.x - cx, c.y - cy); if (d < R) enc += c.q; if (Math.abs(d - R) < 0.06) near = true; parts.push(c.n + '：' + f.toFixed(2)); });
+      $('fxOut').innerHTML = 'ε₀∮E·da（數值積分）＝ <b>' + tot.toFixed(2) + '</b>　｜　包住的電荷 Q<sub>enc</sub> ＝ <b>' + enc + '</b><br><span style="color:#5d6472">各電荷的貢獻　' + parts.join('　') + (near ? '　（有電荷貼著球面，數值積分不準）' : '') + '</span>';
+    }
+    picker(cv, () => ctr, draw);
+    $('fxR').addEventListener('input', draw); draw();
+  })();
+
+  // ---------- #14 點、線、面的衰減 ----------
+  (function () {
+    const cv = $('cDecay'), ctx = cv.getContext('2d');
+    const F = [r => 1 / (r * r), r => 1 / r, r => 1], names = ['點 1/r²', '線 1/s', '面 常數'], cols = ['#d9542b', '#6b5bb5', '#1f6f5c'];
+    function draw() {
+      const d = +$('dyD').value; $('dyDv').textContent = d.toFixed(2);
+      const { px, py } = axes(ctx, cv.width, cv.height, { l: 40, r: 12, t: 12, b: 36 }, [0, 4], [0, 4], [0, 1, 2, 3, 4], [0, 1, 2, 3, 4], '距離', 'E（距離 1 處為 1）');
+      ctx.save(); ctx.beginPath(); ctx.rect(40, 12, cv.width - 52, cv.height - 48); ctx.clip();
+      F.forEach((f, k) => { ctx.beginPath(); for (let i = 0; i <= 400; i++) { const r = 0.2 + 3.8 * i / 400; i ? ctx.lineTo(px(r), py(f(r))) : ctx.moveTo(px(r), py(f(r))); } ctx.strokeStyle = cols[k]; ctx.lineWidth = 2.4; ctx.stroke(); });
+      ctx.strokeStyle = '#5d6472'; ctx.setLineDash([4, 4]); ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(px(d), py(4)); ctx.lineTo(px(d), py(0)); ctx.stroke(); ctx.setLineDash([]);
+      F.forEach((f, k) => { const v = f(d); if (v <= 4) { ctx.fillStyle = cols[k]; ctx.beginPath(); ctx.arc(px(d), py(v), 5, 0, 7); ctx.fill(); } });
+      ctx.restore();
+      names.forEach((n, k) => { ctx.fillStyle = cols[k]; ctx.font = FONT; ctx.textAlign = 'left'; ctx.fillText(n, 300, 34 + k * 18); });
+      $('dyOut').textContent = '距離 ' + d.toFixed(2) + '：點 ' + F[0](d).toFixed(2) + '、線 ' + F[1](d).toFixed(2) + '、面 1.00';
+    }
+    $('dyD').addEventListener('input', draw); draw();
+  })();
+
+  // ---------- #19 電位的山丘與山谷 ----------
+  (function () {
+    const cv = $('cPot'), W = cv.width, H = cv.height, S = 3;
+    const X = x => (x + S) / (2 * S) * (W - 1), Y = y => (S - y) / (2 * S) * (H - 1), wx = p => p / (W - 1) * 2 * S - S, wy = p => S - p / (H - 1) * 2 * S;
+    const init = () => [{ x: X(-1), y: Y(0), q: 1 }, { x: X(1), y: Y(0), q: -1 }];
+    let Q = init(), slot = 0;
+    const spots = [[0, 1.8], [0, -1.8], [-2, 1.6], [2, -1.6], [2, 1.6], [-2, -1.6]];
+    const V = (x, y) => { let v = 0; for (const c of Q) v += c.q / Math.max(0.06, Math.hypot(x - wx(c.x), y - wy(c.y))); return v; };
+    function draw() {
+      const ctx = fieldMap(cv, { x0: -S, x1: S, y0: -S, y1: S, f: V, color: diverging(0.6), step: 0.25, lineMax: 6 });
+      for (let py = 16; py < H; py += 32) for (let px = 16; px < W; px += 32) {
+        if (Q.some(c => Math.hypot(c.x - px, c.y - py) < 18)) continue;
+        const x = wx(px), y = wy(py), d = 0.01, ex = -(V(x + d, y) - V(x - d, y)) / (2 * d), ey = -(V(x, y + d) - V(x, y - d)) / (2 * d), m = Math.hypot(ex, ey);
+        if (!m || !isFinite(m)) continue;
+        ctx.globalAlpha = Math.min(0.85, 0.25 + 0.3 * Math.log10(1 + 8 * m)); arrow(ctx, px - 7 * ex / m, py + 7 * ey / m, px + 7 * ex / m, py - 7 * ey / m, '#1f2430', 1.3, 5); ctx.globalAlpha = 1;
+      }
+      Q.forEach(c => { drawCharge(ctx, c.x, c.y, c.q, 11); if (c.sel) ring(ctx, c.x, c.y); });
+    }
+    picker(cv, () => Q, draw);
+    function add(q) { if (Q.length >= 6) return; const s = spots[slot++ % spots.length]; Q.push({ x: X(s[0]), y: Y(s[1]), q }); draw(); }
+    $('ptAddP').onclick = () => add(1); $('ptAddN').onclick = () => add(-1); $('ptReset').onclick = () => { Q = init(); slot = 0; draw(); };
+    draw();
+  })();
+
+  // ---------- #20 球殼的 E 與 V ----------
+  (function () {
+    let outer = false;
+    function plot(id, f, yr, yt, yl, base) {
+      const cv = $(id), ctx = cv.getContext('2d');
+      const { px, py } = axes(ctx, cv.width, cv.height, { l: 44, r: 12, t: 10, b: 32 }, [0, 4], yr, [0, 1, 2, 3, 4], yt, 'r / R', yl);
+      ctx.strokeStyle = '#d9542b'; ctx.setLineDash([3, 4]); ctx.lineWidth = 1.2;
+      [1].concat(outer ? [2] : []).forEach(r => { ctx.beginPath(); ctx.moveTo(px(r), py(yr[1])); ctx.lineTo(px(r), py(yr[0])); ctx.stroke(); });
+      ctx.setLineDash([]);
+      if (base) { ctx.strokeStyle = '#8b8f97'; ctx.setLineDash([6, 5]); ctx.lineWidth = 1.6; ctx.beginPath(); for (let i = 0; i <= 400; i++) { const r = 4 * i / 400; i ? ctx.lineTo(px(r), py(base(r))) : ctx.moveTo(px(r), py(base(r))); } ctx.stroke(); ctx.setLineDash([]); }
+      ctx.strokeStyle = '#1f6f5c'; ctx.lineWidth = 2.6; ctx.beginPath(); let prev = null;
+      for (let i = 0; i <= 800; i++) { const r = 4 * i / 800, seg = r < 1 ? 0 : (r < 2 ? 1 : 2), y = Math.min(yr[1], f(r));
+        if (seg !== prev) { ctx.moveTo(px(r), py(y)); prev = seg; } else ctx.lineTo(px(r), py(y)); }
+      ctx.stroke();
+      ctx.fillStyle = '#d9542b'; ctx.font = '12px "Noto Sans TC", sans-serif'; ctx.textAlign = 'left'; ctx.fillText('R', px(1) + 4, py(yr[1]) + 14); if (outer) ctx.fillText('R′', px(2) + 4, py(yr[1]) + 14);
+    }
+    function draw() {
+      const qp = +$('shQ').value; $('shQv').textContent = (qp > 0 ? '+' : qp < 0 ? '−' : '') + Math.abs(qp).toFixed(2) + ' q';
+      const q2 = outer ? qp : 0;
+      const E = r => (r < 1 ? 0 : 1 / (r * r)) + (r < 2 ? 0 : q2 / (r * r));
+      const V = r => 1 / Math.max(r, 1) + q2 / Math.max(r, 2);
+      plot('cShE', E, [0, 1.1], [0, 0.5, 1], 'E');
+      plot('cShV', V, [0, 1.6], [0, 0.5, 1, 1.5], 'V', outer ? (r => 1 / Math.max(r, 1)) : null);
+      $('shOut').textContent = '殼內：E = 0，V = ' + V(0.5).toFixed(2) + (outer ? '（只有內殼時是 1.00）' : '');
+    }
+    seg('sh', v => { outer = v === '1'; draw(); });
+    $('shQ').addEventListener('input', draw); draw();
+  })();
+
+  // ---------- #26 點電荷組的能量 ----------
+  (function () {
+    const cv = $('cEn'), ctx = cv.getContext('2d'), W = cv.width, H = cv.height, U = 60;
+    const P = [{ x: 120, y: 100, q: 1 }, { x: 300, y: 100, q: 1 }, { x: 210, y: 250, q: -1 }];
+    const sub = ['₁', '₂', '₃'];
+    function draw() {
+      ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, W, H);
+      ctx.strokeStyle = '#f0ede6'; ctx.lineWidth = 1;
+      for (let x = 30; x < W; x += U) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+      for (let y = 10; y < H; y += U) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+      let tot = 0; const terms = [];
+      for (let i = 0; i < 3; i++) for (let j = i + 1; j < 3; j++) {
+        const d = Math.max(Math.hypot(P[i].x - P[j].x, P[i].y - P[j].y) / U, 0.1), w = P[i].q * P[j].q / d; tot += w;
+        ctx.strokeStyle = w > 0 ? 'rgba(217,84,43,.55)' : 'rgba(45,125,210,.55)'; ctx.lineWidth = Math.min(9, 1.5 + 3 * Math.abs(w));
+        ctx.beginPath(); ctx.moveTo(P[i].x, P[i].y); ctx.lineTo(P[j].x, P[j].y); ctx.stroke();
+        label(ctx, 'W' + sub[i] + sub[j] + ' = ' + w.toFixed(2), (P[i].x + P[j].x) / 2, (P[i].y + P[j].y) / 2 + 5, w > 0 ? '#b5401c' : '#1f5fa8', 'center');
+        terms.push((w < 0 ? '(' : '') + w.toFixed(2) + (w < 0 ? ')' : ''));
+      }
+      P.forEach((c, i) => { drawCharge(ctx, c.x, c.y, c.q, 12); if (c.sel) ring(ctx, c.x, c.y); label(ctx, 'q' + sub[i], c.x + 16, c.y - 12); });
+      $('enOut').innerHTML = 'W ＝ ' + terms.join(' + ') + ' ＝ <b>' + tot.toFixed(2) + '</b>' + (tot >= 0 ? '　（組裝要做正功）' : '　（組裝做的功是負的）');
+    }
+    picker(cv, () => P, draw);
+    [0, 1, 2].forEach(i => { const b = $('enS' + i); b.onclick = () => { P[i].q = -P[i].q; b.textContent = 'q' + sub[i] + '：' + (P[i].q > 0 ? '+' : '−'); draw(); }; });
+    draw();
+  })();
+
+  // ---------- #30 導體放進外加電場 ----------
+  (function () {
+    const cv = $('cCond'), ctx = cv.getContext('2d'), W = cv.width, H = cv.height;
+    const x0 = 140, x1 = 280, ys = [70, 150, 230], L = 46;
+    let s = 0, timer = null;
+    function draw() {
+      $('cdSv').textContent = Math.round(s * 100) + '%';
+      ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = '#eceef1'; ctx.strokeStyle = '#8b8f97'; ctx.lineWidth = 1.2; ctx.fillRect(x0, 22, x1 - x0, H - 44); ctx.strokeRect(x0, 22, x1 - x0, H - 44);
+      const xm = (x0 + x1) / 2;
+      ys.forEach(y => {
+        arrow(ctx, 20, y, 120, y, '#1f2430', 2.2); arrow(ctx, 300, y, 400, y, '#1f2430', 2.2);
+        arrow(ctx, xm - L, y - 16, xm + L, y - 16, '#a4a8b0', 1.8);
+        if (s > 0.02) arrow(ctx, xm + L * s, y, xm - L * s, y, '#6b5bb5', 2.2);
+        if (s < 0.98) arrow(ctx, xm - L * (1 - s), y + 16, xm + L * (1 - s), y + 16, '#1f2430', 2.6);
+        else { ctx.fillStyle = '#1f2430'; ctx.font = FONT; ctx.textAlign = 'center'; ctx.fillText('合成 = 0', xm, y + 21); }
+      });
+      const n = Math.round(s * 10);
+      for (let k = 0; k < n; k++) { const y = 34 + (H - 68) * (k + 0.5) / 10; drawCharge(ctx, x0 + 9, y, -1, 6.5); drawCharge(ctx, x1 - 9, y, 1, 6.5); }
+      ctx.fillStyle = '#5d6472'; ctx.font = '12px "Noto Sans TC", sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText('導體外：E₀', 70, 16); ctx.fillText('導體內', xm, 16); ctx.fillText('導體外：E₀', 350, 16);
+      ctx.fillText('板內合成場 ＝ E₀ 的 ' + Math.round((1 - s) * 100) + '%', xm, H - 6);
+    }
+    function stop() { if (timer) { cancelAnimationFrame(timer); timer = null; $('cdPlay').textContent = '播放'; } }
+    $('cdPlay').onclick = () => { if (timer) return stop(); if (s >= 1) s = 0; const t0 = performance.now(), s0 = s; $('cdPlay').textContent = '暫停';
+      const step = t => { s = Math.min(1, s0 + (t - t0) / 2200); $('cdS').value = s; draw(); if (s < 1) timer = requestAnimationFrame(step); else { timer = null; $('cdPlay').textContent = '重播'; } };
+      timer = requestAnimationFrame(step); };
+    $('cdS').addEventListener('input', () => { stop(); s = +$('cdS').value; draw(); });
+    draw();
+  })();
+
+  // ---------- #33 面電荷兩側的場 ----------
+  (function () {
+    const cv = $('cPatch'), ctx = cv.getContext('2d'), W = cv.width, H = cv.height, U = 46, cx = 210, cy = 165;
+    let mode = 'total', kind = 'general';
+    const A = [cx, 112], B = [cx, 222];
+    function vec(p, v, color, w, dash) { if (dash) ctx.setLineDash([5, 4]); arrow(ctx, p[0], p[1], p[0] + v[0] * U, p[1] - v[1] * U, color, w); ctx.setLineDash([]); }
+    function draw() {
+      ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = kind === 'cond' ? '#dfe1e5' : '#fff'; ctx.fillRect(0, cy, W, H - cy);
+      ctx.strokeStyle = '#d9542b'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(0, cy); ctx.lineTo(W, cy); ctx.stroke();
+      ctx.fillStyle = 'rgba(217,84,43,.25)'; ctx.strokeStyle = '#d9542b'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.ellipse(cx, cy, 42, 10, 0, 0, 7); ctx.fill(); ctx.stroke();
+      arrow(ctx, 380, cy, 380, cy - 40, '#1f2430', 1.8, 7); ctx.fillStyle = '#1f2430'; ctx.font = FONT; ctx.textAlign = 'left'; ctx.fillText('n̂', 388, cy - 30);
+      if (kind === 'cond') { ctx.fillStyle = '#5d6472'; ctx.fillText('導體（內部 E = 0）', 12, H - 12); }
+      const Eo = kind === 'general' ? [0.8, 0.9] : [0, 1], up = [0, 1], dn = [0, -1];
+      const tA = [Eo[0] + up[0], Eo[1] + up[1]], tB = [Eo[0] + dn[0], Eo[1] + dn[1]];
+      [A, B].forEach(p => { ctx.fillStyle = '#1f2430'; ctx.beginPath(); ctx.arc(p[0], p[1], 4, 0, 7); ctx.fill(); });
+      if (mode === 'patch') { vec(A, up, '#d9542b', 2.6); vec(B, dn, '#d9542b', 2.6); label(ctx, '+σ/(2ε₀)', A[0] + 10, A[1] - 26, '#d9542b'); label(ctx, '−σ/(2ε₀)', B[0] + 10, B[1] + 34, '#d9542b'); }
+      if (mode === 'other') { vec(A, Eo, '#6b5bb5', 2.6); vec(B, Eo, '#6b5bb5', 2.6); label(ctx, 'E_other', A[0] + Eo[0] * U + 6, A[1] - Eo[1] * U, '#6b5bb5'); label(ctx, 'E_other（兩側相同）', B[0] + Eo[0] * U + 6, B[1] - Eo[1] * U, '#6b5bb5'); }
+      if (mode === 'total') {
+        vec(A, Eo, '#b7a6e6', 1.4, true); vec(B, Eo, '#b7a6e6', 1.4, true);
+        vec(A, tA, '#1f2430', 3); if (Math.hypot(tB[0], tB[1]) > 0.02) vec(B, tB, '#1f2430', 3);
+        label(ctx, 'E_above', A[0] + tA[0] * U + 6, A[1] - tA[1] * U + 4); label(ctx, kind === 'cond' ? 'E_below = 0' : 'E_below', B[0] + tB[0] * U + 8, B[1] - tB[1] * U + 16);
+      }
+      if (mode !== 'patch') { const m = Math.hypot(Eo[0], Eo[1]); arrow(ctx, cx, cy, cx + Eo[0] / m * 30, cy - Eo[1] / m * 30, '#b7791f', 3, 9); label(ctx, 'f = σE_other', cx - 120, cy - 14, '#b7791f'); }
+      const t = { patch: '小塊自己的場：兩側大小相同、方向相反，造成 σ/ε₀ 的跳躍', other: '其他電荷的場：在小塊處連續，兩側相同；小塊受的力只來自它',
+        total: kind === 'cond' ? '導體：下側合成為 0、上側為 σ/ε₀，平均是 σ/(2ε₀) n̂，受力向外' : '合成：E_above − E_below = (σ/ε₀) n̂；兩側平均 = E_other' };
+      $('pmOut').textContent = t[mode];
+    }
+    seg('pm', v => { mode = v; draw(); }); seg('pc', v => { kind = v; draw(); });
+    draw();
+  })();
+
+  // ---------- #34 平行板電容 ----------
+  (function () {
+    const cv = $('cCap'), ctx = cv.getContext('2d'), W = cv.width, H = cv.height;
+    function plate(x, y, w, color, stroke) { const dx = w * 0.45, dy = w * 0.22; ctx.fillStyle = color; ctx.strokeStyle = stroke; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(x - w / 2, y + dy / 2); ctx.lineTo(x - w / 2 + dx, y - dy / 2); ctx.lineTo(x + w / 2 + dx, y - dy / 2); ctx.lineTo(x + w / 2, y + dy / 2); ctx.closePath(); ctx.fill(); ctx.stroke(); }
+    function draw() {
+      const Lc = +$('capL').value, dm = +$('capD').value; $('capLv').textContent = Lc.toFixed(1) + ' cm'; $('capDv').textContent = dm.toFixed(1) + ' mm';
+      ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, W, H);
+      const w = 40 + 20 * Lc, g = 14 + 26 * dm, x = 190, yT = 150 - g / 2, yB = 150 + g / 2;
+      plate(x, yB, w, '#d3e4f6', '#2d7dd2');
+      for (let k = 0; k < 5; k++) { const xx = x - w * 0.32 + w * 0.64 * k / 4 + w * 0.12; arrow(ctx, xx, yT + 6, xx, yB - 4, 'rgba(31,111,92,.7)', 1.4, 6); }
+      plate(x, yT, w, 'rgba(246,213,200,.9)', '#d9542b');
+      ctx.fillStyle = '#d9542b'; ctx.font = FONT; ctx.textAlign = 'left'; ctx.fillText('+Q', x + w / 2 + w * 0.45 + 8, yT); ctx.fillStyle = '#2d7dd2'; ctx.fillText('−Q', x + w / 2 + w * 0.45 + 8, yB + 4);
+      ctx.fillStyle = '#5d6472'; ctx.fillText('d', x - w / 2 - 18, 154);
+      const C = 8.85e-12 * (Lc * 1e-2) ** 2 / (dm * 1e-3), e = Math.floor(Math.log10(C)), mant = C / Math.pow(10, e);
+      $('capOut').innerHTML = 'C ＝ <b>' + (C * 1e12).toFixed(C * 1e12 < 10 ? 2 : 1) + ' pF</b> ＝ ' + mant.toFixed(2) + ' × 10<sup>' + e + '</sup> F　｜　書中例子的 ' + (C / 8.85e-13).toFixed(1) + ' 倍';
+    }
+    ['capL', 'capD'].forEach(id => $(id).addEventListener('input', draw)); draw();
+  })();
+})();
+</script>
+
+<script>
+(function () {
+  const wrap = document.querySelector('.wrap');
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const firstPart = document.querySelector('.wrap > .part');
+  const scrolly = document.createElement('div'); scrolly.className = 'scrolly';
+  const steps = document.createElement('div'); steps.className = 'steps';
+  const stage = document.createElement('div'); stage.className = 'stage'; stage.setAttribute('aria-live', 'polite');
+  wrap.insertBefore(scrolly, firstPart);
+  Array.from(wrap.querySelectorAll(':scope > .part, :scope > .slide')).forEach(n => steps.appendChild(n));
+  scrolly.appendChild(steps); scrolly.appendChild(stage);
+
+  const items = slides.map(s => {
+    const it = document.createElement('div'); it.className = 'stage-item';
+    const lab = document.createElement('div'); lab.className = 'stage-label';
+    lab.textContent = s.dataset.part + '　·　' + s.querySelector('.slide-no').textContent + ' / ' + slides.length;
+    it.appendChild(lab); stage.appendChild(it);
+    return { s, it, fig: s.querySelector('.fig') };
+  });
+
+  const mq = window.matchMedia('(min-width: 900px)');
+  let current = null;
+  function layout() {
+    if (mq.matches) { items.forEach(o => o.it.appendChild(o.fig)); document.body.classList.add('is-scrolly'); }
+    else { items.forEach(o => o.s.appendChild(o.fig)); document.body.classList.remove('is-scrolly'); current = null; }
+    pick();
+  }
+  function pick() {
+    const h = document.documentElement;
+    document.querySelector('.progress').style.width = (h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight) * 100) + '%';
+    if (!mq.matches) return;
+    const line = window.innerHeight * 0.45;
+    let best = items[0], dist = Infinity;
+    items.forEach(o => { const r = o.s.getBoundingClientRect(); const d = line < r.top ? r.top - line : (line > r.bottom ? line - r.bottom : 0); if (d < dist) { dist = d; best = o; } });
+    if (best === current) return;
+    current = best;
+    items.forEach(o => { o.s.classList.toggle('is-active', o === best); o.it.classList.toggle('on', o === best); });
+  }
+  // 窄螢幕：捲到時淡入
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -12% 0px' });
+    slides.forEach(s => { if (!mq.matches) { s.classList.add('reveal'); io.observe(s); } });
+  }
+  window.addEventListener('scroll', () => requestAnimationFrame(pick), { passive: true });
+  window.addEventListener('resize', pick);
+  if (mq.addEventListener) mq.addEventListener('change', layout); else mq.addListener(layout);
+  layout();
+})();
+</script>
+</body>
+</html>
