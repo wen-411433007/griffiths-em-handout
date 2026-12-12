@@ -1,0 +1,1532 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>從一個點到一群點——古典力學 Lecture 9 導讀</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+<style>
+  :root {
+    color-scheme: light;
+    --bg: #f4f2ed; --card: #ffffff; --ink: #1f2430; --muted: #5d6472; --line: #e2ded5; --soft: #f3f0e9;
+    --pos: #d9542b; --neg: #2d7dd2; --accent: #1f6f5c; --warn: #b7791f; --add: #6b5bb5;
+    --font: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+    --serif: "Noto Serif TC", "Songti TC", serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font); font-size: 15px; line-height: 1.7; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 32px 20px 80px; }
+  .review { background: #fff8e8; border: 1px solid #ecd9a8; border-radius: 10px; padding: 12px 16px; font-size: 13.5px; margin-bottom: 20px; }
+  h1 { font-family: var(--serif); font-size: 32px; line-height: 1.25; margin: 0 0 6px; }
+  .sub { color: var(--muted); margin: 0 0 18px; }
+  .toc { columns: 3 240px; font-size: 13px; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px 18px; margin-bottom: 30px; }
+  .toc a { color: var(--ink); text-decoration: none; display: block; }
+  .toc a:hover { color: var(--accent); }
+  .toc b { display: block; color: var(--accent); margin-top: 4px; break-after: avoid; }
+  .part { font-family: var(--serif); font-size: 22px; margin: 36px 0 12px; padding-top: 8px; border-top: 2px solid var(--ink); }
+
+  .slide { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 26px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 24px 26px; margin-bottom: 18px; position: relative; scroll-margin-top: 16px; }
+  .slide-no { position: absolute; top: -10px; left: 18px; background: var(--ink); color: #fff; font-size: 12px; font-weight: 700; padding: 1px 10px; border-radius: 999px; }
+  .kicker { font-size: 12px; letter-spacing: .1em; color: var(--accent); font-weight: 700; }
+  .slide h2 { font-family: var(--serif); font-size: 22px; line-height: 1.35; margin: 4px 0 10px; }
+  .slide p { margin: 0 0 9px; }
+  .slide ul, .slide ol { margin: 0 0 9px; padding-left: 1.25em; }
+  .slide li { margin-bottom: 3px; }
+  .eq { overflow-x: auto; overflow-y: hidden; margin: 4px 0 10px; position: relative; }
+  .text { min-width: 0; }
+  .src { font-size: 12.5px; color: var(--muted); margin-top: 6px; }
+  .tag { display: inline-block; font-size: 11.5px; font-weight: 700; color: var(--add); border: 1px solid #c9c0ea; background: #f4f1fc; border-radius: 4px; padding: 0 6px; margin-right: 4px; vertical-align: 1px; }
+  .note { background: var(--soft); border-radius: 8px; padding: 9px 12px; font-size: 14px; margin: 6px 0 9px; }
+  .note.warn { border-left: 3px solid var(--warn); border-radius: 0 8px 8px 0; }
+  .note.good { border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; }
+  .ex { font-size: 13.5px; color: var(--muted); border-top: 1px dashed var(--line); padding-top: 8px; margin-top: 10px; }
+  .ex b { color: var(--ink); }
+  .pos { color: var(--pos); font-weight: 700; } .neg { color: var(--neg); font-weight: 700; } .ok { color: var(--accent); font-weight: 700; }
+
+  .fig { display: flex; flex-direction: column; align-items: center; justify-content: center; min-width: 0; }
+  .fig svg, .fig canvas { width: 100%; height: auto; display: block; max-width: 460px; }
+  .fig canvas { border-radius: 8px; border: 1px solid var(--line); }
+  .fig canvas + canvas { margin-top: 8px; }
+  .cap { font-size: 12.5px; color: var(--muted); text-align: center; margin-top: 6px; }
+  .ctl { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 12px; margin-top: 8px; font-size: 13px; }
+  .ctl button { font: inherit; font-size: 12.5px; border: 1px solid var(--ink); background: #fff; color: var(--ink); padding: 3px 12px; border-radius: 999px; cursor: pointer; }
+  .ctl button.on { background: var(--ink); color: #fff; }
+  .ctl input[type=range] { width: 170px; accent-color: var(--accent); }
+  .ctl label { display: inline-flex; align-items: center; gap: 4px; }
+  .ctl output { min-width: 3.2em; font-variant-numeric: tabular-nums; }
+  .readout { font-size: 13px; text-align: center; margin-top: 6px; font-variant-numeric: tabular-nums; max-width: 460px; }
+  .formula-card { width: 100%; max-width: 460px; background: var(--soft); border-radius: 10px; padding: 14px 16px; }
+  .formula-card .eq { margin: 4px 0; }
+  .formula-card .step { font-size: 12.5px; color: var(--muted); margin-top: 6px; }
+  table.mini { border-collapse: collapse; font-size: 13px; width: 100%; max-width: 460px; }
+  table.mini th, table.mini td { border-bottom: 1px solid var(--line); padding: 5px 6px; text-align: left; vertical-align: top; }
+  table.mini th { background: var(--soft); font-weight: 700; }
+  footer { margin-top: 40px; font-size: 13px; color: var(--muted); }
+
+  @media (max-width: 820px) {
+    .slide { grid-template-columns: minmax(0, 1fr); padding: 20px 16px; }
+    .wrap { padding: 20px 14px 60px; }
+  }
+
+  /* ===== 第 4 階段：捲動版面 ===== */
+  html { scroll-behavior: smooth; }
+  .progress { position: fixed; left: 0; top: 0; height: 3px; width: 0; background: var(--accent); z-index: 30; }
+  .hero { min-height: 86vh; display: flex; flex-direction: column; justify-content: center; max-width: 760px; }
+  .hero .kicker { font-size: 13px; }
+  .hero h1 { font-size: clamp(34px, 6vw, 58px); margin: 10px 0 12px; }
+  .hero .sub { font-size: 16px; }
+  .hero .cue { margin-top: 26px; font-size: 13px; color: var(--muted); }
+  .hero .cue span { display: inline-block; animation: bob 1.6s ease-in-out infinite; }
+  @keyframes bob { 50% { transform: translateY(5px); } }
+  details.toc-box { margin-top: 18px; font-size: 13px; }
+  details.toc-box summary { cursor: pointer; color: var(--accent); font-weight: 700; }
+  details.toc-box .toc { margin: 10px 0 0; }
+
+  .scrolly { display: block; }
+  .stage { display: none; }
+  .slide.reveal { opacity: 0; transform: translateY(18px); transition: opacity .5s ease, transform .5s ease; }
+  .slide.reveal.in { opacity: 1; transform: none; }
+
+  @media (min-width: 900px) {
+    .wrap { max-width: 1260px; }
+    body.is-scrolly .scrolly { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 36px; align-items: start; }
+    body.is-scrolly .steps .eq .katex { font-size: 1.02em; }
+    body.is-scrolly .steps { padding: 6vh 0 40vh; }
+    body.is-scrolly .steps .slide { display: block; margin: 0 0 42vh; opacity: .42; transition: opacity .35s ease, border-color .35s ease, box-shadow .35s ease; }
+    body.is-scrolly .steps .slide.is-active { opacity: 1; border-color: #b9d3c8; box-shadow: 0 8px 28px rgba(31,36,48,.07); }
+    body.is-scrolly .steps .part { margin: 10vh 0 18px; }
+    body.is-scrolly .stage { display: block; position: sticky; top: 3vh; height: 94vh; }
+    .stage-item { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; align-items: center;
+      background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 44px 22px 22px; overflow: auto;
+      opacity: 0; transform: translateY(16px) scale(.985); transition: opacity .45s ease, transform .45s ease; pointer-events: none; }
+    .stage-item.on { opacity: 1; transform: none; pointer-events: auto; }
+    .stage-item .fig { width: 100%; }
+    .stage-item .fig svg, .stage-item .fig canvas { max-width: 520px; max-height: 66vh; width: auto; max-width: min(520px, 100%); }
+    .stage-item .fig table.mini { max-width: 520px; }
+    .stage-label { position: absolute; top: 14px; left: 18px; font-size: 12px; color: var(--muted); letter-spacing: .06em; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .slide.reveal, .stage-item, .steps .slide { transition: none !important; }
+    .hero .cue span { animation: none; }
+  }
+
+  /* ===== 學期講義：回首頁連結 ===== */
+  .home-link { align-self: flex-start; font-size: 13px; font-weight: 700; color: var(--accent); text-decoration: none; margin-bottom: 6px; }
+  .home-link:hover { text-decoration: underline; }
+  footer a { color: var(--accent); }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="progress"></div>
+<header class="hero">
+  <a class="home-link" href="../index.html">← 回學期首頁</a>
+  <h1>從一個點到一群點</h1>
+  <p class="sub">Yu-Chen Tung《Classical Mechanics》講義・Lecture 9 Dynamics of a System of Particles 導讀｜學期講義</p>
+  <details class="toc-box"><summary>目錄（31 張）</summary><nav class="toc" id="toc"></nav></details>
+  <div class="cue">往下捲動 <span>↓</span></div>
+</header>
+
+<!-- ================= 開場 ================= -->
+<div class="part">開場</div>
+
+<section class="slide" id="s1" data-part="開場">
+  <span class="slide-no">1</span>
+  <div class="text">
+    <div class="kicker">開場 · §9.1</div>
+    <h2>從一個點到一群點</h2>
+    <p>到目前為止，我們都把延展的物體當成一個<b>質點</b>，並且忽略它內部的交互作用。這對平移運動很好用：行星繞太陽、拋射體的軌跡都這樣算。</p>
+    <p>講義接著反問：既然是一個點，為什麼還會受到阻力？</p>
+    <p>物體會<b>轉動、拉長或碎裂</b>時，這個簡化就失效了。講義的例子是甩披薩麵團：中間被拉開、邊緣往外飛，這就是內部的交互作用。</p>
+    <p>這一講改把物體看成<b>質點系</b>（system of particles）：從鬆散的集合（氣體、沙堆）到原子固定不動的剛體都算。</p>
+    <div class="src">講義 Lecture 9，slide 3–6</div>
+  </div>
+  <div class="fig">
+    <svg viewBox="0 0 460 260" role="img" aria-label="一個質點與一群質點">
+      <circle cx="95" cy="120" r="16" fill="#1f2430"/>
+      <line x1="113" y1="120" x2="160" y2="104" stroke="#1f2430" stroke-width="2.2" marker-end="url(#mInk)"/>
+      <text x="95" y="178" text-anchor="middle" font-size="14" font-weight="700" fill="#1f2430">一個質點</text>
+      <text x="95" y="198" text-anchor="middle" font-size="12.5" fill="#5d6472">只問整體往哪裡走</text>
+      <line x1="190" y1="125" x2="236" y2="125" stroke="#5d6472" stroke-width="1.8" marker-end="url(#mMut)"/>
+      <g stroke="#b9b4a8" stroke-width="1.4">
+        <line x1="300" y1="95" x2="340" y2="85"/><line x1="340" y1="85" x2="375" y2="110"/><line x1="300" y1="95" x2="290" y2="135"/>
+        <line x1="290" y1="135" x2="330" y2="150"/><line x1="330" y1="150" x2="375" y2="110"/><line x1="340" y1="85" x2="330" y2="150"/>
+        <line x1="330" y1="150" x2="355" y2="180"/><line x1="290" y1="135" x2="300" y2="175"/><line x1="300" y1="175" x2="355" y2="180"/>
+      </g>
+      <g fill="#2d7dd2">
+        <circle cx="300" cy="95" r="7"/><circle cx="340" cy="85" r="7"/><circle cx="375" cy="110" r="7"/><circle cx="290" cy="135" r="7"/>
+        <circle cx="330" cy="150" r="7"/><circle cx="355" cy="180" r="7"/><circle cx="300" cy="175" r="7"/>
+      </g>
+      <circle cx="420" cy="70" r="6" fill="#2d7dd2" opacity=".75"/>
+      <line x1="388" y1="96" x2="412" y2="78" stroke="#5d6472" stroke-width="1.4" stroke-dasharray="3 3"/>
+      <path d="M262 92 A80 80 0 0 1 340 52" fill="none" stroke="#1f6f5c" stroke-width="2" marker-end="url(#mAcc)"/>
+      <text x="252" y="70" font-size="12.5" fill="#1f6f5c">會轉</text>
+      <text x="425" y="98" font-size="12.5" fill="#5d6472">會碎裂</text>
+      <text x="330" y="226" text-anchor="middle" font-size="14" font-weight="700" fill="#1f2430">質點系</text>
+      <text x="330" y="246" text-anchor="middle" font-size="12.5" fill="#5d6472">很多互相作用的質點</text>
+    </svg>
+    <div class="cap">從質點到質點系</div>
+  </div>
+</section>
+
+<section class="slide" id="s2" data-part="開場">
+  <span class="slide-no">2</span>
+  <div class="text">
+    <div class="kicker">開場 · §9.1</div>
+    <h2>內力與外力</h2>
+    <p>質點系裡的力分成兩種：</p>
+    <ul>
+      <li><b>外力</b>（external force）：來自系統之外，例如重力、有人拉其中一個質點。</li>
+      <li><b>內力</b>（internal force）：系統內質點之間的作用力，以作用力與反作用力成對出現。</li>
+    </ul>
+    <p>講義的比喻：兩個人在獨木舟上互推，船不會前進；只有划槳（外力）才會讓船動。</p>
+    <p>質點 \(\alpha\) 受的總力，是外力加上其他所有質點給它的內力；\(\mathbf f_{\alpha\beta}\) 表示 \(\alpha\) 受到 \(\beta\) 的力：</p>
+    <div class="eq">\[ \mathbf{F}_\alpha = \mathbf{F}^{(e)}_\alpha + \sum_{\beta\neq\alpha}\mathbf{f}_{\alpha\beta} \]</div>
+    <p class="note">“Internal forces connect particles; external forces move the whole system.”<br>內力把質點連在一起，外力讓整個系統移動。（slide 6）</p>
+    <div class="src">講義 Lecture 9，slide 6–8、22–23</div>
+  </div>
+  <div class="fig">
+    <svg viewBox="0 0 460 290" role="img" aria-label="獨木舟比喻與質點受力">
+      <g>
+        <path d="M22 82 Q115 118 208 82 L200 72 L30 72 Z" fill="#efe6d6" stroke="#b9a37f" stroke-width="1.5"/>
+        <circle cx="88" cy="40" r="9" fill="#5d6472"/><line x1="88" y1="49" x2="88" y2="72" stroke="#5d6472" stroke-width="3"/>
+        <circle cx="142" cy="40" r="9" fill="#5d6472"/><line x1="142" y1="49" x2="142" y2="72" stroke="#5d6472" stroke-width="3"/>
+        <line x1="96" y1="57" x2="134" y2="57" stroke="#5d6472" stroke-width="2"/>
+        <line x1="150" y1="57" x2="182" y2="57" stroke="#6b5bb5" stroke-width="2.4" marker-end="url(#mAdd)"/>
+        <line x1="80" y1="57" x2="48" y2="57" stroke="#6b5bb5" stroke-width="2.4" marker-end="url(#mAdd)"/>
+        <text x="115" y="124" text-anchor="middle" font-size="13" fill="#6b5bb5" font-weight="700">互推（內力）：船不動</text>
+      </g>
+      <g>
+        <line x1="236" y1="100" x2="452" y2="100" stroke="#9cc3e6" stroke-width="1.5"/>
+        <path d="M252 82 Q345 118 438 82 L430 72 L260 72 Z" fill="#efe6d6" stroke="#b9a37f" stroke-width="1.5"/>
+        <circle cx="345" cy="40" r="9" fill="#5d6472"/><line x1="345" y1="49" x2="345" y2="72" stroke="#5d6472" stroke-width="3"/>
+        <line x1="330" y1="46" x2="300" y2="112" stroke="#5d6472" stroke-width="2.5"/>
+        <line x1="296" y1="108" x2="262" y2="108" stroke="#b7791f" stroke-width="2.4" marker-end="url(#mC3)"/>
+        <line x1="380" y1="60" x2="428" y2="60" stroke="#1f6f5c" stroke-width="2.4" marker-end="url(#mAcc)"/>
+        <text x="345" y="134" text-anchor="middle" font-size="13" fill="#b7791f" font-weight="700">划槳（外力）：船才會動</text>
+      </g>
+      <line x1="20" y1="152" x2="440" y2="152" stroke="#e2ded5"/>
+      <circle cx="105" cy="190" r="10" fill="#2d7dd2"/><text x="84" y="185" font-size="13" fill="#1f2430">β</text>
+      <circle cx="110" cy="262" r="10" fill="#2d7dd2"/><text x="88" y="276" font-size="13" fill="#1f2430">γ</text>
+      <line x1="225" y1="228" x2="171" y2="211" stroke="#6b5bb5" stroke-width="2.4" marker-end="url(#mAdd)"/>
+      <line x1="225" y1="228" x2="176" y2="246" stroke="#6b5bb5" stroke-width="2.4" marker-end="url(#mAdd)"/>
+      <line x1="236" y1="234" x2="268" y2="276" stroke="#b7791f" stroke-width="2.4" marker-end="url(#mC3)"/>
+      <circle cx="232" cy="228" r="12" fill="#d9542b"/><text x="232" y="233" text-anchor="middle" font-size="13" fill="#fff" font-weight="700">α</text>
+      <g font-size="13"><text x="150" y="198" fill="#6b5bb5">f<tspan font-size="10" dy="3">αβ</tspan></text><text x="146" y="262" fill="#6b5bb5">f<tspan font-size="10" dy="3">αγ</tspan></text><text x="270" y="262" fill="#b7791f">F<tspan font-size="10" dy="-6">(e)</tspan><tspan font-size="10" dy="9">α</tspan></text></g>
+      <text x="300" y="196" font-size="12.5" fill="#5d6472">外力（黃）＋內力（紫）</text>
+      <text x="300" y="215" font-size="12.5" fill="#5d6472">f<tspan font-size="10" dy="3">αβ</tspan><tspan dy="-3">：α 受到 β 的力</tspan></text>
+    </svg>
+  </div>
+</section>
+
+<section class="slide" id="s3" data-part="開場">
+  <span class="slide-no">3</span>
+  <div class="text">
+    <div class="kicker">開場</div>
+    <h2>本講地圖</h2>
+    <p>這一講的主線：先定義<b>質心</b>（center of mass），再把動量、角動量、能量三個量都拆成「質心的部分＋繞質心的部分」，最後用在碰撞與繩鏈問題。</p>
+    <ul>
+      <li><b>Part 1</b>（§9.1–9.2）：兩體與多體；質心。</li>
+      <li><b>Part 2</b>（§9.3）：內力成對抵消，質心像一個受合外力的質點。</li>
+      <li><b>Part 3</b>（§9.4）：角動量 = 公轉 + 自轉；內力矩要多一個條件才抵消。</li>
+      <li><b>Part 4</b>（§9.5）：動能拆兩半；內力會做功。</li>
+      <li><b>Part 5</b>（§9.6）：換到質心座標系解彈性碰撞。</li>
+      <li><b>Part 6</b>（§9.7）：衝力與繩鏈題。</li>
+    </ul>
+    <div class="note"><b>符號</b>：質點編號用 \(\alpha\)、\(\beta\)（投影片 \(a\)、\(\alpha\) 混用）；\(\mathbf F^{(e)}_\alpha\) 是質點 \(\alpha\) 受的外力，\(\mathbf f_{\alpha\beta}\) 是 \(\alpha\) 受到 \(\beta\) 的力；加點表示對時間微分。<br>撇號在不同段落意思不同：Part 3–4 的 \(\mathbf r'_\alpha\)、\(\mathbf v'_\alpha\) 是相對質心的位置與速度；Part 5 的 \(u'\)、\(v'\) 是質心座標系中的速度。<br>碰撞的三個角度：\(\theta\) 是質心座標系的散射角，\(\psi\) 是實驗室中入射粒子的散射角，\(\zeta\) 是靶的反衝角。</div>
+    <p>課本是 Thornton &amp; Marion, <i>Classical Dynamics of Particles and Systems</i>, 5th ed.。講義用分隔頁把這一講分成七段，節名與課本第 9 章前 7 節相同。</p>
+    <div class="src">講義 Lecture 9，slide 2–115</div>
+  </div>
+  <div class="fig">
+    <svg viewBox="0 0 460 300" role="img" aria-label="本講路線圖">
+      <g font-size="13" fill="#1f2430" text-anchor="middle">
+        <rect x="160" y="12" width="140" height="44" rx="8" fill="#e6efe9" stroke="#1f6f5c"/><text x="230" y="32" font-weight="700">質心 R</text><text x="230" y="49" font-size="11.5" fill="#1f6f5c">Part 1</text>
+        <line x1="200" y1="56" x2="90" y2="86" stroke="#5d6472" stroke-width="1.4" marker-end="url(#mMut)"/>
+        <line x1="230" y1="56" x2="230" y2="86" stroke="#5d6472" stroke-width="1.4" marker-end="url(#mMut)"/>
+        <line x1="260" y1="56" x2="370" y2="86" stroke="#5d6472" stroke-width="1.4" marker-end="url(#mMut)"/>
+        <rect x="10" y="90" width="138" height="58" rx="8" fill="#fff" stroke="#5d6472"/><text x="79" y="112" font-weight="700">動量 · Part 2</text><text x="79" y="134" font-size="12.5">P = MṘ</text>
+        <rect x="161" y="90" width="138" height="58" rx="8" fill="#fff" stroke="#5d6472"/><text x="230" y="112" font-weight="700">角動量 · Part 3</text><text x="230" y="134" font-size="12">L = R×P + Σr′×p′</text>
+        <rect x="312" y="90" width="138" height="58" rx="8" fill="#fff" stroke="#5d6472"/><text x="381" y="112" font-weight="700">動能 · Part 4</text><text x="381" y="134" font-size="12">T = ½MV² + Σ½mv′²</text>
+        <text x="230" y="170" font-size="12.5" fill="#1f6f5c">三個量都拆成「質心＋繞質心」</text>
+        <line x1="190" y1="178" x2="135" y2="198" stroke="#5d6472" stroke-width="1.4" marker-end="url(#mMut)"/>
+        <line x1="270" y1="178" x2="325" y2="198" stroke="#5d6472" stroke-width="1.4" marker-end="url(#mMut)"/>
+        <rect x="30" y="200" width="190" height="52" rx="8" fill="#f3f0e9"/><text x="125" y="222" font-weight="700">彈性碰撞 · Part 5</text><text x="125" y="241" font-size="12" fill="#5d6472">換到質心座標系</text>
+        <rect x="240" y="200" width="190" height="52" rx="8" fill="#f3f0e9"/><text x="335" y="222" font-weight="700">衝力與繩鏈 · Part 6</text><text x="335" y="241" font-size="12" fill="#5d6472">落繩、滑落的繩</text>
+        <text x="230" y="282" font-size="12" fill="#5d6472">Part 5、6 用的是 Part 2–4 的守恆律</text>
+      </g>
+    </svg>
+  </div>
+</section>
+
+<!-- ================= Part 1 ================= -->
+<div class="part">Part 1　§9.1–9.2 質心</div>
+
+<section class="slide" id="s4" data-part="Part 1">
+  <span class="slide-no">4</span>
+  <div class="text">
+    <div class="kicker">Part 1 · §9.1</div>
+    <h2>兩體與多體</h2>
+    <p><b>兩個質點</b>是仍有內部交互作用的最簡單系統。處理時會引入相對座標、質心運動與<b>約化質量</b>（reduced mass）；例子是地球與月球、氫原子中的電子與質子。講義在這裡只列出，沒有展開。</p>
+    <p><b>三個以上</b>（\(n \ge 3\)）沒有一般的解析解，只能用微擾理論（perturbation theory，例如行星軌道）或數值模擬（分子動力學、天文物理），靠高速計算才有進展。</p>
+    <p class="note"><span class="tag">補充</span>所以這一講不去解每個質點的軌跡，而是看整個系統的總量（質心、總動量、總角動量、總能量）服從什麼規律。課本把兩體問題放在第 8 章 Central-Force Motion。</p>
+    <div class="src">講義 Lecture 9，slide 9–10</div>
+  </div>
+  <div class="fig">
+    <svg viewBox="0 0 460 250" role="img" aria-label="兩體與多體">
+      <text x="115" y="28" text-anchor="middle" font-size="15" font-weight="700" fill="#1f2430">n = 2</text>
+      <text x="345" y="28" text-anchor="middle" font-size="15" font-weight="700" fill="#1f2430">n ≥ 3</text>
+      <line x1="230" y1="40" x2="230" y2="230" stroke="#e2ded5"/>
+      <ellipse cx="115" cy="120" rx="78" ry="50" fill="none" stroke="#d6d2c8" stroke-dasharray="4 4"/>
+      <circle cx="105" cy="120" r="20" fill="#2d7dd2"/><circle cx="190" cy="108" r="8" fill="#9a9fa8"/>
+      <line x1="125" y1="117" x2="181" y2="109" stroke="#1f6f5c" stroke-width="2" marker-end="url(#mAcc)"/>
+      <text x="105" y="160" text-anchor="middle" font-size="12.5" fill="#5d6472">地球</text><text x="190" y="92" text-anchor="middle" font-size="12.5" fill="#5d6472">月球</text>
+      <text x="115" y="200" text-anchor="middle" font-size="13" fill="#1f6f5c">相對座標、約化質量</text>
+      <path d="M280 150 C300 80 360 70 380 120 S330 190 300 140 S360 60 410 90" fill="none" stroke="#d9542b" stroke-width="1.6" opacity=".75"/>
+      <path d="M300 180 C340 120 420 150 390 190 S300 120 350 100" fill="none" stroke="#2d7dd2" stroke-width="1.6" opacity=".75"/>
+      <path d="M330 70 C280 110 330 170 380 150 S420 110 360 120" fill="none" stroke="#b7791f" stroke-width="1.6" opacity=".75"/>
+      <circle cx="410" cy="90" r="8" fill="#d9542b"/><circle cx="350" cy="100" r="8" fill="#2d7dd2"/><circle cx="360" cy="120" r="8" fill="#b7791f"/>
+      <text x="345" y="210" text-anchor="middle" font-size="13" fill="#5d6472">沒有一般的解析解</text>
+      <text x="345" y="229" text-anchor="middle" font-size="13" fill="#5d6472">微擾理論或數值模擬</text>
+    </svg>
+    <div class="cap">三體的軌跡是示意，不是計算結果</div>
+  </div>
+</section>
+
+<section class="slide" id="s5" data-part="Part 1">
+  <span class="slide-no">5</span>
+  <div class="text">
+    <div class="kicker">Part 1 · §9.2</div>
+    <h2>質心</h2>
+    <p>我們一直用一個點描述火箭、汽車、行星。能不能把多質點系統也當成一個點？講義為此引入一個代表點：<b>質心</b>。例子是橋：它由無數質點組成，但重力的總效果等於整個重量作用在一點上。</p>
+    <p>質心位置是所有質點位置的加權平均，權重是質量：</p>
+    <div class="eq">\[ \mathbf{R} = \frac{1}{M}\sum_\alpha m_\alpha\mathbf{r}_\alpha, \qquad M = \sum_\alpha m_\alpha \]</div>
+    <ul>
+      <li>重的質點會把質心「拉」近自己。</li>
+      <li>質心是讓整個質量分布平衡的唯一一點。</li>
+    </ul>
+    <p class="note"><span class="tag">補充</span>用「重力等效作用在一點」來介紹的，嚴格說是重心。在均勻重力場中兩者重合；重力場不均勻時（很高的物體、潮汐）會分開。</p>
+    <div class="src">講義 Lecture 9，slide 12–14</div>
+  </div>
+  <div class="fig">
+    <canvas id="cCM" width="420" height="330" aria-label="拖動質點、調整質量，看質心移動"></canvas>
+    <div class="ctl">
+      <label>m₁ <input type="range" id="cmM1" min="0.5" max="5" step="0.5" value="1"><output id="cmM1v"></output></label>
+      <label>m₂ <input type="range" id="cmM2" min="0.5" max="5" step="0.5" value="3"><output id="cmM2v"></output></label>
+      <label>m₃ <input type="range" id="cmM3" min="0.5" max="5" step="0.5" value="1.5"><output id="cmM3v"></output></label>
+    </div>
+    <div class="ctl"><span>相對質心的位置 r′：</span><button class="on" data-cmr="off">不顯示</button><button data-cmr="on">顯示</button></div>
+    <div class="readout" id="cmOut"></div>
+    <div class="cap">拖動三個質點（觸控：先點一下，再點要放的位置）。⊕ 是質心</div>
+  </div>
+</section>
+
+<section class="slide" id="s6" data-part="Part 1">
+  <span class="slide-no">6</span>
+  <div class="text">
+    <div class="kicker">Part 1 · §9.2</div>
+    <h2>連續分布</h2>
+    <p>物體是連續的（例如一根樑、一團雲）時，把求和換成積分：每個質量元素 \(dm\) 依它的位置按比例貢獻，積分把所有無窮小的貢獻加起來。</p>
+    <div class="eq">\[ \mathbf{R} = \frac{1}{M}\int\mathbf{r}\,dm \]</div>
+    <p>實際計算時常先用對稱性消掉某些分量，再把物體切成薄片，把三維積分化成一維。</p>
+    <p class="ex">順帶：書中 Example 9.1 求均勻實心半球的質心，得到它在底面上方 \(3a/8\)。</p>
+    <p class="note"><span class="tag">補充</span>先用對稱性找出只剩哪個分量、再積分，和 Griffiths 求連續電荷的電場時的做法相同（<a href="../chapter2/index.html#s8">電磁學第 2 章網頁</a>）。</p>
+    <div class="src">講義 Lecture 9，slide 15–20</div>
+  </div>
+  <div class="fig">
+    <svg viewBox="0 0 460 290" role="img" aria-label="半球切成水平薄圓盤">
+      <path d="M80 230 A150 150 0 0 1 380 230" fill="#f3f0e9" stroke="#5d6472" stroke-width="1.6"/>
+      <ellipse cx="230" cy="230" rx="150" ry="30" fill="#ebe7de" stroke="#5d6472" stroke-width="1.6"/>
+      <g fill="none" stroke="#b9b4a8" stroke-width="1.1">
+        <ellipse cx="230" cy="200" rx="147" ry="29"/><ellipse cx="230" cy="170" rx="137" ry="27"/>
+        <ellipse cx="230" cy="110" rx="90" ry="18"/>
+      </g>
+      <path d="M116.4 140 A113.6 23 0 0 0 343.6 140 L343.6 132 A113.6 23 0 0 0 116.4 132 Z" fill="#d9542b" opacity=".85"/>
+      <ellipse cx="230" cy="132" rx="113.6" ry="23" fill="#f6d5c8" stroke="#d9542b" stroke-width="1.6"/>
+      <line x1="230" y1="245" x2="230" y2="48" stroke="#1f2430" stroke-width="1.4" marker-end="url(#mInk)"/>
+      <text x="238" y="52" font-size="14" font-style="italic" fill="#1f2430">z</text>
+      <line x1="230" y1="230" x2="380" y2="230" stroke="#1f2430" stroke-width="1.2" stroke-dasharray="4 3"/>
+      <text x="300" y="250" font-size="14" font-style="italic" fill="#1f2430">a</text>
+      <text x="350" y="124" font-size="13" fill="#d9542b">薄圓盤 dm</text>
+      <g transform="translate(230,174)"><circle r="7" fill="#fff" stroke="#1f2430" stroke-width="2"/><path d="M-7 0H7M0-7V7" stroke="#1f2430" stroke-width="1.6"/></g>
+      <line x1="150" y1="174" x2="222" y2="174" stroke="#1f6f5c" stroke-width="1.2" stroke-dasharray="3 3"/>
+      <line x1="150" y1="230" x2="150" y2="178" stroke="#1f6f5c" stroke-width="1.6" marker-end="url(#mAcc)"/>
+      <text x="120" y="208" font-size="14" fill="#1f6f5c" font-weight="700">3a/8</text>
+      <text x="230" y="280" text-anchor="middle" font-size="12.5" fill="#5d6472">對稱性 → 質心在 z 軸上；切成薄圓盤 → 一維積分</text>
+    </svg>
+    <div class="cap">均勻實心半球（半徑 a）的質心</div>
+  </div>
+</section>
+
+<section class="slide" id="s7" data-part="Part 1">
+  <span class="slide-no">7</span>
+  <div class="text">
+    <div class="kicker">Part 1 · §9.2 → §9.4</div>
+    <h2>從質心看出去</h2>
+    <p>把每個質點的位置寫成質心位置加上<b>相對質心的位置</b> \(\mathbf r'_\alpha\)：</p>
+    <div class="eq">\[ \mathbf{r}_\alpha = \mathbf{R} + \mathbf{r}'_\alpha \]</div>
+    <p>代回質心的定義，立刻得到：</p>
+    <div class="eq">\[ \sum_\alpha m_\alpha\mathbf{r}'_\alpha = 0 \]</div>
+    <p>從質心看出去，質量的加權位置和為零。這條看起來平凡，但後面把角動量（Part 3）和動能（Part 4）拆成兩部分時，交叉項都是靠它消掉的。</p>
+    <p class="note"><span class="tag">補充</span>任何對質量線性的量，取質心當參考點都會少掉一項，所以總量能乾淨地拆成「質心的部分＋繞質心的部分」。</p>
+    <div class="src">講義 Lecture 9，slide 45、48、68</div>
+  </div>
+  <div class="fig">
+    <svg viewBox="0 0 460 270" role="img" aria-label="位置向量分解成質心位置加相對質心的位置">
+      <circle cx="50" cy="235" r="4" fill="#1f2430"/><text x="34" y="256" font-size="13" fill="#5d6472">原點</text>
+      <line x1="50" y1="235" x2="241" y2="154" stroke="#1f2430" stroke-width="2.6" marker-end="url(#mInk)"/>
+      <line x1="50" y1="235" x2="157" y2="74" stroke="#9a9fa8" stroke-width="1.8" marker-end="url(#mMut)"/>
+      <line x1="243" y1="143" x2="177" y2="71" stroke="#1f6f5c" stroke-width="2.6" marker-end="url(#mAcc)"/>
+      <g stroke="#1f6f5c" stroke-width="1.3" stroke-dasharray="4 3"><line x1="250" y1="150" x2="350" y2="203"/><line x1="250" y1="150" x2="338" y2="86"/></g>
+      <circle cx="165" cy="62" r="11" fill="#d9542b"/><circle cx="360" cy="210" r="14" fill="#2d7dd2"/><circle cx="348" cy="80" r="9" fill="#b7791f"/>
+      <g transform="translate(250,150)"><circle r="7" fill="#fff" stroke="#1f2430" stroke-width="2"/><path d="M-7 0H7M0-7V7" stroke="#1f2430" stroke-width="1.6"/></g>
+      <g font-size="15" font-weight="700" font-family="serif">
+        <text x="150" y="214" fill="#1f2430">R</text><text x="68" y="150" fill="#9a9fa8">r<tspan font-size="11" dy="3">α</tspan></text>
+        <text x="218" y="96" fill="#1f6f5c">r′<tspan font-size="11" dy="3">α</tspan></text>
+      </g>
+      <text x="262" y="174" font-size="12.5" fill="#5d6472">質心</text><text x="182" y="52" font-size="12.5" fill="#5d6472">質點 α</text>
+      <text x="230" y="258" text-anchor="middle" font-size="12.5" fill="#1f6f5c">從質心出發的 m r′ 加起來為零</text>
+    </svg>
+  </div>
+</section>
+
+<!-- ================= Part 2 ================= -->
+<div class="part">Part 2　§9.3 系統的線動量</div>
+
+<section class="slide" id="s8" data-part="Part 2">
+  <span class="slide-no">8</span>
+  <div class="text">
+    <div class="kicker">Part 2 · §9.3</div>
+    <h2>把牛頓第二定律加起來</h2>
+    <p>講義的情境：一串用彈簧連起來的珠子在空間中移動。有些力來自系統外（有人拉其中一顆），有些來自系統內（珠子互相拉扯）。</p>
+    <p>對質點 \(\alpha\) 寫牛頓第二定律，這是之後要對整個系統加總的基本單元：</p>
+    <div class="eq">\[ m_\alpha\frac{d^2\mathbf{r}_\alpha}{dt^2} = \mathbf{F}^{(e)}_\alpha + \sum_{\beta\neq\alpha}\mathbf{f}_{\alpha\beta} \]</div>
+    <p>再對所有質點求和。左邊每個 \(m_\alpha\) 是常數，可以把微分提到求和外面，變成總質量乘以質心的加速度：\(\sum_\alpha m_\alpha\ddot{\mathbf r}_\alpha = \frac{d^2}{dt^2}\sum_\alpha m_\alpha\mathbf r_\alpha = M\ddot{\mathbf R}\)。</p>
+    <p class="note warn">前提：每個質點的質量固定，系統包含的質點也固定。質量會變的情況要小心劃定系統（Part 6）。</p>
+    <div class="src">講義 Lecture 9，slide 22–26</div>
+  </div>
+  <div class="fig">
+    <svg viewBox="0 0 460 250" role="img" aria-label="用彈簧連起來的珠子，外力與內力">
+      <g fill="none" stroke="#9a9fa8" stroke-width="1.6">
+        <path d="M92 140 l8 -10 l8 20 l8 -20 l8 20 l8 -20 l8 20 l8 -10"/>
+        <path d="M172 140 l8 -12 l8 22 l8 -22 l8 22 l8 -22 l8 22 l6 -10" transform="rotate(-14 172 140)"/>
+        <path d="M262 117 l8 -10 l8 20 l8 -20 l8 20 l8 -20 l8 20 l6 -10" transform="rotate(16 262 117)"/>
+      </g>
+      <circle cx="80" cy="140" r="13" fill="#d9542b"/><circle cx="170" cy="140" r="13" fill="#2d7dd2"/>
+      <circle cx="258" cy="116" r="13" fill="#b7791f"/><circle cx="345" cy="142" r="13" fill="#6b5bb5"/>
+      <line x1="66" y1="140" x2="20" y2="140" stroke="#b7791f" stroke-width="2.6" marker-end="url(#mC3)"/>
+      <text x="20" y="128" font-size="12.5" fill="#b7791f">有人拉</text>
+      <g stroke="#b7791f" stroke-width="2" marker-end="url(#mC3)">
+        <line x1="80" y1="156" x2="80" y2="190"/><line x1="170" y1="156" x2="170" y2="196"/><line x1="258" y1="132" x2="258" y2="166"/><line x1="345" y1="158" x2="345" y2="186"/>
+      </g>
+      <text x="370" y="190" font-size="12.5" fill="#b7791f">重力</text>
+      <line x1="185" y1="134" x2="212" y2="126" stroke="#6b5bb5" stroke-width="2.4" marker-end="url(#mAdd)"/>
+      <line x1="243" y1="120" x2="216" y2="128" stroke="#6b5bb5" stroke-width="2.4" marker-end="url(#mAdd)"/>
+      <text x="200" y="104" font-size="12.5" fill="#6b5bb5">一對內力</text>
+      <text x="230" y="230" text-anchor="middle" font-size="13" fill="#5d6472">每顆珠子：外力（黃）＋其他珠子給的內力（紫）</text>
+    </svg>
+  </div>
+</section>
+
+<section class="slide" id="s9" data-part="Part 2">
+  <span class="slide-no">9</span>
+  <div class="text">
+    <div class="kicker">Part 2 · §9.3</div>
+    <h2>內力成對抵消</h2>
+    <p>右邊的內力雙重和裡，\(\mathbf f_{\alpha\beta}\) 和 \(\mathbf f_{\beta\alpha}\) 成對出現。依<b>牛頓第三定律</b>（Newton's third law）\(\mathbf f_{\alpha\beta} = -\mathbf f_{\beta\alpha}\)，每一對互相抵消：</p>
+    <div class="eq">\[ \sum_\alpha\sum_{\beta\neq\alpha}\mathbf{f}_{\alpha\beta} = 0 \quad\Rightarrow\quad M\frac{d^2\mathbf{R}}{dt^2} = \sum_\alpha\mathbf{F}^{(e)}_\alpha \]</div>
+    <p>這就是<b>質心運動定理</b>：質心的運動就像一個質量等於總質量、受總外力作用的質點，<b>與內力的性質無關</b>（投影片引用課本 p.333）。</p>
+    <ul>
+      <li>只用到第三定律的「大小相等、方向相反」，不需要內力沿兩質點的連線。</li>
+      <li>內力是彈簧、黏滯力還是爆炸都可以。</li>
+    </ul>
+    <p class="note"><span class="tag">補充</span>這正是「把物體當成一個質點」的根據：只要問的是整體往哪裡走，內部怎麼動都不影響答案。但它不告訴你物體怎麼轉、內部怎麼動，那是 Part 3、4 的事。</p>
+    <div class="src">講義 Lecture 9，slide 27–29</div>
+  </div>
+  <div class="fig">
+    <canvas id="cThrow" width="420" height="330" aria-label="拋出一串用彈簧連起來的質點，質心走拋物線"></canvas>
+    <div class="ctl"><button id="thrGo">拋出</button><span>內部運動：</span><button class="on" data-thr="small">小</button><button data-thr="large">大</button></div>
+    <div class="readout" id="thrOut"></div>
+    <div class="cap"><span class="tag">補充</span>示範用的情境：四顆質量不同的珠子用彈簧連成一串拋出，內部亂振。黑線是質心的軌跡，淡綠色寬線是 \(M\ddot{\mathbf R} = M\mathbf g\) 預測的拋物線</div>
+  </div>
+</section>
+
+<section class="slide" id="s10" data-part="Part 2">
+  <span class="slide-no">10</span>
+  <div class="text">
+    <div class="kicker">Part 2 · §9.3</div>
+    <h2>總動量與守恆</h2>
+    <p>系統的總<b>線動量</b>（linear momentum）等於一個質量 \(M\)、位於質心、跟著質心運動的質點的動量：</p>
+    <div class="eq">\[ \mathbf{P} = \sum_\alpha m_\alpha\dot{\mathbf{r}}_\alpha = M\dot{\mathbf{R}}, \qquad \dot{\mathbf{P}} = M\ddot{\mathbf{R}} = \sum\mathbf{F}^{(e)} \]</div>
+    <p>總動量的變化率等於總外力。沒有外力時總動量守恆，這就是質點系的<b>線動量守恆定律</b>。</p>
+    <p class="note">“The total linear momentum for a system free of external forces is constant…”<br>不受外力的系統，總線動量是常數，並且等於質心的線動量。（slide 31）</p>
+    <p class="note"><span class="tag">補充</span>單一質點的 \(\mathbf F = \dot{\mathbf p}\) 對系統依然成立，只要把 \(\mathbf p\) 換成總動量、\(\mathbf F\) 換成總外力。Part 6 的衝力就直接用這個形式。</p>
+    <div class="src">講義 Lecture 9，slide 30–31</div>
+  </div>
+  <div class="fig">
+    <svg viewBox="0 0 460 250" role="img" aria-label="總動量等於質心的動量">
+      <g stroke-width="2" marker-end="url(#mMut)" stroke="#9a9fa8">
+        <line x1="70" y1="80" x2="110" y2="60"/><line x1="120" y1="110" x2="150" y2="130"/><line x1="60" y1="150" x2="95" y2="120"/><line x1="140" y1="60" x2="190" y2="78"/>
+      </g>
+      <circle cx="70" cy="80" r="9" fill="#d9542b"/><circle cx="120" cy="110" r="13" fill="#2d7dd2"/><circle cx="60" cy="150" r="8" fill="#b7791f"/><circle cx="140" cy="60" r="10" fill="#6b5bb5"/>
+      <text x="110" y="200" text-anchor="middle" font-size="13" fill="#5d6472">Σ m<tspan font-size="10" dy="3">α</tspan><tspan dy="-3"> ṙ</tspan><tspan font-size="10" dy="3">α</tspan></text>
+      <text x="225" y="112" text-anchor="middle" font-size="26" fill="#1f2430">＝</text>
+      <circle cx="320" cy="110" r="26" fill="#f3f0e9" stroke="#1f2430" stroke-width="1.6"/>
+      <g transform="translate(320,110)"><circle r="7" fill="#fff" stroke="#1f2430" stroke-width="2"/><path d="M-7 0H7M0-7V7" stroke="#1f2430" stroke-width="1.6"/></g>
+      <line x1="348" y1="104" x2="420" y2="86" stroke="#1f2430" stroke-width="3" marker-end="url(#mInk)"/>
+      <text x="400" y="74" font-size="14" fill="#1f2430" font-weight="700">Ṙ</text>
+      <text x="320" y="166" text-anchor="middle" font-size="13" fill="#5d6472">質量 M，位在質心</text>
+      <text x="320" y="200" text-anchor="middle" font-size="13" fill="#5d6472">M Ṙ</text>
+      <rect x="70" y="218" width="320" height="26" rx="6" fill="#e6efe9"/>
+      <text x="230" y="236" text-anchor="middle" font-size="13" fill="#1f6f5c" font-weight="700">ΣF⁽ᵉ⁾ = 0　⇒　P 守恆</text>
+    </svg>
+  </div>
+</section>
+
+<section class="slide" id="s11" data-part="Part 2">
+  <span class="slide-no">11</span>
+  <div class="text">
+    <div class="kicker">Part 2 · §9.3</div>
+    <h2>選系統：落下的鏈條</h2>
+    <p>書中 Example 9.2：一條均勻鏈條兩端並排固定、垂成 U 形，放開其中一端，求另一端（固定端）的張力。</p>
+    <p>把<b>整條鏈</b>當成系統，外力只有固定端的張力 \(T\) 與重力 \(Mg\)，彎折處的力是內力，完全不用管：\(\dot P = Mg - T\)。</p>
+    <ul>
+      <li>假設放開的一端自由落下，得到鏈條拉直時張力 \(2Mg\)。</li>
+      <li>但實驗（Calkin &amp; March, 1989）發現鏈條加速得比自由落下還快，接近拉直時張力約為鏈重的 25 倍。</li>
+      <li>改用能量守恆的假設時，加速度比 \(g\) 大。</li>
+    </ul>
+    <p class="note"><span class="tag">補充</span>哪些力算內力，取決於系統怎麼劃。如果只取移動中的那一段當系統，彎折處的力就變成外力，而且那一段的質量一直在變。選對系統常常是解題的第一步。</p>
+    <div class="src">講義 Lecture 9，slide 32–43</div>
+  </div>
+  <div class="fig">
+    <svg viewBox="0 0 460 300" role="img" aria-label="U 形鏈條，整條鏈當系統">
+      <rect x="110" y="24" width="240" height="10" fill="#9a9fa8"/>
+      <path d="M190 34 L190 220 Q190 250 220 250 Q250 250 250 220 L250 150" fill="none" stroke="#5d6472" stroke-width="7" stroke-dasharray="7 4" stroke-linecap="round"/>
+      <line x1="272" y1="156" x2="272" y2="200" stroke="#d9542b" stroke-width="2.2" marker-end="url(#mC1)"/>
+      <text x="280" y="190" font-size="12.5" fill="#d9542b">放開</text>
+      <text x="257" y="146" font-size="12.5" fill="#d9542b">B</text><text x="198" y="56" font-size="12.5" fill="#1f2430">A（固定）</text>
+      <line x1="174" y1="104" x2="174" y2="58" stroke="#b7791f" stroke-width="2.6" marker-end="url(#mC3)"/>
+      <text x="156" y="88" font-size="14" fill="#b7791f" font-weight="700">T</text>
+      <line x1="210" y1="160" x2="210" y2="222" stroke="#b7791f" stroke-width="2.6" marker-end="url(#mC3)"/>
+      <text x="216" y="200" font-size="14" fill="#b7791f" font-weight="700">Mg</text>
+      <rect x="140" y="40" width="200" height="228" rx="14" fill="none" stroke="#1f6f5c" stroke-width="1.5" stroke-dasharray="6 4"/>
+      <text x="350" y="60" font-size="13" fill="#1f6f5c" font-weight="700">系統：整條鏈</text>
+      <text x="220" y="288" text-anchor="middle" font-size="12.5" fill="#6b5bb5">彎折處的力是內力，不用管</text>
+    </svg>
+    <div class="cap">外力只有 T 與 Mg：\(\dot P = Mg - T\)（向下為正）</div>
+  </div>
+</section>
+
+<!-- ================= Part 3 ================= -->
+<div class="part">Part 3　§9.4 系統的角動量</div>
+
+<section class="slide" id="s12" data-part="Part 3">
+  <span class="slide-no">12</span>
+  <div class="text">
+    <div class="kicker">Part 3 · §9.4</div>
+    <h2>角動量拆兩半</h2>
+    <p>總<b>角動量</b>（angular momentum）是各質點角動量之和。代入 \(\mathbf r_\alpha = \mathbf R + \mathbf r'_\alpha\) 與速度的分解，叉積展開成四項：</p>
+    <div class="eq">\[ \mathbf{L} = \sum_\alpha m_\alpha(\mathbf{r}'_\alpha\times\dot{\mathbf{r}}'_\alpha) + \underbrace{\sum_\alpha m_\alpha(\mathbf{r}'_\alpha\times\dot{\mathbf{R}}) + \sum_\alpha m_\alpha(\mathbf{R}\times\dot{\mathbf{r}}'_\alpha)}_{=\,0} + \sum_\alpha m_\alpha(\mathbf{R}\times\dot{\mathbf{R}}) \]</div>
+    <p>中間兩個交叉項分別含有 \(\sum m_\alpha\mathbf r'_\alpha\) 和它的時間導數，依質心的定義都是零（第 7 張）。剩下：</p>
+    <div class="eq">\[ \mathbf{L} = \mathbf{R}\times\mathbf{P} + \sum_\alpha\mathbf{r}'_\alpha\times\mathbf{p}'_\alpha, \qquad \mathbf{p}'_\alpha = m_\alpha\dot{\mathbf{r}}'_\alpha \]</div>
+    <p>這個分解只用到質心的定義，對任何系統都成立。</p>
+    <div class="src">講義 Lecture 9，slide 45–49</div>
+  </div>
+  <div class="fig">
+    <svg viewBox="0 0 460 246" role="img" aria-label="角動量展開的四項">
+      <g font-size="13" text-anchor="middle">
+        <rect x="14" y="60" width="96" height="56" rx="8" fill="#e6efe9" stroke="#1f6f5c"/><text x="62" y="93" fill="#1f6f5c" font-weight="700">Σm r′×ṙ′</text>
+        <text x="122" y="94" fill="#5d6472">＋</text>
+        <rect x="134" y="60" width="90" height="56" rx="8" fill="#f3f0e9" stroke="#c9c4b8" stroke-dasharray="4 3"/><text x="179" y="93" fill="#9a9fa8">Σm r′×Ṙ</text>
+        <text x="236" y="94" fill="#5d6472">＋</text>
+        <rect x="248" y="60" width="90" height="56" rx="8" fill="#f3f0e9" stroke="#c9c4b8" stroke-dasharray="4 3"/><text x="293" y="93" fill="#9a9fa8">Σm R×ṙ′</text>
+        <text x="350" y="94" fill="#5d6472">＋</text>
+        <rect x="362" y="60" width="86" height="56" rx="8" fill="#fff" stroke="#1f2430"/><text x="405" y="93" fill="#1f2430" font-weight="700">Σm R×Ṙ</text>
+        <line x1="140" y1="66" x2="218" y2="110" stroke="#d9542b" stroke-width="1.6"/><line x1="254" y1="66" x2="332" y2="110" stroke="#d9542b" stroke-width="1.6"/>
+        <path d="M134 128 Q134 140 160 140 L218 140 Q236 140 236 152 Q236 140 254 140 L312 140 Q338 140 338 128" fill="none" stroke="#d9542b" stroke-width="1.4"/>
+        <text x="236" y="172" fill="#d9542b">含 Σ m r′ = 0 → 兩項都是 0</text>
+        <text x="62" y="44" fill="#1f6f5c">繞質心</text><text x="405" y="44" fill="#1f2430">質心</text>
+        <text x="62" y="214" fill="#1f6f5c" font-weight="700">Σ r′×p′</text><text x="236" y="214" fill="#5d6472">＋</text><text x="405" y="214" fill="#1f2430" font-weight="700">R×P</text>
+        <text x="236" y="236" fill="#1f2430">L ＝ R×P ＋ Σ r′×p′</text>
+        <line x1="62" y1="120" x2="62" y2="196" stroke="#1f6f5c" stroke-width="1.2" stroke-dasharray="3 3"/><line x1="405" y1="120" x2="405" y2="196" stroke="#1f2430" stroke-width="1.2" stroke-dasharray="3 3"/>
+      </g>
+    </svg>
+  </div>
+</section>
+
+<section class="slide" id="s13" data-part="Part 3">
+  <span class="slide-no">13</span>
+  <div class="text">
+    <div class="kicker">Part 3 · §9.4</div>
+    <h2>公轉加自轉</h2>
+    <p>分解式的兩部分各有意義：</p>
+    <ul>
+      <li>\(\mathbf R\times\mathbf P\)：質心繞原點的<b>軌道角動量</b>，描述整個物體繞原點的運動。</li>
+      <li>\(\sum\mathbf r'_\alpha\times\mathbf p'_\alpha\)：繞質心的<b>內部角動量</b>，描述物體內部的自轉或渦旋。</li>
+    </ul>
+    <p>講義的例子：地球繞太陽公轉，加上地球自轉。</p>
+    <p>投影片也引用課本 p.337 說同一件事：對某個原點的總角動量，等於質心對該原點的角動量，加上系統對質心位置的角動量。</p>
+    <div class="src">講義 Lecture 9，slide 50–51</div>
+  </div>
+  <div class="fig">
+    <svg viewBox="0 0 460 260" role="img" aria-label="地球的公轉與自轉">
+      <ellipse cx="190" cy="140" rx="180" ry="88" fill="none" stroke="#d6d2c8" stroke-dasharray="5 4"/>
+      <circle cx="190" cy="140" r="22" fill="#f2c14e"/><text x="190" y="182" text-anchor="middle" font-size="12.5" fill="#5d6472">太陽（原點）</text>
+      <line x1="210" y1="133" x2="331" y2="99" stroke="#1f2430" stroke-width="2.2" marker-end="url(#mInk)"/>
+      <text x="262" y="104" font-size="15" font-weight="700" font-family="serif" fill="#1f2430">R</text>
+      <circle cx="346" cy="96" r="14" fill="#2d7dd2"/>
+      <line x1="352" y1="82" x2="300" y2="56" stroke="#1f2430" stroke-width="2.4" marker-end="url(#mInk)"/>
+      <text x="282" y="48" font-size="13" fill="#1f2430">P</text>
+      <path d="M326 76 A28 28 0 1 1 330 118" fill="none" stroke="#1f6f5c" stroke-width="2" marker-end="url(#mAcc)"/>
+      <g font-size="13">
+        <text x="20" y="250" fill="#1f2430"><tspan font-weight="700">R × P</tspan>：公轉（質心繞原點）</text>
+        <text x="250" y="250" fill="#1f6f5c"><tspan font-weight="700">Σ r′×p′</tspan>：自轉（繞質心）</text>
+      </g>
+    </svg>
+  </div>
+</section>
+
+<section class="slide" id="s14" data-part="Part 3">
+  <span class="slide-no">14</span>
+  <div class="text">
+    <div class="kicker">Part 3 · §9.4</div>
+    <h2>內力矩要多一個條件</h2>
+    <p>對時間微分：每個質點的角動量變化率等於位置叉上它受的力。對所有質點求和，分成外力矩與內力矩：</p>
+    <div class="eq">\[ \dot{\mathbf{L}} = \sum_\alpha\mathbf{r}_\alpha\times\mathbf{F}^{(e)}_\alpha + \sum_{\alpha,\beta\neq\alpha}\mathbf{r}_\alpha\times\mathbf{f}_{\alpha\beta} \]</div>
+    <p>把內力項兩兩配對，用 \(\mathbf f_{\alpha\beta} = -\mathbf f_{\beta\alpha}\) 合併，每一對變成 \(\mathbf r_{\alpha\beta}\times\mathbf f_{\alpha\beta}\)，其中 \(\mathbf r_{\alpha\beta} = \mathbf r_\alpha - \mathbf r_\beta\)：</p>
+    <div class="eq">\[ \sum_{\alpha,\beta\neq\alpha}\mathbf{r}_\alpha\times\mathbf{f}_{\alpha\beta} = \sum_{\alpha<\beta}\mathbf{r}_{\alpha\beta}\times\mathbf{f}_{\alpha\beta} \]</div>
+    <p>只有內力<b>沿著兩質點的連線</b>時，\(\mathbf r_{\alpha\beta}\times\mathbf f_{\alpha\beta} = 0\)，內力矩才消失。動量只需要第三定律的「大小相等、方向相反」，角動量還要多這個條件。</p>
+    <p class="note"><span class="tag">補充</span>常見的說法把前者叫第三定律的「弱形式」，加上沿連線的叫「強形式」；這組名稱講義沒有用。</p>
+    <div class="src">講義 Lecture 9，slide 52–56</div>
+  </div>
+  <div class="fig">
+    <svg viewBox="0 0 460 260" role="img" aria-label="沿連線與不沿連線的一對內力">
+      <text x="115" y="28" text-anchor="middle" font-size="14" font-weight="700" fill="#1f6f5c">沿連線</text>
+      <text x="345" y="28" text-anchor="middle" font-size="14" font-weight="700" fill="#d9542b">不沿連線</text>
+      <line x1="230" y1="40" x2="230" y2="210" stroke="#e2ded5"/>
+      <line x1="50" y1="170" x2="180" y2="90" stroke="#d6d2c8" stroke-dasharray="4 4"/>
+      <circle cx="50" cy="170" r="11" fill="#d9542b"/><circle cx="180" cy="90" r="11" fill="#2d7dd2"/>
+      <line x1="61" y1="163" x2="104" y2="137" stroke="#6b5bb5" stroke-width="2.6" marker-end="url(#mAdd)"/>
+      <line x1="169" y1="97" x2="126" y2="123" stroke="#6b5bb5" stroke-width="2.6" marker-end="url(#mAdd)"/>
+      <text x="40" y="198" font-size="13">α</text><text x="190" y="80" font-size="13">β</text>
+      <text x="115" y="232" text-anchor="middle" font-size="13" fill="#1f6f5c">r<tspan font-size="10" dy="3">αβ</tspan><tspan dy="-3"> × f</tspan><tspan font-size="10" dy="3">αβ</tspan><tspan dy="-3"> = 0</tspan></text>
+      <line x1="280" y1="170" x2="410" y2="90" stroke="#d6d2c8" stroke-dasharray="4 4"/>
+      <circle cx="280" cy="170" r="11" fill="#d9542b"/><circle cx="410" cy="90" r="11" fill="#2d7dd2"/>
+      <line x1="280" y1="158" x2="280" y2="106" stroke="#6b5bb5" stroke-width="2.6" marker-end="url(#mAdd)"/>
+      <line x1="410" y1="102" x2="410" y2="154" stroke="#6b5bb5" stroke-width="2.6" marker-end="url(#mAdd)"/>
+      <path d="M318 80 A60 60 0 0 1 380 70" fill="none" stroke="#d9542b" stroke-width="2" marker-end="url(#mC1)"/>
+      <text x="270" y="198" font-size="13">α</text><text x="420" y="80" font-size="13">β</text>
+      <text x="345" y="232" text-anchor="middle" font-size="13" fill="#d9542b">合力為零，但力矩不為零</text>
+      <text x="230" y="254" text-anchor="middle" font-size="12.5" fill="#5d6472">兩邊都滿足 f<tspan font-size="10" dy="3">αβ</tspan><tspan dy="-3"> = −f</tspan><tspan font-size="10" dy="3">βα</tspan></text>
+    </svg>
+  </div>
+</section>
+
+<section class="slide" id="s15" data-part="Part 3">
+  <span class="slide-no">15</span>
+  <div class="text">
+    <div class="kicker">Part 3 · §9.4</div>
+    <h2>角動量守恆</h2>
+    <p>內力沿連線時，只剩外力矩：</p>
+    <div class="eq">\[ \dot{\mathbf{L}} = \sum_\alpha\mathbf{r}_\alpha\times\mathbf{F}^{(e)}_\alpha = \mathbf{N}^{(e)}, \qquad \mathbf{N}^{(e)} = 0 \Rightarrow \mathbf{L} = \text{常數} \]</div>
+    <p>對某軸的合外力矩為零時，系統對該軸的總角動量不隨時間改變；守恆可以只對某一軸成立。</p>
+    <p class="ex">順帶：書中 Example 9.3 甩動兩端各掛一個質量的繩子（繩長 \(a\)）後放手。放手後只受重力，質心像拋射體一樣走拋物線，兩個質量繞質心以固定角速度 \(\omega\) 轉動；繩子張力 \(T = \frac{m_1m_2}{m_1+m_2}a\omega^2\)。</p>
+    <p class="note"><span class="tag">補充</span>講義的推導是對固定原點；Example 9.3 卻在質心加速時用「對質心沒有外力矩」。這也成立：對質心取角動量時，即使質心在加速，變化率仍等於對質心的外力矩；均勻重力對質心又沒有力矩。</p>
+    <div class="src">講義 Lecture 9，slide 56–62</div>
+  </div>
+  <div class="fig">
+    <canvas id="cSpin" width="420" height="330" aria-label="甩繩放手後的運動"></canvas>
+    <div class="ctl"><button id="spGo">放手</button><label>m₂/m₁ <input type="range" id="spQ" min="1" max="4" step="0.5" value="3"><output id="spQv"></output></label></div>
+    <div class="readout" id="spOut"></div>
+    <div class="cap"><span class="tag">補充</span>為了看清楚，轉動畫在紙面上（書中是在頭頂上甩）。⊕ 是質心，淡綠色寬線是質心的拋物線</div>
+  </div>
+</section>
+
+<!-- ================= Part 4 ================= -->
+<div class="part">Part 4　§9.5 系統的能量</div>
+
+<section class="slide" id="s16" data-part="Part 4">
+  <span class="slide-no">16</span>
+  <div class="text">
+    <div class="kicker">Part 4 · §9.5</div>
+    <h2>功能定理加總</h2>
+    <p>講義的比喻：在箱子裡重新排列質點，質點彼此相對移動，箱子本身不動；追蹤能量也是類似的想法。</p>
+    <p>系統從組態 1 移到組態 2 時，對每個質點做的功是合力沿路徑的線積分。仿照單一質點的<b>功能定理</b>（work–energy theorem），每個質點回報自己的動能變化，加起來就是整個系統的結果：</p>
+    <div class="eq">\[ W_{12} = \sum_\alpha\int_1^2\mathbf{F}_\alpha\cdot d\mathbf{r}_\alpha = T_2 - T_1, \qquad T = \sum_\alpha\frac12m_\alpha v_\alpha^2 \]</div>
+    <p>質點可以在內部重新排列，質心甚至可能不動，但動能照樣會變。</p>
+    <div class="src">講義 Lecture 9，slide 64–66</div>
+  </div>
+  <div class="fig">
+    <svg viewBox="0 0 460 240" role="img" aria-label="箱子裡的質點從組態 1 重新排列到組態 2">
+      <rect x="20" y="40" width="170" height="150" rx="6" fill="#fff" stroke="#5d6472" stroke-width="1.6"/>
+      <rect x="270" y="40" width="170" height="150" rx="6" fill="#fff" stroke="#5d6472" stroke-width="1.6"/>
+      <text x="105" y="28" text-anchor="middle" font-size="13" font-weight="700" fill="#1f2430">組態 1</text>
+      <text x="355" y="28" text-anchor="middle" font-size="13" font-weight="700" fill="#1f2430">組態 2</text>
+      <circle cx="55" cy="70" r="9" fill="#d9542b"/><circle cx="150" cy="80" r="9" fill="#2d7dd2"/><circle cx="60" cy="160" r="9" fill="#b7791f"/><circle cx="155" cy="150" r="9" fill="#6b5bb5"/>
+      <circle cx="355" cy="72" r="9" fill="#d9542b"/><circle cx="410" cy="115" r="9" fill="#2d7dd2"/><circle cx="355" cy="158" r="9" fill="#b7791f"/><circle cx="300" cy="115" r="9" fill="#6b5bb5"/>
+      <g transform="translate(105,115)"><circle r="7" fill="#fff" stroke="#1f2430" stroke-width="2"/><path d="M-7 0H7M0-7V7" stroke="#1f2430" stroke-width="1.6"/></g>
+      <g transform="translate(355,115)"><circle r="7" fill="#fff" stroke="#1f2430" stroke-width="2"/><path d="M-7 0H7M0-7V7" stroke="#1f2430" stroke-width="1.6"/></g>
+      <line x1="200" y1="115" x2="258" y2="115" stroke="#5d6472" stroke-width="1.8" marker-end="url(#mMut)"/>
+      <text x="229" y="104" text-anchor="middle" font-size="12" fill="#5d6472">W₁₂</text>
+      <text x="230" y="222" text-anchor="middle" font-size="12.5" fill="#5d6472">質心（⊕）在箱中位置不變，質點重新排列：W₁₂ = T₂ − T₁</text>
+    </svg>
+  </div>
+</section>
+
+<section class="slide" id="s17" data-part="Part 4">
+  <span class="slide-no">17</span>
+  <div class="text">
+    <div class="kicker">Part 4 · §9.5</div>
+    <h2>動能拆兩半</h2>
+    <p>每個質點的速度 = 質心速度 + 相對質心的速度，平方後多出一個交叉項：</p>
+    <div class="eq">\[ v_\alpha^2 = v'^2_\alpha + 2(\dot{\mathbf{r}}'_\alpha\cdot\dot{\mathbf{R}}) + V^2 \]</div>
+    <p>乘上 \(\frac12m_\alpha\) 求和，交叉項含有 \(\frac{d}{dt}\sum m_\alpha\mathbf r'_\alpha\)，依質心的定義是零：</p>
+    <div class="eq">\[ T = \sum_\alpha\frac12m_\alpha v'^2_\alpha + \sum_\alpha\frac12m_\alpha V^2 + \dot{\mathbf{R}}\cdot\frac{d}{dt}\sum_\alpha m_\alpha\mathbf{r}'_\alpha = \frac12\sum_\alpha m_\alpha v'^2_\alpha + \frac12MV^2 \]</div>
+    <p class="note">“Total kinetic energy = internal motions + center-of-mass motion.”<br>總動能 = 內部運動的動能 + 質心運動的動能。（slide 68）</p>
+    <div class="src">講義 Lecture 9，slide 67–68</div>
+  </div>
+  <div class="fig">
+    <svg viewBox="0 0 460 250" role="img" aria-label="速度分解成質心速度加相對質心的速度">
+      <circle cx="90" cy="180" r="12" fill="#d9542b"/><text x="70" y="210" font-size="13" fill="#5d6472">質點 α</text>
+      <line x1="102" y1="176" x2="270" y2="136" stroke="#1f2430" stroke-width="2.6" marker-end="url(#mInk)"/>
+      <line x1="282" y1="134" x2="340" y2="48" stroke="#1f6f5c" stroke-width="2.6" marker-end="url(#mAcc)"/>
+      <line x1="100" y1="170" x2="334" y2="50" stroke="#d9542b" stroke-width="3" marker-end="url(#mC1)"/>
+      <g font-size="15" font-weight="700" font-family="serif">
+        <text x="180" y="180" fill="#1f2430">V</text><text x="320" y="104" fill="#1f6f5c">v′<tspan font-size="11" dy="3">α</tspan></text><text x="196" y="96" fill="#d9542b">v<tspan font-size="11" dy="3">α</tspan></text>
+      </g>
+      <text x="230" y="230" text-anchor="middle" font-size="12.5" fill="#5d6472">交叉項 2 v′·V 加總後含 Σ m v′ = 0，消失</text>
+    </svg>
+  </div>
+</section>
+
+<section class="slide" id="s18" data-part="Part 4">
+  <span class="slide-no">18</span>
+  <div class="text">
+    <div class="kicker">Part 4 · §9.5</div>
+    <h2>內力會做功</h2>
+    <p>把力分成外力與內力，總功也分成兩部分：外力做的功和內力做的功。</p>
+    <p>這裡和前兩個守恆律不一樣：</p>
+    <ul>
+      <li><b>動量</b>：內力成對抵消，只要 \(\mathbf f_{\alpha\beta} = -\mathbf f_{\beta\alpha}\)。</li>
+      <li><b>角動量</b>：內力矩成對抵消，還要內力沿兩質點連線。</li>
+      <li><b>能量</b>：內力<b>不抵消</b>，會做功，要算進內部位能。</li>
+    </ul>
+    <p class="note"><span class="tag">補充</span>一對內力大小相等、方向相反，但兩個質點的位移一般不同，所以兩份功加起來不是零。右表是整理，講義是分三節各自推導的。</p>
+    <p class="ex">順帶：本 Part 最後一張的爆炸，就是內力讓總動能變大的例子。</p>
+    <div class="src">講義 Lecture 9，slide 27、56、69</div>
+  </div>
+  <div class="fig">
+    <table class="mini">
+      <tr><th>量</th><th>內力的貢獻</th><th>需要的條件</th><th>講義</th></tr>
+      <tr><td style="white-space:nowrap">總動量</td><td>成對抵消，總和為零</td><td>\(\mathbf f_{\alpha\beta} = -\mathbf f_{\beta\alpha}\)</td><td>slide 27</td></tr>
+      <tr><td style="white-space:nowrap">總角動量</td><td>內力矩成對抵消</td><td>再加上 \(\mathbf f_{\alpha\beta}\) 沿兩質點連線</td><td>slide 56</td></tr>
+      <tr><td style="white-space:nowrap">總能量</td><td><b>不抵消</b>：內力會做功，算進內部位能 \(\sum_{\alpha<\beta}\bar U_{\alpha\beta}\)</td><td>內力來自位能</td><td>slide 69–71</td></tr>
+    </table>
+    <div class="cap"><span class="tag">補充</span>內力在三個守恆律中的待遇（整理）</div>
+  </div>
+</section>
+
+<section class="slide" id="s19" data-part="Part 4">
+  <span class="slide-no">19</span>
+  <div class="text">
+    <div class="kicker">Part 4 · §9.5</div>
+    <h2>總位能與能量守恆</h2>
+    <p>如果外力來自外部位能 \(U_\alpha\)，內力來自一對質點之間的內部位能 \(\bar U_{\alpha\beta}\)：</p>
+    <div class="eq">\[ \mathbf{F}^{(e)}_\alpha = -\nabla_\alpha U_\alpha, \qquad \mathbf{f}_{\alpha\beta} = -\nabla_\alpha\bar{U}_{\alpha\beta} \]</div>
+    <p>總功就變成兩種位能的負變化量；內部位能對每一對只算一次（\(\alpha<\beta\)）：</p>
+    <div class="eq">\[ W_{12} = -\sum_\alpha U_\alpha\Big|_1^2 - \sum_{\alpha<\beta}\bar{U}_{\alpha\beta}\Big|_1^2 = T_2 - T_1 \]</div>
+    <p>定義總位能，就得到能量守恆：</p>
+    <div class="eq">\[ U = \sum_\alpha U_\alpha + \sum_{\alpha<\beta}\bar{U}_{\alpha\beta}, \qquad T_1 + U_1 = T_2 + U_2 \]</div>
+    <p class="note"><span class="tag">補充</span>講義跳過一步：把每一對的兩項 \(\mathbf f_{\alpha\beta}\cdot d\mathbf r_\alpha + \mathbf f_{\beta\alpha}\cdot d\mathbf r_\beta\) 合併成 \(-d\bar U_{\alpha\beta}\)，需要 \(\bar U_{\alpha\beta}\) 只依賴兩質點之間的距離。剛體中距離固定，內部位能是常數，可以略去。「每一對只算一次」的結構，和點電荷組的靜電能相同（<a href="../chapter2/index.html#s26">電磁學第 2 章網頁</a>）。</p>
+    <div class="src">講義 Lecture 9，slide 70–71</div>
+  </div>
+  <div class="fig">
+    <svg viewBox="0 0 460 260" role="img" aria-label="外部位能與成對的內部位能">
+      <g stroke="#e6dcc4" stroke-width="1.2"><line x1="20" y1="60" x2="440" y2="60"/><line x1="20" y1="110" x2="440" y2="110"/><line x1="20" y1="160" x2="440" y2="160"/><line x1="20" y1="210" x2="440" y2="210"/></g>
+      <text x="436" y="54" text-anchor="end" font-size="12" fill="#b7791f">外部位能 U<tspan font-size="9" dy="3">α</tspan><tspan dy="-3">（例如重力）</tspan></text>
+      <g stroke="#6b5bb5" stroke-width="1.8"><line x1="120" y1="190" x2="230" y2="80"/><line x1="230" y1="80" x2="340" y2="185"/><line x1="120" y1="190" x2="340" y2="185"/></g>
+      <circle cx="120" cy="190" r="13" fill="#d9542b"/><circle cx="230" cy="80" r="13" fill="#2d7dd2"/><circle cx="340" cy="185" r="13" fill="#b7791f"/>
+      <g font-size="13" fill="#fff" text-anchor="middle" font-weight="700"><text x="120" y="195">1</text><text x="230" y="85">2</text><text x="340" y="190">3</text></g>
+      <g font-size="13" fill="#6b5bb5"><text x="140" y="128">Ū₁₂</text><text x="292" y="125">Ū₂₃</text><text x="218" y="206">Ū₁₃</text></g>
+      <text x="230" y="244" text-anchor="middle" font-size="12.5" fill="#5d6472">三個質點、三對：每一對只算一次（α &lt; β）</text>
+    </svg>
+  </div>
+</section>
+
+<section class="slide" id="s20" data-part="Part 4">
+  <span class="slide-no">20</span>
+  <div class="text">
+    <div class="kicker">Part 4 · §9.5</div>
+    <h2>爆炸</h2>
+    <p>書中 Example 9.4：質量 \(M\)、速度 \(v\) 的拋射體在空中炸成三塊：\(M/2\) 向前、\(M/6\) 向後、\(M/3\) 停下。爆炸釋放的能量是原動能的 5 倍。</p>
+    <ul>
+      <li>爆炸力是內力，爆炸前後<b>總動量不變</b>。</li>
+      <li>總動能變成原來的 6 倍，多出來的就是內力做的功。</li>
+      <li>同時用動量守恆與能量守恆，得到 \(v_1 = 3v\)、\(v_2 = -3v\)、\(v_3 = 0\)。</li>
+    </ul>
+    <p class="note"><span class="tag">補充</span>沒有外力時質心速度不變，\(\frac12MV^2\) 也不變，內力能改變的只有內部動能。所以爆炸釋放的能量全部進到相對質心的運動裡。</p>
+    <p class="note"><span class="tag">補充</span>可以忽略重力、只看爆炸前後的動量，是因為爆炸力是作用時間極短的衝力（Part 6）。之後碎片都還在空中時，它們的質心仍沿原來的拋物線前進。</p>
+    <div class="src">講義 Lecture 9，slide 72–76</div>
+  </div>
+  <div class="fig">
+    <svg viewBox="0 0 460 290" role="img" aria-label="爆炸前後的碎片與質心">
+      <text x="20" y="34" font-size="13" font-weight="700" fill="#1f2430">爆炸前</text>
+      <circle cx="200" cy="70" r="18" fill="#5d6472"/><text x="200" y="75" text-anchor="middle" font-size="12" fill="#fff" font-weight="700">M</text>
+      <line x1="220" y1="70" x2="262" y2="70" stroke="#1f2430" stroke-width="2.4" marker-end="url(#mInk)"/><text x="268" y="75" font-size="13">v</text>
+      <line x1="20" y1="112" x2="440" y2="112" stroke="#e2ded5"/>
+      <text x="20" y="140" font-size="13" font-weight="700" fill="#1f2430">爆炸後</text>
+      <line x1="60" y1="180" x2="420" y2="180" stroke="#e2ded5" stroke-dasharray="3 4"/>
+      <circle cx="320" cy="180" r="14" fill="#d9542b"/><line x1="336" y1="180" x2="420" y2="180" stroke="#d9542b" stroke-width="2.6" marker-end="url(#mC1)"/>
+      <circle cx="80" cy="180" r="9" fill="#2d7dd2"/><line x1="70" y1="180" x2="26" y2="180" stroke="#2d7dd2" stroke-width="2.6" marker-end="url(#mC2)"/>
+      <circle cx="200" cy="180" r="12" fill="#b7791f"/>
+      <g font-size="12.5" text-anchor="middle"><text x="320" y="210" fill="#d9542b">M/2　3v</text><text x="80" y="210" fill="#2d7dd2">M/6　−3v</text><text x="200" y="210" fill="#b7791f">M/3　0</text></g>
+      <g transform="translate(240,150)"><circle r="7" fill="#fff" stroke="#1f2430" stroke-width="2"/><path d="M-7 0H7M0-7V7" stroke="#1f2430" stroke-width="1.6"/></g>
+      <line x1="249" y1="150" x2="282" y2="150" stroke="#1f2430" stroke-width="2" marker-end="url(#mInk)"/><text x="250" y="140" font-size="12" fill="#1f2430">質心仍是 v</text>
+      <g font-size="12.5" fill="#5d6472">
+        <text x="20" y="246">動量：(M/2)(3v) + (M/6)(−3v) + 0 = Mv</text>
+        <text x="20" y="270">動能：½(M/2)(3v)² + ½(M/6)(3v)² = 3Mv² = 6 × ½Mv²</text>
+      </g>
+    </svg>
+  </div>
+</section>
+
+<!-- ================= Part 5 ================= -->
+<div class="part">Part 5　§9.6 兩質點的彈性碰撞</div>
+
+<section class="slide" id="s21" data-part="Part 5">
+  <span class="slide-no">21</span>
+  <div class="text">
+    <div class="kicker">Part 5 · §9.6</div>
+    <h2>碰撞是黑箱</h2>
+    <p>兩顆撞球碰撞時，我們通常不知道兩者之間的力 \(F(r)\)。講義的觀點是把碰撞當成<b>黑箱</b>：</p>
+    <p class="note">“We don't need the force law to predict the limits of motion.”<br>不需要知道力的形式，也能預測運動的限制。（slide 85）</p>
+    <p>靠的是兩個守恆律：碰撞力是內力，所以<b>總動量守恆</b>；本節只談<b>彈性碰撞</b>（elastic collision），也就是<b>動能守恆</b>的碰撞。</p>
+    <p class="note"><span class="tag">補充</span>課本接著談非彈性碰撞、散射截面、拉塞福散射與火箭運動（§9.8–9.11），講義 Lecture 9 沒有收錄。</p>
+    <div class="src">講義 Lecture 9，slide 85</div>
+  </div>
+  <div class="fig">
+    <svg viewBox="0 0 460 230" role="img" aria-label="碰撞當成黑箱">
+      <circle cx="40" cy="80" r="13" fill="#d9542b"/><line x1="55" y1="84" x2="150" y2="108" stroke="#d9542b" stroke-width="2.2" marker-end="url(#mC1)"/>
+      <circle cx="40" cy="160" r="16" fill="#2d7dd2"/><line x1="58" y1="156" x2="150" y2="132" stroke="#2d7dd2" stroke-width="2.2" marker-end="url(#mC2)"/>
+      <rect x="160" y="70" width="140" height="100" rx="12" fill="#1f2430"/>
+      <text x="230" y="114" text-anchor="middle" font-size="15" fill="#fff" font-weight="700">F(r) = ?</text>
+      <text x="230" y="138" text-anchor="middle" font-size="12" fill="#c9cdd4">不知道力的細節</text>
+      <line x1="310" y1="104" x2="410" y2="54" stroke="#d9542b" stroke-width="2.2" marker-end="url(#mC1)"/><circle cx="424" cy="48" r="13" fill="#d9542b"/>
+      <line x1="310" y1="140" x2="404" y2="182" stroke="#2d7dd2" stroke-width="2.2" marker-end="url(#mC2)"/><circle cx="420" cy="190" r="16" fill="#2d7dd2"/>
+      <text x="230" y="214" text-anchor="middle" font-size="13" fill="#1f6f5c" font-weight="700">動量守恆＋動能守恆 → 限制出去的方向與速率</text>
+    </svg>
+  </div>
+</section>
+
+<section class="slide" id="s22" data-part="Part 5">
+  <span class="slide-no">22</span>
+  <div class="text">
+    <div class="kicker">Part 5 · §9.6</div>
+    <h2>兩個座標系</h2>
+    <ul>
+      <li><b>實驗室座標系</b>（laboratory system，LAB）：實際看到的樣子。靶 \(m_2\) 靜止，\(m_1\) 以 \(u_1\) 入射，碰後速度 \(v_1\)、散射角 \(\psi\)；靶的反衝角是 \(\zeta\)。</li>
+      <li><b>質心座標系</b>（center-of-mass system，CM）：跟著質心走，總動量為零，兩個粒子相向而來、碰撞、分開。這裡的量加撇號，散射角記為 \(\theta\)。</li>
+    </ul>
+    <p>兩邊的關係：</p>
+    <div class="eq">\[ V = \frac{m_1u_1}{m_1 + m_2}, \qquad \mathbf{v}_{\text{Lab}} = \mathbf{v}_{\text{cm}} + \mathbf{V}, \qquad v'_1 = u'_1, \quad v'_2 = u'_2 \]</div>
+    <p>在質心座標系中，彈性碰撞前後<b>速率不變</b>，只改變方向。</p>
+    <p class="note"><span class="tag">補充</span>理由：質心座標系中兩粒子動量大小相等、方向相反，\(m_1u'_1 = m_2u'_2\)，碰後也是 \(m_1v'_1 = m_2v'_2\)；總動能又守恆，兩個條件合起來只能是兩個速率都不變。</p>
+    <div class="src">講義 Lecture 9，slide 86–88</div>
+  </div>
+  <div class="fig">
+    <canvas id="cFr" width="420" height="320" aria-label="同一次碰撞在實驗室與質心座標系中的樣子"></canvas>
+    <div class="ctl"><span>座標系：</span><button class="on" data-fr="lab">實驗室</button><button data-fr="cm">質心</button></div>
+    <div class="ctl">
+      <label>m₁/m₂ <input type="range" id="frQ" min="-2" max="2" step="0.25" value="1"><output id="frQv"></output></label>
+      <label>θ <input type="range" id="frT" min="10" max="170" step="5" value="100"><output id="frTv"></output></label>
+    </div>
+    <div class="readout" id="frOut"></div>
+    <div class="cap">橘色是入射粒子 m₁、藍色是靶 m₂，⊕ 是質心；θ 由力的細節決定，這裡當成可調的參數</div>
+  </div>
+</section>
+
+<section class="slide" id="s23" data-part="Part 5">
+  <span class="slide-no">23</span>
+  <div class="text">
+    <div class="kicker">Part 5 · §9.6</div>
+    <h2>換算公式</h2>
+    <p>從入射粒子的速度三角形取垂直與水平分量：</p>
+    <div class="eq">\[ v_1\sin\psi = v'_1\sin\theta, \qquad v_1\cos\psi = v'_1\cos\theta + V \]</div>
+    <p>相除得到 \(\tan\psi\)，其中含有 \(V/v'_1\)。再由 \(u_1 = u'_1 + V\) 算出：</p>
+    <div class="eq">\[ v'_1 = \frac{m_2u_1}{m_1 + m_2}, \qquad \frac{V}{v'_1} = \frac{m_1}{m_2}, \qquad \tan\psi = \frac{\sin\theta}{\cos\theta + (m_1/m_2)} \]</div>
+    <p class="note"><span class="tag">補充</span>右圖的讀法：質心座標系中 \(v'_1\) 的大小固定、方向隨 \(\theta\) 轉，所以 \(\mathbf v'_1\) 的終點落在一個圓上；\(\mathbf V\) 把這個圓的圓心從原點往前推。實驗室速度 \(\mathbf v_1\) 就是從原點指到圓上的那一點。</p>
+    <div class="src">講義 Lecture 9，slide 89–91</div>
+  </div>
+  <div class="fig">
+    <canvas id="cTri" width="420" height="330" aria-label="速度三角形與散射角"></canvas>
+    <div class="ctl">
+      <label>θ <input type="range" id="triT" min="0" max="180" step="1" value="60"><output id="triTv"></output></label>
+      <label>m₁/m₂ <input type="range" id="triQ" min="-2" max="2" step="0.25" value="1"><output id="triQv"></output></label>
+    </div>
+    <div class="readout" id="triOut"></div>
+    <div class="cap">橘色：入射粒子 v₁ = v′₁ + V；藍色：靶 v₂ = v′₂ + V（Part 5 第 25 張）。速度以 u₁ 為單位</div>
+  </div>
+</section>
+
+<section class="slide" id="s24" data-part="Part 5">
+  <span class="slide-no">24</span>
+  <div class="text">
+    <div class="kicker">Part 5 · §9.6</div>
+    <h2>三種質量比</h2>
+    <p>依分母 \(\cos\theta + m_1/m_2\) 的正負，分三種情況：</p>
+    <ul>
+      <li><b>\(m_1 < m_2\)（輕撞重）</b>：分母可正、可零、可負，\(\psi\) 可以小於、等於或大於 90°，入射粒子可以反彈回來；\(\theta\) 與 \(\psi\) 一一對應。</li>
+      <li><b>\(m_1 > m_2\)（重撞輕）</b>：只能往前散射，入射粒子不會被彈回；有最大散射角。</li>
+      <li><b>\(m_1 = m_2\)（等質量）</b>：\(\tan\psi = \tan(\theta/2)\)，所以 \(\psi = \theta/2\)。</li>
+    </ul>
+    <div class="eq">\[ m_1 > m_2:\ \sin\psi_{max} = \frac{m_2}{m_1}; \qquad m_1 = m_2:\ \psi = \frac{\theta}{2} \]</div>
+    <p class="note"><span class="tag">補充</span>重撞輕時，一個小於 \(\psi_{max}\) 的 \(\psi\) 對應兩個不同的 \(\theta\)（碰後速率不同）。講義只說輕撞重是一一對應。</p>
+    <div class="src">講義 Lecture 9，slide 92–94</div>
+  </div>
+  <div class="fig">
+    <svg viewBox="0 0 460 280" role="img" aria-label="三種質量比的速度圖">
+      <g font-size="13" text-anchor="middle">
+        <text x="78" y="26" font-weight="700" fill="#1f2430">m₁ &lt; m₂</text><text x="230" y="26" font-weight="700" fill="#1f2430">m₁ = m₂</text><text x="382" y="26" font-weight="700" fill="#1f2430">m₁ &gt; m₂</text>
+      </g>
+      <g fill="none" stroke="#d9542b" stroke-width="1.4" stroke-dasharray="4 3">
+        <circle cx="98" cy="120" r="52"/><circle cx="235" cy="120" r="40"/><circle cx="392" cy="120" r="28"/>
+      </g>
+      <g stroke="#1f2430" stroke-width="2" marker-end="url(#mInk)">
+        <line x1="78" y1="120" x2="95" y2="120"/><line x1="195" y1="120" x2="232" y2="120"/><line x1="340" y1="120" x2="389" y2="120"/>
+      </g>
+      <g fill="#1f2430"><circle cx="78" cy="120" r="3.5"/><circle cx="195" cy="120" r="3.5"/><circle cx="340" cy="120" r="3.5"/></g>
+      <line x1="78" y1="120" x2="58" y2="87" stroke="#d9542b" stroke-width="2.4" marker-end="url(#mC1)"/>
+      <line x1="195" y1="120" x2="223" y2="83" stroke="#d9542b" stroke-width="2.4" marker-end="url(#mC1)"/>
+      <line x1="340" y1="120" x2="384" y2="94" stroke="#d9542b" stroke-width="2.4" marker-end="url(#mC1)"/>
+      <line x1="340" y1="120" x2="420" y2="69" stroke="#1f6f5c" stroke-width="1.3" stroke-dasharray="3 3"/>
+      <g font-size="12" fill="#5d6472" text-anchor="middle">
+        <text x="78" y="196">原點在圓內</text><text x="78" y="214">ψ 可到 180°</text><text x="78" y="232">（可以反彈）</text>
+        <text x="230" y="196">原點在圓上</text><text x="230" y="214">ψ = θ/2，最大 90°</text>
+        <text x="382" y="196">原點在圓外</text><text x="382" y="214">ψ 有最大值（綠虛線）</text><text x="382" y="232">sin ψ_max = m₂/m₁</text>
+      </g>
+      <text x="230" y="268" text-anchor="middle" font-size="12" fill="#5d6472">黑箭頭 V、虛線圓半徑 v′₁、橘箭頭 v₁；V/v′₁ = m₁/m₂</text>
+    </svg>
+  </div>
+</section>
+
+<section class="slide" id="s25" data-part="Part 5">
+  <span class="slide-no">25</span>
+  <div class="text">
+    <div class="kicker">Part 5 · §9.6</div>
+    <h2>反衝粒子</h2>
+    <p>對靶 \(m_2\) 做同樣的速度三角形。在質心座標系中 \(m_2\) 原本以 \(u'_2\) 運動、在實驗室中靜止，所以 \(V = u'_2 = v'_2\)：</p>
+    <div class="eq">\[ \tan\zeta = \frac{\sin\theta}{V/v'_2 - \cos\theta} = \frac{\sin\theta}{1 - \cos\theta} = \cot\frac{\theta}{2}, \qquad 2\zeta = \pi - \theta = \phi \]</div>
+    <p>反衝角只由 \(\theta\) 決定，<b>和質量比無關</b>。</p>
+    <p>等質量時 \(\theta = 2\psi\)，所以：</p>
+    <div class="eq">\[ m_1 = m_2:\ \zeta + \psi = \frac{\pi}{2} \]</div>
+    <p>兩個粒子碰後的方向互相垂直。</p>
+    <p class="note"><span class="tag">補充</span>撞球中母球偏離正中地撞上靜止的子球，兩球碰後的路線約成 90°（忽略旋轉與摩擦）。</p>
+    <div class="src">講義 Lecture 9，slide 95–97</div>
+  </div>
+  <div class="fig">
+    <svg viewBox="0 0 460 280" role="img" aria-label="等質量碰撞後兩粒子互相垂直">
+      <line x1="30" y1="140" x2="420" y2="140" stroke="#e2ded5" stroke-dasharray="4 4"/>
+      <circle cx="60" cy="140" r="13" fill="#d9542b" opacity=".45"/><line x1="75" y1="140" x2="185" y2="140" stroke="#d9542b" stroke-width="2.4" marker-end="url(#mC1)"/>
+      <text x="120" y="130" font-size="13" fill="#d9542b">u₁</text>
+      <circle cx="210" cy="140" r="13" fill="#2d7dd2" opacity=".45"/>
+      <line x1="210" y1="140" x2="332.9" y2="54" stroke="#d9542b" stroke-width="2.6" marker-end="url(#mC1)"/><circle cx="343.5" cy="46.5" r="13" fill="#d9542b"/>
+      <line x1="210" y1="140" x2="267.4" y2="221.9" stroke="#2d7dd2" stroke-width="2.6" marker-end="url(#mC2)"/><circle cx="274.2" cy="231.7" r="13" fill="#2d7dd2"/>
+      <path d="M262 140 A52 52 0 0 0 252.6 110.2" fill="none" stroke="#d9542b" stroke-width="1.6"/><text x="268" y="124" font-size="14" fill="#d9542b">ψ</text>
+      <path d="M262 140 A52 52 0 0 1 239.8 182.6" fill="none" stroke="#2d7dd2" stroke-width="1.6"/><text x="258" y="178" font-size="14" fill="#2d7dd2">ζ</text>
+      <path d="M219.8 133.1 L226.7 142.9 L216.9 149.8" fill="none" stroke="#1f2430" stroke-width="1.3"/>
+      <text x="358" y="62" font-size="13" fill="#d9542b">v₁</text><text x="292" y="236" font-size="13" fill="#2d7dd2">v₂</text>
+      <text x="230" y="270" text-anchor="middle" font-size="13" fill="#1f2430" font-weight="700">m₁ = m₂：ψ + ζ = 90°</text>
+    </svg>
+  </div>
+</section>
+
+<section class="slide" id="s26" data-part="Part 5">
+  <span class="slide-no">26</span>
+  <div class="text">
+    <div class="kicker">Part 5 · §9.6</div>
+    <h2>最大散射角</h2>
+    <p class="ex" style="margin-top:4px;border-top:0;padding-top:0">順帶：書中 Example 9.6 求重撞輕時的最大散射角，用的就是第 24 張的結果：</p>
+    <div class="eq">\[ \sin\psi_{max} = \frac{m_2}{m_1} \]</div>
+    <ul>
+      <li>\(m_1 \gg m_2\)：\(\psi_{max} \approx 0°\)，像大砲彈掠過一粒灰塵，幾乎不偏。</li>
+      <li>\(m_1 = m_2\)：\(\psi_{max} = 90°\)，撞上跟自己一樣重的人，可以被撞偏到側面，但不會被彈回來。</li>
+    </ul>
+    <p class="note"><span class="tag">補充</span>幾何意義：\(V/v'_1 = m_1/m_2\)。重撞輕時 \(V > v'_1\)，轉回實驗室時「被往前拖」的 \(\mathbf V\) 比 \(m_1\) 自己在質心座標系的速度大，所以 \(m_1\) 不可能往回走（第 23 張圖中原點在圓外）。</p>
+    <div class="src">講義 Lecture 9，slide 93、98–100</div>
+  </div>
+  <div class="fig">
+    <svg viewBox="0 0 460 280" role="img" aria-label="最大散射角隨質量比的變化">
+      <g stroke="#ece9e2" stroke-width="1">
+        <line x1="60" y1="30" x2="430" y2="30"/><line x1="60" y1="80" x2="430" y2="80"/><line x1="60" y1="130" x2="430" y2="130"/><line x1="60" y1="180" x2="430" y2="180"/>
+        <line x1="152.5" y1="30" x2="152.5" y2="230"/><line x1="245" y1="30" x2="245" y2="230"/><line x1="337.5" y1="30" x2="337.5" y2="230"/>
+      </g>
+      <rect x="60" y="30" width="370" height="200" fill="none" stroke="#5d6472" stroke-width="1.2"/>
+      <g font-size="12" fill="#5d6472" text-anchor="end"><text x="54" y="234">0°</text><text x="54" y="184">45°</text><text x="54" y="134">90°</text><text x="54" y="84">135°</text><text x="54" y="34">180°</text></g>
+      <g font-size="12" fill="#5d6472" text-anchor="middle"><text x="60" y="248">0</text><text x="152.5" y="248">0.5</text><text x="245" y="248">1</text><text x="337.5" y="248">1.5</text><text x="430" y="248">2</text></g>
+      <text x="245" y="270" text-anchor="middle" font-size="12.5" fill="#1f2430">m₂ / m₁</text>
+      <text x="16" y="130" font-size="12.5" fill="#1f2430" transform="rotate(-90 16 130)" text-anchor="middle">ψ 的最大值</text>
+      <path d="M60.0 230.0 L61.9 229.4 L63.7 228.7 L65.5 228.1 L67.4 227.5 L69.2 226.8 L71.1 226.2 L73.0 225.5 L74.8 224.9 L76.7 224.3 L78.5 223.6 L80.3 223.0 L82.2 222.3 L84.0 221.7 L85.9 221.1 L87.8 220.4 L89.6 219.8 L91.5 219.1 L93.3 218.5 L95.2 217.8 L97.0 217.2 L98.8 216.5 L100.7 215.9 L102.6 215.2 L104.4 214.6 L106.2 213.9 L108.1 213.3 L110.0 212.6 L111.8 211.9 L113.7 211.3 L115.5 210.6 L117.3 209.9 L119.2 209.3 L121.1 208.6 L122.9 207.9 L124.8 207.2 L126.6 206.6 L128.4 205.9 L130.3 205.2 L132.2 204.5 L134.0 203.8 L135.8 203.1 L137.7 202.4 L139.6 201.7 L141.4 201.0 L143.2 200.3 L145.1 199.6 L146.9 198.9 L148.8 198.1 L150.6 197.4 L152.5 196.7 L154.4 195.9 L156.2 195.2 L158.1 194.4 L159.9 193.7 L161.8 192.9 L163.6 192.2 L165.4 191.4 L167.3 190.6 L169.1 189.8 L171.0 189.0 L172.8 188.2 L174.7 187.4 L176.6 186.6 L178.4 185.8 L180.2 185.0 L182.1 184.1 L183.9 183.3 L185.8 182.4 L187.6 181.5 L189.5 180.6 L191.3 179.7 L193.2 178.8 L195.0 177.9 L196.9 177.0 L198.8 176.0 L200.6 175.0 L202.5 174.1 L204.3 173.0 L206.2 172.0 L208.0 171.0 L209.9 169.9 L211.7 168.8 L213.5 167.7 L215.4 166.5 L217.2 165.3 L219.1 164.1 L220.9 162.8 L222.8 161.5 L224.7 160.1 L226.5 158.7 L228.3 157.2 L230.2 155.6 L232.1 154.0 L233.9 152.2 L235.8 150.2 L237.6 148.1 L239.4 145.6 L241.3 142.8 L243.2 139.0 L245.0 130.0" fill="none" stroke="#d9542b" stroke-width="2.6"/>
+      <line x1="245" y1="30" x2="430" y2="30" stroke="#2d7dd2" stroke-width="2.6"/>
+      <line x1="245" y1="130" x2="245" y2="30" stroke="#9a9fa8" stroke-width="1.2" stroke-dasharray="3 3"/>
+      <circle cx="245" cy="130" r="4.5" fill="#d9542b"/>
+      <g font-size="12" fill="#1f2430">
+        <text x="70" y="216">大砲彈掠過灰塵 ≈ 0°</text>
+        <text x="252" y="148">等質量：90°</text>
+        <text x="258" y="50" fill="#2d7dd2">輕撞重：可以反彈，ψ 到 180°</text>
+        <text x="70" y="118" fill="#d9542b">重撞輕：sin ψ_max = m₂/m₁</text>
+      </g>
+    </svg>
+  </div>
+</section>
+
+<!-- ================= Part 6 ================= -->
+<div class="part">Part 6　§9.7 衝力與繩鏈</div>
+
+<section class="slide" id="s27" data-part="Part 6">
+  <span class="slide-no">27</span>
+  <div class="text">
+    <div class="kicker">Part 6 · §9.7</div>
+    <h2>衝力</h2>
+    <p class="note warn">這一段的分隔頁標題是「彈性碰撞的運動學」（Kinematics of Elastic Collisions），內容卻是衝力與兩題繩子題，和標題對不上。這裡照講義的分段。</p>
+    <p><b>衝力</b>（impulsive force）是作用時間 \(\Delta t\) 極短的力，例如鐵鎚敲釘子、兩顆撞球相撞。牛頓定律依然成立，但碰撞期間加速度變化太劇烈，所以改看動量的變化率：</p>
+    <div class="eq">\[ F = \frac{d}{dt}(mv) \]</div>
+    <p class="note">“Even in chaos, Newton's laws hold true”<br>即使在混亂的碰撞中，牛頓定律依然成立。（slide 102）</p>
+    <p class="note"><span class="tag">補充</span>課本的 §9.7 談的是彈性碰撞中動能怎麼分配，講義這一段沒有收這部分（依節名推測，沒有原書可以核對）。</p>
+    <div class="src">講義 Lecture 9，slide 101–102</div>
+  </div>
+  <div class="fig">
+    <svg viewBox="0 0 460 260" role="img" aria-label="衝力的力對時間示意圖">
+      <line x1="50" y1="210" x2="430" y2="210" stroke="#5d6472" stroke-width="1.4" marker-end="url(#mMut)"/>
+      <line x1="50" y1="210" x2="50" y2="30" stroke="#5d6472" stroke-width="1.4" marker-end="url(#mMut)"/>
+      <text x="420" y="232" font-size="13" fill="#1f2430">t</text><text x="30" y="40" font-size="13" fill="#1f2430">F</text>
+      <path d="M150 210 C200 210 205 50 225 50 C245 50 250 210 300 210 Z" fill="#f6d5c8" stroke="#d9542b" stroke-width="2"/>
+      <line x1="192" y1="222" x2="258" y2="222" stroke="#1f2430" stroke-width="1.2"/><line x1="192" y1="216" x2="192" y2="228" stroke="#1f2430"/><line x1="258" y1="216" x2="258" y2="228" stroke="#1f2430"/>
+      <text x="225" y="244" text-anchor="middle" font-size="13" fill="#1f2430">Δt 極短</text>
+      <text x="225" y="160" text-anchor="middle" font-size="13" fill="#d9542b" font-weight="700">面積 = Δp</text>
+      <text x="320" y="90" font-size="12.5" fill="#5d6472">力很大、時間很短：</text><text x="320" y="110" font-size="12.5" fill="#5d6472">改看動量變了多少</text>
+    </svg>
+    <div class="cap"><span class="tag">補充</span>示意圖（例如鐵鎚敲釘子）</div>
+  </div>
+</section>
+
+<section class="slide" id="s28" data-part="Part 6">
+  <span class="slide-no">28</span>
+  <div class="text">
+    <div class="kicker">Part 6 · §9.7</div>
+    <h2>落繩打桌面</h2>
+    <p>書中 Example 9.10：一條繩子掛在桌面正上方、下端剛好碰到桌面，從頂端放開。已經有長度 \(x\) 落到桌上時，桌面受的力分成兩部分：</p>
+    <ul>
+      <li>已經堆在桌上的繩子的重量 \(\rho xg\)；</li>
+      <li>正在撞上桌面的那一小段的衝擊力：用「每單位時間被桌面停下的動量」來算，得到 \(\rho v^2 = 2\rho xg\)。</li>
+    </ul>
+    <div class="eq">\[ F_g = \rho xg, \qquad F_{\text{impulse}} = \frac{dp}{dt} = \rho v^2 = 2\rho xg, \qquad F_{\text{total}} = 3\rho xg \]</div>
+    <p>總力是已落下部分靜重的 3 倍。</p>
+    <p class="note"><span class="tag">補充</span>上端還沒落下的部分是自由落下的，所以 \(v^2 = 2gx\)。把整條繩當系統，桌面的力就是外力。</p>
+    <div class="src">講義 Lecture 9，slide 103–107</div>
+  </div>
+  <div class="fig">
+    <canvas id="cRope" width="420" height="320" aria-label="落繩對桌面的兩部分力"></canvas>
+    <div class="ctl"><button id="ropeGo">放開</button><label>x / a <input type="range" id="ropeX" min="0" max="1" step="0.01" value="0.5"><output id="ropeXv"></output></label></div>
+    <div class="readout" id="ropeOut"></div>
+    <div class="cap">a 是繩長；力以整條繩的靜重 ρag（綠色虛線）為單位</div>
+  </div>
+</section>
+
+<section class="slide" id="s29" data-part="Part 6">
+  <span class="slide-no">29</span>
+  <div class="text">
+    <div class="kicker">Part 6 · §9.7</div>
+    <h2>繩鏈一家</h2>
+    <p>書中 Problem 9-20：長 \(2a\) 的均勻繩子掛在光滑的釘子上，輕輕一推後慢慢滑落，求繩子剛離開釘子時的速度。設 \(x\) 是繩子從平衡位置移動的距離（一邊長 \(a + x\)、另一邊 \(a - x\)，線密度 \(\lambda\)）。講義用兩種方法：</p>
+    <ul>
+      <li><b>能量</b>：只看質心下降多少，從 \(-a/2\) 降到 \(-a\)。</li>
+      <li><b>運動方程</b>：兩邊的重量差是淨力 \(2\lambda gx\)，得 \(\ddot x = (g/a)x\)，積分後在 \(x = a\) 得到同樣的結果。</li>
+    </ul>
+    <div class="eq">\[ -mg\frac{a}{2} = -mga + \frac12m\dot{x}^2 \ \Rightarrow\ \dot{x} = \sqrt{ga}; \qquad \ddot{x} = \frac{g}{a}x \ \Rightarrow\ \dot{x} = \sqrt{\frac{g}{a}}\,x \]</div>
+    <p>加上 Example 9.2（落鏈的張力）、Example 9.5（繞在空心圓柱上的繩子鬆開）、Example 9.10（落繩打桌面），這一講的例題有一半是繩子與鏈條。</p>
+    <p class="note"><span class="tag">補充</span>它們都是運動部分的質量會變的系統。共同的對策：取整條繩當系統，用質心運動定理或能量守恆，避開質量在變的子系統。這是歸納，講義沒有把它當成一個方法。</p>
+    <div class="src">講義 Lecture 9，slide 77–83、108–115</div>
+  </div>
+  <div class="fig">
+    <svg viewBox="0 0 460 320" role="img" aria-label="四題繩鏈題">
+      <line x1="230" y1="10" x2="230" y2="300" stroke="#e2ded5"/><line x1="10" y1="160" x2="450" y2="160" stroke="#e2ded5"/>
+      <!-- Ex 9.2 -->
+      <rect x="60" y="22" width="110" height="7" fill="#9a9fa8"/>
+      <path d="M95 29 L95 110 Q95 128 113 128 Q131 128 131 110 L131 70" fill="none" stroke="#5d6472" stroke-width="5" stroke-dasharray="5 3" stroke-linecap="round"/>
+      <line x1="146" y1="72" x2="146" y2="104" stroke="#d9542b" stroke-width="2" marker-end="url(#mC1)"/>
+      <text x="115" y="150" text-anchor="middle" font-size="12.5" fill="#1f2430">Ex. 9.2 落鏈的張力</text>
+      <!-- Ex 9.5 -->
+      <circle cx="320" cy="70" r="34" fill="#f3f0e9" stroke="#5d6472" stroke-width="1.6"/><circle cx="320" cy="70" r="3" fill="#5d6472"/>
+      <path d="M320 36 A34 34 0 0 1 354 70" fill="none" stroke="#b7791f" stroke-width="5"/>
+      <line x1="354" y1="70" x2="354" y2="122" stroke="#b7791f" stroke-width="5"/>
+      <path d="M280 92 A44 44 0 0 1 298 32" fill="none" stroke="#1f6f5c" stroke-width="1.8" marker-end="url(#mAcc)"/>
+      <text x="340" y="150" text-anchor="middle" font-size="12.5" fill="#1f2430">Ex. 9.5 繩子從圓柱上鬆開</text>
+      <!-- Ex 9.10 -->
+      <rect x="50" y="268" width="130" height="8" fill="#9a9fa8"/>
+      <line x1="115" y1="184" x2="115" y2="262" stroke="#b7791f" stroke-width="5"/>
+      <path d="M92 268 Q100 256 108 266 Q116 254 124 266 Q132 256 140 268 Z" fill="#b7791f"/>
+      <line x1="130" y1="200" x2="130" y2="236" stroke="#d9542b" stroke-width="2" marker-end="url(#mC1)"/>
+      <text x="115" y="298" text-anchor="middle" font-size="12.5" fill="#1f2430">Ex. 9.10 落繩打桌面：3ρxg</text>
+      <!-- Prob 9-20 -->
+      <circle cx="340" cy="190" r="6" fill="#1f2430"/>
+      <path d="M332 190 A8 8 0 0 1 348 190" fill="none" stroke="#b7791f" stroke-width="5"/>
+      <line x1="332" y1="190" x2="332" y2="232" stroke="#b7791f" stroke-width="5"/>
+      <line x1="348" y1="190" x2="348" y2="272" stroke="#b7791f" stroke-width="5"/>
+      <text x="326" y="222" font-size="12" fill="#5d6472" text-anchor="end">a − x</text><text x="358" y="252" font-size="12" fill="#5d6472">a + x</text>
+      <text x="340" y="298" text-anchor="middle" font-size="12.5" fill="#1f2430">Prob. 9-20 滑落：√(ga)</text>
+    </svg>
+    <div class="cap">四題都是運動部分的質量會變的系統</div>
+  </div>
+</section>
+
+<!-- ================= 結尾 ================= -->
+<div class="part">結尾</div>
+
+<section class="slide" id="s30" data-part="結尾">
+  <span class="slide-no">30</span>
+  <div class="text">
+    <div class="kicker">結尾</div>
+    <h2>一套拆法、三個量</h2>
+    <p>動量、角動量、動能都可以寫成「質心的部分＋繞質心的部分」，交叉項裡都出現 \(\sum m_\alpha\mathbf r'_\alpha\)，於是消失：</p>
+    <ul>
+      <li><b>動量</b>：繞質心的部分是零，總動量完全由質心決定。</li>
+      <li><b>角動量</b>：公轉加自轉。</li>
+      <li><b>動能</b>：質心動能加內部動能。</li>
+    </ul>
+    <p class="note"><span class="tag">補充</span>右邊的總表是整理，講義在 §9.3–9.5 各自推導。</p>
+    <div class="src">講義 Lecture 9，slide 30、49、68</div>
+  </div>
+  <div class="fig">
+    <table class="mini">
+      <tr><th></th><th>質心部分</th><th>繞質心部分</th></tr>
+      <tr><td>動量</td><td>\(M\dot{\mathbf R}\)</td><td>\(\sum m_\alpha\dot{\mathbf r}'_\alpha = 0\)</td></tr>
+      <tr><td>角動量</td><td>\(\mathbf R\times\mathbf P\)</td><td>\(\sum\mathbf r'_\alpha\times\mathbf p'_\alpha\)</td></tr>
+      <tr><td>動能</td><td>\(\frac12MV^2\)</td><td>\(\sum\frac12m_\alpha v'^2_\alpha\)</td></tr>
+    </table>
+    <div class="cap"><span class="tag">補充</span>三個分解並排（整理）</div>
+  </div>
+</section>
+
+<section class="slide" id="s31" data-part="結尾">
+  <span class="slide-no">31</span>
+  <div class="text">
+    <div class="kicker">結尾</div>
+    <h2>三件事帶走</h2>
+    <ol>
+      <li><b>內力在三個守恆律中待遇不同</b>：動量裡成對抵消；角動量裡要再加上「沿連線」才抵消；能量裡不抵消，要算進內部位能。</li>
+      <li><span class="tag">補充</span><b>質心座標系讓碰撞只剩一個角度</b>：總動量為零加上動能守恆，彈性碰撞在質心座標系只是轉過 \(\theta\)，其餘都是速度三角形的幾何。</li>
+      <li><span class="tag">補充</span><b>繩鏈問題取整條當系統</b>：質量在變的那一段不好處理；整條繩的質量固定，質心運動定理和能量守恆都能直接用。</li>
+    </ol>
+    <div class="src">參考：Yu-Chen Tung，Classical Mechanics 講義，Lecture 9 Dynamics of a System of Particles（slide 1–115）；課本 S. T. Thornton &amp; J. B. Marion, <i>Classical Dynamics of Particles and Systems</i>, 5th ed., Ch. 9</div>
+  </div>
+  <div class="fig">
+    <svg viewBox="0 0 460 260" role="img" aria-label="Lecture 9 的推理鏈">
+      <g font-size="13" fill="#1f2430" text-anchor="middle">
+        <rect x="150" y="14" width="160" height="40" rx="8" fill="#e6efe9" stroke="#1f6f5c"/><text x="230" y="39" font-weight="700">質心：Σ m r′ = 0</text>
+        <line x1="230" y1="54" x2="230" y2="78" stroke="#5d6472" stroke-width="1.4" marker-end="url(#mMut)"/>
+        <rect x="40" y="82" width="380" height="40" rx="8" fill="#fff" stroke="#5d6472"/><text x="230" y="107">P、L、T 都拆成「質心＋繞質心」</text>
+        <line x1="150" y1="122" x2="110" y2="150" stroke="#5d6472" stroke-width="1.4" marker-end="url(#mMut)"/>
+        <line x1="310" y1="122" x2="350" y2="150" stroke="#5d6472" stroke-width="1.4" marker-end="url(#mMut)"/>
+        <rect x="20" y="154" width="190" height="50" rx="8" fill="#f3f0e9"/><text x="115" y="176" font-weight="700">彈性碰撞</text><text x="115" y="195" font-size="12" fill="#5d6472">質心座標系：只剩 θ</text>
+        <rect x="250" y="154" width="190" height="50" rx="8" fill="#f3f0e9"/><text x="345" y="176" font-weight="700">繩鏈題</text><text x="345" y="195" font-size="12" fill="#5d6472">整條繩當系統</text>
+        <text x="230" y="240" font-size="12.5" fill="#6b5bb5">內力：動量抵消・角動量加條件・能量不抵消</text>
+      </g>
+    </svg>
+  </div>
+</section>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <marker id="mInk" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#1f2430"/></marker>
+    <marker id="mMut" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#5d6472" stroke-width="1.6"/></marker>
+    <marker id="mAcc" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#1f6f5c"/></marker>
+    <marker id="mAdd" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#6b5bb5"/></marker>
+    <marker id="mC1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#d9542b"/></marker>
+    <marker id="mC2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#2d7dd2"/></marker>
+    <marker id="mC3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#b7791f"/></marker>
+  </defs>
+</svg>
+
+<footer>本頁為學習筆記，內容以改寫方式整理，出處為 Yu-Chen Tung 古典力學講義 Lecture 9 的投影片編號。互動圖依講義的公式即時計算。　<a href="../index.html">回學期首頁</a></footer>
+</div>
+
+<script>
+(function () {
+  const $ = id => document.getElementById(id);
+  const FONT = '13px "Noto Sans TC", sans-serif';
+  const INK = '#1f2430', MUT = '#5d6472', ACC = '#1f6f5c', ADD = '#6b5bb5', C1 = '#d9542b', C2 = '#2d7dd2', C3 = '#b7791f';
+  const deg = r => r * 180 / Math.PI;
+
+  // ---------- 目錄 ----------
+  (function toc() {
+    const t = $('toc'); let part = '';
+    document.querySelectorAll('.slide').forEach(s => {
+      if (s.dataset.part !== part) { part = s.dataset.part; const b = document.createElement('b'); b.textContent = part; t.appendChild(b); }
+      const a = document.createElement('a'); a.href = '#' + s.id;
+      a.textContent = s.querySelector('.slide-no').textContent + '. ' + s.querySelector('h2').textContent; t.appendChild(a);
+    });
+  })();
+
+  window.addEventListener('load', () => {
+    if (window.renderMathInElement) renderMathInElement(document.body, {
+      delimiters: [{ left: '\\[', right: '\\]', display: true }, { left: '\\(', right: '\\)', display: false }], throwOnError: false
+    });
+  });
+
+  // 按鈕群組：同一組 data 屬性互斥
+  function seg(attr, cb) {
+    const btns = document.querySelectorAll('[data-' + attr + ']');
+    btns.forEach(b => b.addEventListener('click', () => { btns.forEach(x => x.classList.toggle('on', x === b)); cb(b.dataset[attr]); }));
+  }
+  function arrow(ctx, x0, y0, x1, y1, color, w, head) {
+    const dx = x1 - x0, dy = y1 - y0, L = Math.hypot(dx, dy); if (L < 0.5) return;
+    const h = Math.min(head || 9, L * 0.5), ux = dx / L, uy = dy / L;
+    ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = w || 2;
+    ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1 - ux * h * 0.7, y1 - uy * h * 0.7); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x1 - ux * h - uy * h * 0.45, y1 - uy * h + ux * h * 0.45); ctx.lineTo(x1 - ux * h + uy * h * 0.45, y1 - uy * h - ux * h * 0.45); ctx.closePath(); ctx.fill();
+  }
+  function label(ctx, text, x, y, color, align) {
+    ctx.font = FONT; ctx.textAlign = align || 'left'; const w = ctx.measureText(text).width, x0 = align === 'center' ? x - w / 2 : (align === 'right' ? x - w : x);
+    ctx.fillStyle = 'rgba(255,255,255,.85)'; ctx.fillRect(x0 - 3, y - 13, w + 6, 18); ctx.fillStyle = color || INK; ctx.fillText(text, x, y);
+  }
+  function ring(ctx, x, y) { ctx.strokeStyle = C3; ctx.lineWidth = 2.5; ctx.setLineDash([4, 3]); ctx.beginPath(); ctx.arc(x, y, 18, 0, 7); ctx.stroke(); ctx.setLineDash([]); }
+  function dot(ctx, x, y, r, color) { ctx.fillStyle = color; ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill(); }
+  function cmMark(ctx, x, y) {
+    ctx.fillStyle = '#fff'; ctx.strokeStyle = INK; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(x, y, 7, 0, 7); ctx.fill(); ctx.stroke();
+    ctx.lineWidth = 1.6; ctx.beginPath(); ctx.moveTo(x - 7, y); ctx.lineTo(x + 7, y); ctx.moveTo(x, y - 7); ctx.lineTo(x, y + 7); ctx.stroke();
+  }
+  function path(ctx, pts, color, w, dash) {
+    if (pts.length < 2) return;
+    ctx.strokeStyle = color; ctx.lineWidth = w || 1.5; ctx.setLineDash(dash || []);
+    ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]); for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i][0], pts[i][1]); ctx.stroke(); ctx.setLineDash([]);
+  }
+  function clear(ctx, W, H) { ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, W, H); }
+  // 動畫迴圈：step(dt) 回傳 false 就停
+  function loop(step) {
+    let id = null, last = null;
+    const f = ts => { const dt = last === null ? 0 : Math.min(0.2, (ts - last) / 1000); last = ts; if (step(dt) === false) { id = null; last = null; } else id = requestAnimationFrame(f); };
+    return { start() { if (id === null) { last = null; id = requestAnimationFrame(f); } }, stop() { if (id !== null) cancelAnimationFrame(id); id = null; last = null; } };
+  }
+  // 只在畫面上看得到時播放
+  function whenVisible(el, on, off) {
+    if (!('IntersectionObserver' in window)) { on(); return; }
+    new IntersectionObserver(es => es.forEach(e => (e.isIntersecting ? on : off)())).observe(el);
+  }
+  // 拖動（滑鼠）與點選後放置（觸控），座標用 canvas 像素
+  function picker(cv, getPts, redraw) {
+    let drag = -1, sel = -1, ptype = 'mouse';
+    const pos = e => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) * cv.width / r.width, (e.clientY - r.top) * cv.height / r.height]; };
+    const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+    const hit = (x, y) => { let b = -1, bd = 30 * 30; getPts().forEach((p, i) => { const d = (p.x - x) ** 2 + (p.y - y) ** 2; if (d < bd) { bd = d; b = i; } }); return b; };
+    const put = (p, x, y) => { p.x = clamp(x, 16, cv.width - 16); p.y = clamp(y, 16, cv.height - 16); };
+    cv.style.touchAction = 'manipulation'; cv.style.cursor = 'grab';
+    cv.addEventListener('pointerdown', e => { ptype = e.pointerType; if (ptype !== 'mouse') return; const [x, y] = pos(e); drag = hit(x, y); if (drag >= 0) { cv.setPointerCapture(e.pointerId); cv.style.cursor = 'grabbing'; e.preventDefault(); } });
+    cv.addEventListener('pointermove', e => { if (drag < 0) return; const [x, y] = pos(e); put(getPts()[drag], x, y); redraw(); });
+    cv.addEventListener('pointerup', () => { drag = -1; cv.style.cursor = 'grab'; });
+    cv.addEventListener('click', e => { if (ptype === 'mouse') return; const [x, y] = pos(e); const h = hit(x, y);
+      if (h >= 0) sel = (sel === h ? -1 : h); else if (sel >= 0) { put(getPts()[sel], x, y); sel = -1; }
+      getPts().forEach((p, i) => { p.sel = i === sel; }); redraw(); });
+  }
+  // 質量比滑桿：log₂ 值 → 文字
+  const ratioText = q => (q >= 1 ? q.toFixed(q % 1 ? 2 : 0) : '1/' + (1 / q).toFixed((1 / q) % 1 ? 2 : 0));
+
+  // ---------- #5 質心的位置 ----------
+  (function () {
+    const cv = $('cCM'), ctx = cv.getContext('2d'), W = cv.width, H = cv.height, G = 30;
+    const pts = [{ x: 80, y: 240, c: C1, n: '₁' }, { x: 330, y: 260, c: C2, n: '₂' }, { x: 230, y: 70, c: C3, n: '₃' }];
+    let showR = false;
+    function draw() {
+      pts.forEach((p, i) => { p.m = +$('cmM' + (i + 1)).value; $('cmM' + (i + 1) + 'v').textContent = p.m.toFixed(1); });
+      const M = pts.reduce((s, p) => s + p.m, 0);
+      const X = pts.reduce((s, p) => s + p.m * p.x, 0) / M, Y = pts.reduce((s, p) => s + p.m * p.y, 0) / M;
+      clear(ctx, W, H);
+      ctx.strokeStyle = '#f0ede6'; ctx.lineWidth = 1;
+      for (let x = G; x < W; x += G) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+      for (let y = G; y < H; y += G) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+      const rad = p => 6 + 4.5 * Math.sqrt(p.m);
+      pts.forEach(p => {
+        if (showR) { const L = Math.hypot(p.x - X, p.y - Y), k = L > 1 ? (L - rad(p) - 2) / L : 0; arrow(ctx, X, Y, X + (p.x - X) * k, Y + (p.y - Y) * k, ACC, 2.2); }
+        else path(ctx, [[X, Y], [p.x, p.y]], '#c9c4b8', 1.2, [4, 4]);
+      });
+      pts.forEach(p => { dot(ctx, p.x, p.y, rad(p), p.c); if (p.sel) ring(ctx, p.x, p.y); label(ctx, 'm' + p.n, p.x + rad(p) + 4, p.y - 6, p.c); });
+      if (showR) pts.forEach(p => label(ctx, 'r′' + p.n, (X + p.x) / 2 + 6, (Y + p.y) / 2 - 4, ACC));
+      cmMark(ctx, X, Y); label(ctx, '質心 R', X + 11, Y + 20);
+      const sx = pts.reduce((s, p) => s + p.m * (p.x - X), 0) / G, sy = pts.reduce((s, p) => s + p.m * (Y - p.y), 0) / G;
+      const f = v => (Math.abs(v) < 0.005 ? 0 : v).toFixed(2);
+      $('cmOut').innerHTML = 'M = ' + M.toFixed(1) + '　｜　Σ m<sub>α</sub> r′<sub>α</sub> = (' + f(sx) + ', ' + f(sy) + ')　<span style="color:#5d6472">（以格為長度單位）</span>';
+    }
+    picker(cv, () => pts, draw);
+    ['cmM1', 'cmM2', 'cmM3'].forEach(id => $(id).addEventListener('input', draw));
+    seg('cmr', v => { showR = v === 'on'; draw(); });
+    draw();
+  })();
+
+  // ---------- #9 拋出的彈簧質點串 ----------
+  (function () {
+    const cv = $('cThrow'), ctx = cv.getContext('2d'), W = cv.width, H = cv.height, S = 50, X0 = 18, Y0 = H - 22;
+    const px = x => X0 + x * S, py = y => Y0 - y * S;
+    const ms = [1, 2.2, 1.4, 0.8], cols = [C1, C2, C3, ADD];
+    const g = 9.8, k = 160, L0 = 0.42, R0 = [1.0, 0.9], V0 = [4.0, 6.6], T_END = 2 * V0[1] / g, SLOW = 0.4;
+    const pairs = [[0, 1, L0], [1, 2, L0], [2, 3, L0], [0, 2, 1.6 * L0], [1, 3, 1.6 * L0]];
+    let amp = 0.45, b, t, trails, cmTrail, done;
+    const M = ms.reduce((a, m) => a + m, 0);
+    const parab = t => [R0[0] + V0[0] * t, R0[1] + V0[1] * t - g * t * t / 2];
+    function cm() { let x = 0, y = 0; b.forEach(p => { x += p.m * p.x; y += p.m * p.y; }); return [x / M, y / M]; }
+    function reset() {
+      b = ms.map((m, i) => ({ m, x: i * L0 * 0.95, y: (i % 2 ? 0.14 : -0.06) }));
+      let c = cm(); b.forEach(p => { p.x += R0[0] - c[0]; p.y += R0[1] - c[1]; });
+      const w = amp * (Math.random() < 0.5 ? -1 : 1) * (5 + 4 * Math.random());
+      b.forEach(p => { const rx = p.x - R0[0], ry = p.y - R0[1];
+        p.vx = amp * (Math.random() * 2 - 1) * 3 - w * ry; p.vy = amp * (Math.random() * 2 - 1) * 3 + w * rx; });
+      let mx = 0, my = 0; b.forEach(p => { mx += p.m * p.vx; my += p.m * p.vy; }); mx /= M; my /= M;
+      b.forEach(p => { p.vx += V0[0] - mx; p.vy += V0[1] - my; });
+      acc(); t = 0; done = false; trails = b.map(p => [[px(p.x), py(p.y)]]); cmTrail = [[px(R0[0]), py(R0[1])]];
+    }
+    // 每顆珠子的加速度：彈簧力（成對、沿連線、大小相等方向相反）＋重力
+    function acc() {
+      b.forEach(p => { p.ax = 0; p.ay = -g; });
+      pairs.forEach(([i, j, r0]) => { const dx = b[j].x - b[i].x, dy = b[j].y - b[i].y, L = Math.hypot(dx, dy), F = k * (L - r0) / L;
+        b[i].ax += F * dx / b[i].m; b[i].ay += F * dy / b[i].m; b[j].ax -= F * dx / b[j].m; b[j].ay -= F * dy / b[j].m; });
+    }
+    function advance(dt) {
+      const n = Math.max(1, Math.ceil(dt / 0.0004)), h = Math.min(dt / n, T_END - t);
+      for (let s = 0; s < n && t < T_END; s++) {
+        b.forEach(p => { p.x += h * p.vx + h * h * p.ax / 2; p.y += h * p.vy + h * h * p.ay / 2; p.ox = p.ax; p.oy = p.ay; });
+        acc();
+        b.forEach(p => { p.vx += h * (p.ox + p.ax) / 2; p.vy += h * (p.oy + p.ay) / 2; });
+        t += h;
+      }
+      b.forEach((p, i) => trails[i].push([px(p.x), py(p.y)]));
+      const c = cm(); cmTrail.push([px(c[0]), py(c[1])]);
+      if (t >= T_END) done = true;
+    }
+    function draw() {
+      clear(ctx, W, H);
+      ctx.strokeStyle = '#c9c4b8'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(0, py(0)); ctx.lineTo(W, py(0)); ctx.stroke();
+      const pp = []; for (let s = 0; s <= 60; s++) { const q = parab(T_END * s / 60); pp.push([px(q[0]), py(q[1])]); }
+      ctx.globalAlpha = 0.28; path(ctx, pp, ACC, 8); ctx.globalAlpha = 1;
+      trails.forEach((tr, i) => { ctx.globalAlpha = 0.45; path(ctx, tr, cols[i], 1.2); ctx.globalAlpha = 1; });
+      path(ctx, cmTrail, INK, 2.4);
+      ctx.strokeStyle = '#9a9fa8'; ctx.lineWidth = 1.6;
+      pairs.slice(0, 3).forEach(([i, j]) => { ctx.beginPath(); ctx.moveTo(px(b[i].x), py(b[i].y)); ctx.lineTo(px(b[j].x), py(b[j].y)); ctx.stroke(); });
+      b.forEach((p, i) => dot(ctx, px(p.x), py(p.y), 5 + 3.2 * Math.sqrt(p.m), cols[i]));
+      const c = cm(), q = parab(Math.min(t, T_END)); cmMark(ctx, px(c[0]), py(c[1]));
+      const dev = Math.hypot(c[0] - q[0], c[1] - q[1]) * 1000;
+      $('thrOut').textContent = 't = ' + t.toFixed(2) + ' s　｜　質心離拋物線 ' + (dev < 0.0005 ? '0.000' : dev.toFixed(3)) + ' mm' + (done ? '　（落回出發高度）' : '');
+    }
+    const anim = loop(dt => { advance(dt * SLOW); draw(); return !done; });
+    $('thrGo').addEventListener('click', () => { anim.stop(); reset(); draw(); anim.start(); $('thrGo').textContent = '再拋一次'; });
+    seg('thr', v => { amp = v === 'large' ? 1 : 0.45; anim.stop(); reset(); draw(); });
+    reset(); draw();
+  })();
+
+  // ---------- #15 甩繩放手 ----------
+  (function () {
+    const cv = $('cSpin'), ctx = cv.getContext('2d'), W = cv.width, H = cv.height, S = 50, X0 = 18, Y0 = H - 22;
+    const px = x => X0 + x * S, py = y => Y0 - y * S;
+    const g = 9.8, a = 1.1, w = 7, R0 = [1.2, 1.1], V0 = [3.9, 6.4], T_END = 2 * V0[1] / g, SLOW = 0.35;
+    let t = 0;
+    const q = () => +$('spQ').value;
+    function state(t) {
+      const m1 = 1, m2 = q(), d1 = m2 / (m1 + m2) * a, d2 = m1 / (m1 + m2) * a, ph = 0.5 + w * t, c = Math.cos(ph), s = Math.sin(ph);
+      const R = [R0[0] + V0[0] * t, R0[1] + V0[1] * t - g * t * t / 2];
+      return { R, p1: [R[0] + d1 * c, R[1] + d1 * s], p2: [R[0] - d2 * c, R[1] - d2 * s], m1, m2, d1, d2 };
+    }
+    function draw() {
+      const Q = q(); $('spQv').textContent = Q.toFixed(1);
+      clear(ctx, W, H);
+      ctx.strokeStyle = '#c9c4b8'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(0, py(0)); ctx.lineTo(W, py(0)); ctx.stroke();
+      const pp = [], a1 = [], a2 = [], ac = [];
+      for (let s = 0; s <= 80; s++) { const z = state(T_END * s / 80).R; pp.push([px(z[0]), py(z[1])]); }
+      for (let u = 0; u <= t + 1e-9; u += 0.004) { const z = state(u); a1.push([px(z.p1[0]), py(z.p1[1])]); a2.push([px(z.p2[0]), py(z.p2[1])]); ac.push([px(z.R[0]), py(z.R[1])]); }
+      ctx.globalAlpha = 0.28; path(ctx, pp, ACC, 8); ctx.globalAlpha = 1;
+      ctx.globalAlpha = 0.5; path(ctx, a1, C1, 1.3); path(ctx, a2, C2, 1.3); ctx.globalAlpha = 1;
+      path(ctx, ac, INK, 2.4);
+      const z = state(t);
+      ctx.strokeStyle = MUT; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.moveTo(px(z.p1[0]), py(z.p1[1])); ctx.lineTo(px(z.p2[0]), py(z.p2[1])); ctx.stroke();
+      dot(ctx, px(z.p1[0]), py(z.p1[1]), 8, C1); dot(ctx, px(z.p2[0]), py(z.p2[1]), 5 + 5 * Math.sqrt(Q), C2);
+      cmMark(ctx, px(z.R[0]), py(z.R[1]));
+      label(ctx, 'm₁', px(z.p1[0]) + 10, py(z.p1[1]) - 8, C1); label(ctx, 'm₂', px(z.p2[0]) + 14, py(z.p2[1]) + 18, C2);
+      const T = Q / (1 + Q);
+      $('spOut').innerHTML = 'm₁ 離質心 ' + (z.d1 / a).toFixed(2) + ' a，m₂ 離質心 ' + (z.d2 / a).toFixed(2) + ' a　｜　T = m₁m₂aω²/(m₁+m₂) = ' + T.toFixed(2) + ' m₁aω²';
+    }
+    const anim = loop(dt => { t = Math.min(T_END, t + dt * SLOW); draw(); return t < T_END; });
+    $('spGo').addEventListener('click', () => { anim.stop(); t = 0; anim.start(); $('spGo').textContent = '再放一次'; });
+    $('spQ').addEventListener('input', () => { anim.stop(); t = 0; draw(); });
+    draw();
+  })();
+
+  // ---------- #22 實驗室與質心座標系 ----------
+  (function () {
+    const cv = $('cFr'), ctx = cv.getContext('2d'), W = cv.width, H = cv.height, S = 70, OX = W / 2, OY = H / 2 + 12, TT = 2.2, SPEED = 0.75;
+    let frame = 'lab', t = -TT, hold = 0;
+    function P() {
+      const q = Math.pow(2, +$('frQ').value), th = +$('frT').value * Math.PI / 180;
+      $('frQv').textContent = ratioText(q); $('frTv').textContent = $('frT').value + '°';
+      const m1 = q, m2 = 1, V = m1 / (m1 + m2);
+      return { q, th, m1, m2, V, u1p: 1 - V, u2p: V };
+    }
+    function vel(p, after) {
+      const sh = frame === 'lab' ? p.V : 0, c = Math.cos(p.th), s = Math.sin(p.th);
+      const v1 = after ? [p.u1p * c, p.u1p * s] : [p.u1p, 0], v2 = after ? [-p.u2p * c, -p.u2p * s] : [-p.u2p, 0];
+      return { v1: [v1[0] + sh, v1[1]], v2: [v2[0] + sh, v2[1]], cm: [sh, 0] };
+    }
+    const at = (p, t) => { const v = vel(p, t > 0); return { r1: [v.v1[0] * t, v.v1[1] * t], r2: [v.v2[0] * t, v.v2[1] * t], cm: [v.cm[0] * t, 0], v }; };
+    const X = x => OX + x * S, Y = y => OY - y * S;
+    function seg2(p, which, t0, t1, color, w, dash) { const a = at(p, t0)[which], b = at(p, t1)[which]; path(ctx, [[X(a[0]), Y(a[1])], [X(b[0]), Y(b[1])]], color, w, dash); }
+    function draw() {
+      const p = P(); clear(ctx, W, H);
+      ctx.strokeStyle = '#ece9e2'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(0, OY); ctx.lineTo(W, OY); ctx.stroke();
+      ['r1', 'r2'].forEach((k, i) => { const col = i ? C2 : C1;
+        seg2(p, k, -TT, -1e-6, col, 1, [3, 4]); seg2(p, k, 1e-6, TT, col, 1, [3, 4]);
+        seg2(p, k, -TT, Math.min(t, -1e-6), col, 2); if (t > 0) seg2(p, k, 1e-6, t, col, 2); });
+      seg2(p, 'cm', -TT, t, INK, 1.4, [2, 3]);
+      const s = at(p, t), r1 = Math.min(16, 7 + 6 * Math.cbrt(p.m1)), r2 = Math.min(16, 7 + 6 * Math.cbrt(p.m2));
+      if (Math.abs(t) < 0.12) { ctx.strokeStyle = C3; ctx.lineWidth = 2; for (let k = 0; k < 8; k++) { const a = k * Math.PI / 4; ctx.beginPath(); ctx.moveTo(X(0) + 10 * Math.cos(a), Y(0) + 10 * Math.sin(a)); ctx.lineTo(X(0) + 22 * Math.cos(a), Y(0) + 22 * Math.sin(a)); ctx.stroke(); } }
+      dot(ctx, X(s.r2[0]), Y(s.r2[1]), r2, C2); dot(ctx, X(s.r1[0]), Y(s.r1[1]), r1, C1);
+      cmMark(ctx, X(s.cm[0]), Y(s.cm[1]));
+      const A = 40;
+      [[s.r1, s.v.v1, C1], [s.r2, s.v.v2, C2]].forEach(([r, v, col]) => { if (Math.hypot(v[0], v[1]) > 0.02) arrow(ctx, X(r[0]), Y(r[1]), X(r[0]) + v[0] * A, Y(r[1]) - v[1] * A, col, 2.2, 8); });
+      const lab = frame === 'lab';
+      label(ctx, lab ? '實驗室座標系：靶原本靜止' : '質心座標系：質心不動', 12, 22, INK);
+      if (t > 0.4) {
+        const v1 = s.v.v1, v2 = s.v.v2;
+        if (lab) { label(ctx, 'ψ = ' + deg(Math.atan2(v1[1], v1[0])).toFixed(1) + '°', X(s.r1[0]) + 14, Y(s.r1[1]) - 10, C1);
+          if (Math.hypot(v2[0], v2[1]) > 0.02) label(ctx, 'ζ = ' + deg(Math.atan2(-v2[1], v2[0])).toFixed(1) + '°', X(s.r2[0]) + 14, Y(s.r2[1]) + 20, C2); }
+        else label(ctx, 'θ = ' + deg(p.th).toFixed(0) + '°', X(s.r1[0]) + 14, Y(s.r1[1]) - 10, C1);
+      }
+      $('frOut').innerHTML = lab
+        ? 'V = m₁u₁/(m₁+m₂) = ' + p.V.toFixed(2) + ' u₁：質心往右等速走；碰後 ψ = ' + deg(Math.atan2(p.u1p * Math.sin(p.th), p.u1p * Math.cos(p.th) + p.V)).toFixed(1) + '°、ζ = ' + ((180 - +$('frT').value) / 2).toFixed(1) + '°'
+        : 'u′₁ = ' + p.u1p.toFixed(2) + ' u₁、u′₂ = ' + p.u2p.toFixed(2) + ' u₁：碰後速率不變，兩者一起轉過 θ = ' + $('frT').value + '°';
+    }
+    const anim = loop(dt => { if (hold > 0) { hold -= dt; if (hold <= 0) t = -TT; } else { t += dt * SPEED; if (t >= TT) { t = TT; hold = 0.8; } } draw(); });
+    seg('fr', v => { frame = v; t = -TT; hold = 0; draw(); });
+    ['frQ', 'frT'].forEach(id => $(id).addEventListener('input', () => { t = -TT; hold = 0; draw(); }));
+    draw(); whenVisible(cv, () => anim.start(), () => anim.stop());
+  })();
+
+  // ---------- #23 速度三角形與散射角 ----------
+  (function () {
+    const cv = $('cTri'), ctx = cv.getContext('2d'), W = cv.width, H = cv.height, S = 150, OX = 150, OY = 175;
+    function arc(cx, cy, r, a0, a1, color) { ctx.strokeStyle = color; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.arc(cx, cy, r, -a0, -a1, a1 > a0); ctx.stroke(); }
+    function draw() {
+      const thD = +$('triT').value, th = thD * Math.PI / 180, q = Math.pow(2, +$('triQ').value);
+      $('triTv').textContent = thD + '°'; $('triQv').textContent = ratioText(q);
+      const V = q / (1 + q), v1p = 1 / (1 + q);
+      const C = [OX + V * S, OY], P1 = [C[0] + v1p * S * Math.cos(th), OY - v1p * S * Math.sin(th)], P2 = [C[0] - V * S * Math.cos(th), OY + V * S * Math.sin(th)];
+      clear(ctx, W, H);
+      ctx.strokeStyle = '#ece9e2'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(10, OY); ctx.lineTo(W - 10, OY); ctx.stroke();
+      ctx.setLineDash([4, 4]); ctx.lineWidth = 1.2;
+      ctx.strokeStyle = 'rgba(217,84,43,.55)'; ctx.beginPath(); ctx.arc(C[0], C[1], v1p * S, 0, 7); ctx.stroke();
+      ctx.strokeStyle = 'rgba(45,125,210,.45)'; ctx.beginPath(); ctx.arc(C[0], C[1], V * S, 0, 7); ctx.stroke(); ctx.setLineDash([]);
+      const psi = Math.atan2(v1p * Math.sin(th), v1p * Math.cos(th) + V);
+      let txt = '';
+      if (q > 1) { const pm = Math.asin(1 / q), L = Math.sqrt(V * V - v1p * v1p) * S + 40;
+        path(ctx, [[OX, OY], [OX + L * Math.cos(pm), OY - L * Math.sin(pm)]], ACC, 1.4, [5, 4]);
+        label(ctx, 'ψ_max = ' + deg(pm).toFixed(1) + '°', OX + L * Math.cos(pm) - 4, OY - L * Math.sin(pm) - 6, ACC, 'right');
+        txt = '　｜　m₁ > m₂：sin ψ_max = m₂/m₁ → ψ_max = ' + deg(pm).toFixed(1) + '°'; }
+      arrow(ctx, OX, OY, C[0], C[1], INK, 2.6);
+      arrow(ctx, C[0], C[1], P1[0], P1[1], 'rgba(217,84,43,.6)', 2); arrow(ctx, OX, OY, P1[0], P1[1], C1, 3, 11);
+      if (thD > 0) { arrow(ctx, C[0], C[1], P2[0], P2[1], 'rgba(45,125,210,.55)', 2); arrow(ctx, OX, OY, P2[0], P2[1], C2, 3, 11); }
+      arc(C[0], C[1], 24, 0, th, MUT); arc(OX, OY, 40, 0, psi, C1);
+      const zeta = (Math.PI - th) / 2; if (thD > 0) arc(OX, OY, 52, 0, -zeta, C2);
+      dot(ctx, OX, OY, 4, INK);
+      label(ctx, 'V', (OX + C[0]) / 2 - 4, OY + 20, INK); label(ctx, 'θ', C[0] + 26, OY - 8, MUT);
+      label(ctx, 'v₁', P1[0] + 8, P1[1] - 6, C1); label(ctx, 'v′₁', (C[0] + P1[0]) / 2 + 8, (C[1] + P1[1]) / 2, '#b04a26');
+      if (thD > 0) label(ctx, 'v₂', P2[0] + 8, P2[1] + 16, C2);
+      $('triOut').innerHTML = 'ψ = ' + deg(psi).toFixed(1) + '°（tan ψ = sin θ/(cos θ + m₁/m₂)）　｜　ζ = ' + (thD > 0 ? ((180 - thD) / 2).toFixed(1) + '° = (180° − θ)/2' : '—（θ = 0：沒有碰到）') + txt;
+    }
+    ['triT', 'triQ'].forEach(id => $(id).addEventListener('input', draw));
+    draw();
+  })();
+
+  // ---------- #28 落繩對桌面的力 ----------
+  (function () {
+    const cv = $('cRope'), ctx = cv.getContext('2d'), W = cv.width, H = cv.height;
+    const TOP = 46, TBL = 266, L = TBL - TOP, RX = 100, BASE = 266, U = 66, FALL = 1.6;
+    let tt = 0;
+    function draw() {
+      const x = +$('ropeX').value; $('ropeXv').textContent = x.toFixed(2);
+      clear(ctx, W, H);
+      ctx.fillStyle = '#9a9fa8'; ctx.fillRect(30, TBL, 140, 8); ctx.fillRect(42, TBL + 8, 6, 34); ctx.fillRect(152, TBL + 8, 6, 34);
+      path(ctx, [[RX - 30, TOP], [RX + 40, TOP]], '#c9c4b8', 1, [3, 3]);
+      label(ctx, '原本的頂端', RX + 44, TOP + 5, MUT);
+      const top = TBL - (1 - x) * L;
+      if (x < 1) { ctx.strokeStyle = C3; ctx.lineWidth = 5; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(RX, top); ctx.lineTo(RX, TBL - 2); ctx.stroke(); ctx.lineCap = 'butt';
+        if (x > 0.02) { arrow(ctx, RX + 18, top + 10, RX + 18, top + 10 + 22 + 30 * Math.sqrt(x), C1, 2, 7); label(ctx, 'v = √(2gx)', RX + 24, top + 30, C1); } }
+      const pw = 14 + 54 * x, ph = 3 + 16 * Math.sqrt(x);
+      ctx.fillStyle = C3; ctx.beginPath(); ctx.moveTo(RX - pw / 2, TBL); ctx.quadraticCurveTo(RX, TBL - 2 * ph, RX + pw / 2, TBL); ctx.closePath(); ctx.fill();
+      label(ctx, 'x', RX - pw / 2 - 16, TBL - 4, INK);
+      // 長條圖
+      const bars = [['重量', x, C3], ['衝擊', 2 * x, ADD], ['合計', 3 * x, INK]], bx = 236, bw = 44, gap = 14;
+      ctx.strokeStyle = '#c9c4b8'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(bx - 10, BASE); ctx.lineTo(W - 8, BASE); ctx.stroke();
+      [1, 3].forEach(v => { path(ctx, [[bx - 10, BASE - v * U], [W - 8, BASE - v * U]], v === 1 ? ACC : '#9a9fa8', 1.2, [5, 4]); });
+      label(ctx, 'ρag', bx - 14, BASE - U + 5, ACC, 'right'); label(ctx, '3ρag', bx - 14, BASE - 3 * U + 5, MUT, 'right');
+      bars.forEach(([name, v, col], i) => { const x0 = bx + i * (bw + gap); ctx.fillStyle = col; ctx.fillRect(x0, BASE - v * U, bw, v * U);
+        ctx.font = FONT; ctx.textAlign = 'center'; ctx.fillStyle = INK; ctx.fillText(name, x0 + bw / 2, BASE + 18); ctx.fillText(v.toFixed(2), x0 + bw / 2, BASE - v * U - 6); });
+      $('ropeOut').innerHTML = 'x = ' + x.toFixed(2) + ' a：桌面受力 = ρxg + 2ρxg = ' + x.toFixed(2) + ' + ' + (2 * x).toFixed(2) + ' = <b>' + (3 * x).toFixed(2) + ' ρag</b>';
+    }
+    const anim = loop(dt => { tt += dt; const x = Math.min(1, (tt / FALL) ** 2); $('ropeX').value = x; draw(); return x < 1; });
+    $('ropeGo').addEventListener('click', () => { anim.stop(); tt = 0; $('ropeX').value = 0; draw(); anim.start(); });
+    $('ropeX').addEventListener('input', () => { anim.stop(); draw(); });
+    draw();
+  })();
+})();
+</script>
+
+<script>
+(function () {
+  const wrap = document.querySelector('.wrap');
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const firstPart = document.querySelector('.wrap > .part');
+  const scrolly = document.createElement('div'); scrolly.className = 'scrolly';
+  const steps = document.createElement('div'); steps.className = 'steps';
+  const stage = document.createElement('div'); stage.className = 'stage'; stage.setAttribute('aria-live', 'polite');
+  wrap.insertBefore(scrolly, firstPart);
+  Array.from(wrap.querySelectorAll(':scope > .part, :scope > .slide')).forEach(n => steps.appendChild(n));
+  scrolly.appendChild(steps); scrolly.appendChild(stage);
+
+  const items = slides.map(s => {
+    const it = document.createElement('div'); it.className = 'stage-item';
+    const lab = document.createElement('div'); lab.className = 'stage-label';
+    lab.textContent = s.dataset.part + '　·　' + s.querySelector('.slide-no').textContent + ' / ' + slides.length;
+    it.appendChild(lab); stage.appendChild(it);
+    return { s, it, fig: s.querySelector('.fig') };
+  });
+
+  const mq = window.matchMedia('(min-width: 900px)');
+  let current = null;
+  function layout() {
+    if (mq.matches) { items.forEach(o => o.it.appendChild(o.fig)); document.body.classList.add('is-scrolly'); }
+    else { items.forEach(o => o.s.appendChild(o.fig)); document.body.classList.remove('is-scrolly'); current = null; }
+    pick();
+  }
+  function pick() {
+    const h = document.documentElement;
+    document.querySelector('.progress').style.width = (h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight) * 100) + '%';
+    if (!mq.matches) return;
+    const line = window.innerHeight * 0.45;
+    let best = items[0], dist = Infinity;
+    items.forEach(o => { const r = o.s.getBoundingClientRect(); const d = line < r.top ? r.top - line : (line > r.bottom ? line - r.bottom : 0); if (d < dist) { dist = d; best = o; } });
+    if (best === current) return;
+    current = best;
+    items.forEach(o => { o.s.classList.toggle('is-active', o === best); o.it.classList.toggle('on', o === best); });
+  }
+  // 窄螢幕：捲到時淡入
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -12% 0px' });
+    slides.forEach(s => { if (!mq.matches) { s.classList.add('reveal'); io.observe(s); } });
+  }
+  window.addEventListener('scroll', () => requestAnimationFrame(pick), { passive: true });
+  window.addEventListener('resize', pick);
+  if (mq.addEventListener) mq.addEventListener('change', layout); else mq.addListener(layout);
+  layout();
+})();
+</script>
+</body>
+</html>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>靜電學與電位——Griffiths 電磁學學期講義</title>
+<title>電磁學與古典力學——學期講義</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700&display=swap">
 <style>
@@ -31,6 +31,7 @@
   h2.sec { font-family: var(--serif); font-size: 22px; margin: 44px 0 14px; padding-top: 8px; border-top: 2px solid var(--ink); }
 
   .chapters { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 20px; }
+  .chapters.solo { grid-template-columns: repeat(auto-fill, minmax(460px, 1fr)); }
   .ch { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 24px 26px 22px; display: flex; flex-direction: column; }
   .ch .num { font-size: 12.5px; letter-spacing: .08em; color: var(--accent); font-weight: 700; }
   .ch h3 { font-family: var(--serif); font-size: 26px; line-height: 1.3; margin: 4px 0 8px; }
@@ -57,7 +58,7 @@
     .hero { min-height: auto; padding: 30px 0 10px; }
     .bridge { grid-template-columns: minmax(0, 1fr); padding: 20px 16px; }
     .ch { padding: 20px 16px; }
-    .chapters { grid-template-columns: minmax(0, 1fr); }
+    .chapters, .chapters.solo { grid-template-columns: minmax(0, 1fr); }
   }
 </style>
 </head>
@@ -66,17 +67,17 @@
 
 <header class="hero">
   <div class="kicker">學期講義</div>
-  <h1>靜電學與電位</h1>
-  <p class="sub">Griffiths《Introduction to Electrodynamics》第 4 版・第 2–3 章捲動式導讀</p>
+  <h1>電磁學與古典力學</h1>
+  <p class="sub">Griffiths《Introduction to Electrodynamics》第 4 版第 2–3 章・Yu-Chen Tung《Classical Mechanics》講義 Lecture 9｜捲動式導讀</p>
   <ul class="how">
     <li>每章一頁捲動網頁：寬螢幕上文字在左側捲動、對應的圖固定在右側；手機上圖文依序排列。</li>
-    <li>每張投影片都標有原書頁碼與公式編號，方便對照課本；每節最後附「課本練習」題號。</li>
-    <li>互動圖依原書公式即時計算，可以拖動、切換、調整參數。</li>
-    <li><span class="tag">補充</span>標籤表示書外補充，不是原書內容。</li>
+    <li>每張投影片都標有出處：電磁學標原書頁碼與公式編號，每節最後附「課本練習」題號；古典力學標講義的投影片編號。</li>
+    <li>互動圖依原書或講義的公式即時計算，可以拖動、切換、調整參數。</li>
+    <li><span class="tag">補充</span>標籤表示書外補充，不是原書或講義的內容。</li>
   </ul>
 </header>
 
-<h2 class="sec">章節</h2>
+<h2 class="sec">電磁學｜Griffiths 第 2–3 章</h2>
 <div class="chapters">
 
   <article class="ch">
@@ -146,7 +147,27 @@
   </svg>
 </div>
 
-<footer>本講義為學習筆記，內容以改寫方式整理，公式編號與頁碼對應 D. J. Griffiths, <i>Introduction to Electrodynamics</i>, 4th ed.。目前收錄第 2、3 章。</footer>
+<h2 class="sec">古典力學｜Tung 講義</h2>
+<div class="chapters solo">
+  <article class="ch">
+    <div class="num">Lecture 9　Dynamics of a System of Particles</div>
+    <h3>從一個點到一群點</h3>
+    <p class="one">把「物體當成一個質點」的簡化拆開，改看由很多質點組成的系統：質心像一個受合外力作用的質點；角動量與動能都拆成「質心」加上「繞質心」兩部分；最後用在兩質點的彈性碰撞與衝力上。</p>
+    <div class="meta">31 張投影片・6 個互動圖・講義 slide 2–115（課本 Thornton &amp; Marion Ch. 9）</div>
+    <ol>
+      <li><a href="cm-lecture9/index.html#s1"><span class="no">§9.1</span><span>引言<span class="en">Introduction</span></span><span class="pg">slide 2–10</span></a></li>
+      <li><a href="cm-lecture9/index.html#s5"><span class="no">§9.2</span><span>質心<span class="en">Center of Mass</span></span><span class="pg">slide 11–20</span></a></li>
+      <li><a href="cm-lecture9/index.html#s8"><span class="no">§9.3</span><span>系統的線動量<span class="en">Linear Momentum of the System</span></span><span class="pg">slide 21–43</span></a></li>
+      <li><a href="cm-lecture9/index.html#s12"><span class="no">§9.4</span><span>系統的角動量<span class="en">Angular Momentum of the System</span></span><span class="pg">slide 44–62</span></a></li>
+      <li><a href="cm-lecture9/index.html#s16"><span class="no">§9.5</span><span>系統的能量<span class="en">Energy of the System</span></span><span class="pg">slide 63–83</span></a></li>
+      <li><a href="cm-lecture9/index.html#s21"><span class="no">§9.6</span><span>兩質點的彈性碰撞<span class="en">Elastic Collisions of Two Particles</span></span><span class="pg">slide 84–100</span></a></li>
+      <li><a href="cm-lecture9/index.html#s27"><span class="no">§9.7</span><span>彈性碰撞的運動學<span class="en">Kinematics of Elastic Collisions（內容是衝力與落繩）</span></span><span class="pg">slide 101–115</span></a></li>
+    </ol>
+    <a class="go" href="cm-lecture9/index.html">開始閱讀 Lecture 9 →</a>
+  </article>
+</div>
+
+<footer>本講義為學習筆記，內容以改寫方式整理。電磁學的公式編號與頁碼對應 D. J. Griffiths, <i>Introduction to Electrodynamics</i>, 4th ed.；古典力學的出處是 Yu-Chen Tung《Classical Mechanics》講義的投影片編號。目前收錄電磁學第 2、3 章與古典力學 Lecture 9。</footer>
 </div>
 </body>
 </html>
