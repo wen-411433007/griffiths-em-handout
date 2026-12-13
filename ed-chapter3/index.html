@@ -1,0 +1,1883 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>換個工作區，換個元件——電子學第 3 章導讀</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+<style>
+  :root {
+    color-scheme: light;
+    --bg: #f4f2ed; --card: #ffffff; --ink: #1f2430; --muted: #5d6472; --line: #e2ded5; --soft: #f3f0e9;
+    --pos: #d9542b; --neg: #2d7dd2; --accent: #1f6f5c; --warn: #b7791f; --add: #6b5bb5;
+    --font: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+    --serif: "Noto Serif TC", "Songti TC", serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font); font-size: 15px; line-height: 1.7; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 32px 20px 80px; }
+  .review { background: #fff8e8; border: 1px solid #ecd9a8; border-radius: 10px; padding: 12px 16px; font-size: 13.5px; margin-bottom: 20px; }
+  h1 { font-family: var(--serif); font-size: 32px; line-height: 1.25; margin: 0 0 6px; }
+  .sub { color: var(--muted); margin: 0 0 18px; }
+  .toc { columns: 3 240px; font-size: 13px; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px 18px; margin-bottom: 30px; }
+  .toc a { color: var(--ink); text-decoration: none; display: block; }
+  .toc a:hover { color: var(--accent); }
+  .toc b { display: block; color: var(--accent); margin-top: 4px; break-after: avoid; }
+  .part { font-family: var(--serif); font-size: 22px; margin: 36px 0 12px; padding-top: 8px; border-top: 2px solid var(--ink); }
+
+  .slide { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 26px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 24px 26px; margin-bottom: 18px; position: relative; scroll-margin-top: 16px; }
+  .slide-no { position: absolute; top: -10px; left: 18px; background: var(--ink); color: #fff; font-size: 12px; font-weight: 700; padding: 1px 10px; border-radius: 999px; }
+  .kicker { font-size: 12px; letter-spacing: .1em; color: var(--accent); font-weight: 700; }
+  .slide h2 { font-family: var(--serif); font-size: 22px; line-height: 1.35; margin: 4px 0 10px; }
+  .slide p { margin: 0 0 9px; }
+  .slide ul, .slide ol { margin: 0 0 9px; padding-left: 1.25em; }
+  .slide li { margin-bottom: 3px; }
+  .eq { overflow-x: auto; overflow-y: hidden; margin: 4px 0 10px; position: relative; }
+  .text { min-width: 0; }
+  .src { font-size: 12.5px; color: var(--muted); margin-top: 6px; }
+  .tag { display: inline-block; font-size: 11.5px; font-weight: 700; color: var(--add); border: 1px solid #c9c0ea; background: #f4f1fc; border-radius: 4px; padding: 0 6px; margin-right: 4px; vertical-align: 1px; }
+  .note { background: var(--soft); border-radius: 8px; padding: 9px 12px; font-size: 14px; margin: 6px 0 9px; }
+  .note.warn { border-left: 3px solid var(--warn); border-radius: 0 8px 8px 0; }
+  .note.good { border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; }
+  .ex { font-size: 13.5px; color: var(--muted); border-top: 1px dashed var(--line); padding-top: 8px; margin-top: 10px; }
+  .ex b { color: var(--ink); }
+  .pos { color: var(--pos); font-weight: 700; } .neg { color: var(--neg); font-weight: 700; } .ok { color: var(--accent); font-weight: 700; }
+
+  .fig { display: flex; flex-direction: column; align-items: center; justify-content: center; min-width: 0; }
+  .fig svg, .fig canvas { width: 100%; height: auto; display: block; max-width: 460px; }
+  .fig canvas { border-radius: 8px; border: 1px solid var(--line); }
+  .fig canvas + canvas { margin-top: 8px; }
+  .cap { font-size: 12.5px; color: var(--muted); text-align: center; margin-top: 6px; }
+  .ctl { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 12px; margin-top: 8px; font-size: 13px; }
+  .ctl button { font: inherit; font-size: 12.5px; border: 1px solid var(--ink); background: #fff; color: var(--ink); padding: 3px 12px; border-radius: 999px; cursor: pointer; }
+  .ctl button.on { background: var(--ink); color: #fff; }
+  .ctl input[type=range] { width: 170px; accent-color: var(--accent); }
+  .ctl label { display: inline-flex; align-items: center; gap: 4px; }
+  .ctl output { min-width: 3.2em; font-variant-numeric: tabular-nums; }
+  .readout { font-size: 13px; text-align: center; margin-top: 6px; font-variant-numeric: tabular-nums; max-width: 460px; }
+  .formula-card { width: 100%; max-width: 460px; background: var(--soft); border-radius: 10px; padding: 14px 16px; overflow-x: auto; }
+  table.nowrap td, table.nowrap th { white-space: nowrap; }
+  .formula-card .eq { margin: 4px 0; }
+  .formula-card .step { font-size: 12.5px; color: var(--muted); margin-top: 6px; }
+  table.mini { border-collapse: collapse; font-size: 13px; width: 100%; max-width: 460px; }
+  table.mini th, table.mini td { border-bottom: 1px solid var(--line); padding: 5px 6px; text-align: left; vertical-align: top; }
+  table.mini th { background: var(--soft); font-weight: 700; }
+  footer { margin-top: 40px; font-size: 13px; color: var(--muted); }
+
+  @media (max-width: 820px) {
+    .slide { grid-template-columns: minmax(0, 1fr); padding: 20px 16px; }
+    .wrap { padding: 20px 14px 60px; }
+  }
+
+  /* ===== 第 4 階段：捲動版面 ===== */
+  html { scroll-behavior: smooth; }
+  .progress { position: fixed; left: 0; top: 0; height: 3px; width: 0; background: var(--accent); z-index: 30; }
+  .hero { min-height: 86vh; display: flex; flex-direction: column; justify-content: center; max-width: 760px; }
+  .hero .kicker { font-size: 13px; }
+  .hero h1 { font-size: clamp(34px, 6vw, 58px); margin: 10px 0 12px; }
+  .hero .sub { font-size: 16px; }
+  .hero .cue { margin-top: 26px; font-size: 13px; color: var(--muted); }
+  .hero .cue span { display: inline-block; animation: bob 1.6s ease-in-out infinite; }
+  @keyframes bob { 50% { transform: translateY(5px); } }
+  details.toc-box { margin-top: 18px; font-size: 13px; }
+  details.toc-box summary { cursor: pointer; color: var(--accent); font-weight: 700; }
+  details.toc-box .toc { margin: 10px 0 0; }
+
+  .scrolly { display: block; }
+  .stage { display: none; }
+  .slide.reveal { opacity: 0; transform: translateY(18px); transition: opacity .5s ease, transform .5s ease; }
+  .slide.reveal.in { opacity: 1; transform: none; }
+
+  @media (min-width: 900px) {
+    .wrap { max-width: 1260px; }
+    body.is-scrolly .scrolly { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 36px; align-items: start; }
+    body.is-scrolly .steps .eq .katex { font-size: 1.02em; }
+    body.is-scrolly .steps { padding: 6vh 0 40vh; }
+    body.is-scrolly .steps .slide { display: block; margin: 0 0 42vh; opacity: .42; transition: opacity .35s ease, border-color .35s ease, box-shadow .35s ease; }
+    body.is-scrolly .steps .slide.is-active { opacity: 1; border-color: #b9d3c8; box-shadow: 0 8px 28px rgba(31,36,48,.07); }
+    body.is-scrolly .steps .part { margin: 10vh 0 18px; }
+    body.is-scrolly .stage { display: block; position: sticky; top: 3vh; height: 94vh; }
+    .stage-item { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; align-items: center;
+      background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 44px 22px 22px; overflow: auto;
+      opacity: 0; transform: translateY(16px) scale(.985); transition: opacity .45s ease, transform .45s ease; pointer-events: none; }
+    .stage-item.on { opacity: 1; transform: none; pointer-events: auto; }
+    .stage-item .fig { width: 100%; }
+    .stage-item .fig svg, .stage-item .fig canvas { max-width: 520px; max-height: 66vh; width: auto; max-width: min(520px, 100%); }
+    .stage-item .fig table.mini { max-width: 520px; }
+    .stage-label { position: absolute; top: 14px; left: 18px; font-size: 12px; color: var(--muted); letter-spacing: .06em; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .slide.reveal, .stage-item, .steps .slide { transition: none !important; }
+    .hero .cue span { animation: none; }
+  }
+
+  /* ===== 學期講義：回首頁連結 ===== */
+  .home-link { align-self: flex-start; font-size: 13px; font-weight: 700; color: var(--accent); text-decoration: none; margin-bottom: 6px; }
+  .home-link:hover { text-decoration: underline; }
+  footer a { color: var(--accent); }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="progress"></div>
+<header class="hero">
+  <a class="home-link" href="../index.html">← 回學期首頁</a>
+  <h1>換個工作區，換個元件</h1>
+  <p class="sub">Thomas L. Floyd《Electronic Devices (Conventional Current Version)》第 10 版・第 3 章 Special-Purpose Diodes 導讀｜學期講義</p>
+  <details class="toc-box"><summary>目錄（34 張）</summary><nav class="toc" id="toc"></nav></details>
+  <div class="cue">往下捲動 <span>↓</span></div>
+</header>
+<!-- ================= 開場 ================= -->
+<div class="part">開場</div>
+
+<section class="slide" id="s1" data-part="開場">
+  <span class="slide-no">1</span>
+  <div class="text">
+    <div class="kicker">開場 · 第 3 章</div>
+    <h2>換個工作區，換個元件</h2>
+    <p>第 2 章的二極體只拿來整流：順向導通、逆向阻擋，崩潰區要避開。第 3 章的<b>特殊用途二極體</b>（special-purpose diodes）還是同一個 pn 接面，只是刻意放到不同的工作區，或換一種材料，就變成不同的元件。</p>
+    <p>這一章的路線：</p>
+    <ul>
+      <li><b>崩潰區</b>：§3–1 齊納二極體、§3–2 齊納的應用（穩壓、截波）。</li>
+      <li><b>逆偏的空乏區</b>：§3–3 變容二極體，電壓控制的電容。</li>
+      <li><b>光與電子</b>：§3–4 發光二極體與光電二極體、§3–5 太陽能電池。</li>
+      <li><b>其他</b>：§3–6 雷射、蕭特基、PIN、步級回復、穿隧、定電流二極體。</li>
+    </ul>
+    <p class="note"><span class="tag">補充</span>右圖把各元件放在它工作的那一區。這種依工作區的分類是整理出來的，書中是一節一節分開講。</p>
+    <div class="src">原書 p.121–163</div>
+  </div>
+  <div class="fig">
+    <svg viewBox="0 0 460 330" role="img" aria-label="各種特殊用途二極體在 V-I 曲線上的工作區">
+      <defs>
+        <marker id="mAx" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#b9b4a8"/></marker>
+      </defs>
+      <g font-size="12" fill="#1f2430">
+        <line x1="20" y1="170" x2="445" y2="170" stroke="#b9b4a8" stroke-width="1.3" marker-end="url(#mAx)"/>
+        <line x1="250" y1="315" x2="250" y2="14" stroke="#b9b4a8" stroke-width="1.3" marker-end="url(#mAx)"/>
+        <text x="440" y="188" text-anchor="end" fill="#5d6472">V</text>
+        <text x="258" y="24" fill="#5d6472">I</text>
+        <path d="M70 312 L80 182 Q84 174 100 173 L250 170 L300 167 Q318 160 326 120 L334 30" fill="none" stroke="#1f2430" stroke-width="2.4"/>
+        <rect x="300" y="36" width="150" height="58" rx="8" fill="#fbe5dc" stroke="#d9542b"/>
+        <text x="375" y="56" text-anchor="middle" font-weight="700" fill="#d9542b">順向</text>
+        <text x="375" y="74" text-anchor="middle">LED、雷射、定電流</text>
+        <text x="375" y="89" text-anchor="middle">穿隧（負電阻區）</text>
+        <rect x="112" y="108" width="128" height="46" rx="8" fill="#dde9f7" stroke="#2d7dd2"/>
+        <text x="176" y="127" text-anchor="middle" font-weight="700" fill="#2d7dd2">逆向、不崩潰</text>
+        <text x="176" y="145" text-anchor="middle">變容、光電二極體</text>
+        <line x1="176" y1="154" x2="176" y2="170" stroke="#2d7dd2" stroke-width="1.2" stroke-dasharray="3 3"/>
+        <rect x="92" y="226" width="112" height="46" rx="8" fill="#e6efe9" stroke="#1f6f5c"/>
+        <text x="148" y="245" text-anchor="middle" font-weight="700" fill="#1f6f5c">逆向崩潰</text>
+        <text x="148" y="263" text-anchor="middle">齊納二極體</text>
+        <line x1="92" y1="249" x2="78" y2="249" stroke="#1f6f5c" stroke-width="1.2" stroke-dasharray="3 3"/>
+        <rect x="262" y="214" width="180" height="46" rx="8" fill="#f3f0e9" stroke="#b7791f"/>
+        <text x="352" y="233" text-anchor="middle" font-weight="700" fill="#b7791f">不加偏壓</text>
+        <text x="352" y="251" text-anchor="middle">太陽能電池（自己產生電壓）</text>
+        <rect x="18" y="20" width="200" height="46" rx="8" fill="#f4f1fc" stroke="#6b5bb5"/>
+        <text x="118" y="39" text-anchor="middle" font-weight="700" fill="#6b5bb5">順逆兩用</text>
+        <text x="118" y="57" text-anchor="middle">PIN：順向電阻、逆向電容</text>
+      </g>
+    </svg>
+    <div class="cap">一條 V-I 曲線，各元件各占一區（示意；蕭特基與步級回復主要在講切換速度，沒有畫上）</div>
+  </div>
+</section>
+
+<section class="slide" id="s2" data-part="開場">
+  <span class="slide-no">2</span>
+  <div class="text">
+    <div class="kicker">開場</div>
+    <h2>符號與約定</h2>
+    <p>本章新增的符號大多跟著元件走，讀規格表時最容易混淆的有兩組：</p>
+    <ul>
+      <li><b>\(I_Z\) 有兩個意思</b>：一般指流過齊納的電流；在規格表和例題裡，也指量測標稱 \(V_Z\) 時用的<b>測試電流</b>。實用模型算 \(\Delta I_Z\) 時，是相對於測試電流算的。</li>
+      <li><b>光學量不是電流</b>：\(I_e\) 是輻射強度（mW/sr），\(E\) 是輻照度（mW/cm²）；真正的電流是光電二極體的逆向光電流 \(I_\lambda\)。</li>
+    </ul>
+    <p>節、例題、公式的編號仍用 en dash：§3–1、Example 3–1、Eq. 3–1。溫度係數 \(TC\) 有 %/°C 和 mV/°C 兩種給法，公式不同（§3–1）。</p>
+    <p class="note">本頁涵蓋 §3–1 到 §3–6（§3–6 只到 p.163）。定電流二極體的特性曲線、§3–6 的 Section Checkup、§3–7 Troubleshooting 與章末習題不在手上的檔案裡，所以 Part 1–5 的最後一張附該節 Section Checkup 的題目主題，Part 6 不附。</p>
+    <p class="note warn">⚠️ 表示書中的筆誤或前後不一致；頁面上照正確的版本寫，旁邊註明書的寫法。</p>
+    <div class="src">原書 p.122–163</div>
+  </div>
+  <div class="fig">
+    <table class="mini">
+      <tr><th>寫法</th><th>意思</th></tr>
+      <tr><td>\(V_Z\)、\(I_Z\)</td><td>齊納電壓、齊納電流（或測試電流）</td></tr>
+      <tr><td>\(I_\text{ZK}\)、\(I_\text{ZM}\)</td><td>膝點電流（穩壓的下限）、最大電流（上限）</td></tr>
+      <tr><td>\(Z_Z\)、\(Z_\text{ZK}\)</td><td>齊納阻抗；膝點的阻抗</td></tr>
+      <tr><td>\(TC\)</td><td>溫度係數（%/°C 或 mV/°C）</td></tr>
+      <tr><td>\(P_D\)</td><td>最大功率耗散</td></tr>
+      <tr><td>\(CR\)</td><td>變容二極體的電容比</td></tr>
+      <tr><td>\(I_e\)</td><td>輻射強度，mW/sr（不是電流）</td></tr>
+      <tr><td>\(E\)</td><td>輻照度，mW/cm²</td></tr>
+      <tr><td>\(I_\lambda\)</td><td>光電二極體的逆向光電流</td></tr>
+      <tr><td>\(I_P\)</td><td>定電流二極體的調整電流</td></tr>
+    </table>
+    <div class="cap">本頁常用的符號（依原書的寫法）</div>
+  </div>
+</section>
+
+<!-- ================= Part 1 ================= -->
+<div class="part">Part 1　§3–1 齊納二極體</div>
+
+<section class="slide" id="s3" data-part="Part 1">
+  <span class="slide-no">3</span>
+  <div class="text">
+    <div class="kicker">Part 1 · §3–1</div>
+    <h2>住在崩潰區的二極體</h2>
+    <p class="note">“A zener diode is a silicon pn junction device that is designed for operation in the reverse-breakdown region.”（p.121）<br>齊納二極體是設計成在逆向崩潰區工作的矽 pn 接面元件。</p>
+    <p>第 2 章看過：二極體到了逆向崩潰，電流大幅變化，電壓卻幾乎不變。<b>齊納二極體</b>（zener diode）就靠這個性質工作，崩潰電壓在製造時靠控制摻雜濃度來設定。</p>
+    <ul>
+      <li>主要用途是在電源、電壓表等儀器中提供穩定的<b>參考電壓</b>。</li>
+      <li>工作在崩潰區時，也能當小電流的<b>穩壓器</b>（§3–2）。</li>
+    </ul>
+    <p>電路符號的陰極畫成像字母 Z 的折線。</p>
+    <p class="note"><span class="tag">補充</span>第 2 章說崩潰「除了少數例外」不是二極體的正常工作模式（p.50；<a href="../ed-chapter2/index.html#s7">電子學第 2 章第 7 張</a>），那個例外就是它：整流二極體要避開崩潰，齊納二極體則專門住在崩潰區。</p>
+    <div class="src">原書 p.121</div>
+  </div>
+  <div class="fig">
+    <svg viewBox="0 0 460 260" role="img" aria-label="一般二極體與齊納二極體的電路符號">
+      <g font-size="13" fill="#1f2430">
+        <text x="120" y="40" text-anchor="middle" font-weight="700">一般二極體</text>
+        <line x1="40" y1="100" x2="98" y2="100" stroke="#1f2430" stroke-width="2.2"/>
+        <path d="M98 78 L98 122 L140 100 Z" fill="#1f2430"/>
+        <line x1="142" y1="78" x2="142" y2="122" stroke="#1f2430" stroke-width="3"/>
+        <line x1="142" y1="100" x2="200" y2="100" stroke="#1f2430" stroke-width="2.2"/>
+        <text x="340" y="40" text-anchor="middle" font-weight="700" fill="#1f6f5c">齊納二極體</text>
+        <line x1="260" y1="100" x2="318" y2="100" stroke="#1f2430" stroke-width="2.2"/>
+        <path d="M318 78 L318 122 L360 100 Z" fill="#1f2430"/>
+        <polyline points="352,72 362,78 362,122 372,128" fill="none" stroke="#1f6f5c" stroke-width="3"/>
+        <line x1="362" y1="100" x2="420" y2="100" stroke="#1f2430" stroke-width="2.2"/>
+        <text x="40" y="130" fill="#5d6472" font-size="12">A</text><text x="200" y="130" text-anchor="end" fill="#5d6472" font-size="12">K</text>
+        <text x="260" y="130" fill="#5d6472" font-size="12">A</text><text x="420" y="130" text-anchor="end" fill="#5d6472" font-size="12">K</text>
+        <text x="362" y="152" text-anchor="middle" fill="#1f6f5c" font-size="12">陰極畫成 Z 形</text>
+        <rect x="40" y="178" width="380" height="58" rx="8" fill="#f3f0e9"/>
+        <text x="230" y="202" text-anchor="middle">整流二極體：逆向崩潰要避開</text>
+        <text x="230" y="224" text-anchor="middle" fill="#1f6f5c" font-weight="700">齊納二極體：刻意工作在逆向崩潰區</text>
+      </g>
+    </svg>
+    <div class="cap">兩種符號的差別只在陰極那一槓</div>
+  </div>
+</section>
+
+<section class="slide" id="s4" data-part="Part 1">
+  <span class="slide-no">4</span>
+  <div class="text">
+    <div class="kicker">Part 1 · §3–1</div>
+    <h2>兩種崩潰</h2>
+    <p>齊納二極體裡有兩種逆向崩潰：</p>
+    <ul>
+      <li><b>累增崩潰</b>（avalanche breakdown）：第 2 章講過的累增效應，在夠高的逆向電壓下發生，整流二極體和齊納二極體都會有。</li>
+      <li><b>齊納崩潰</b>（zener breakdown）：在低逆向電壓下發生。齊納二極體重摻雜以降低崩潰電壓，空乏區因此很薄、電場很強；接近 \(V_Z\) 時，電場強到能把電子直接從價帶拉出來形成電流。</li>
+    </ul>
+    <p>崩潰電壓低於約 5 V 的以齊納崩潰為主，高於約 5 V 的以累增崩潰為主，但兩者都叫齊納二極體。市售的崩潰電壓從不到 1 V 到超過 250 V，誤差 1% 到 20%。</p>
+    <p class="note"><span class="tag">補充</span>把空乏區近似成平行板，電場約 \(E \approx V/d\)。重摻雜讓 \(d\) 只剩數十奈米，幾伏特就有約 \(10^8\) V/m；這種「電子直接穿過能障」的機制在物理上叫<b>穿隧</b>（tunneling），和 §3–6 的穿隧二極體同源。兩種崩潰的溫度係數正負相反（齊納為負、累增為正），所以約 5–6 V 的齊納最不怕溫度變化。</p>
+    <div class="src">原書 p.121–122</div>
+  </div>
+  <div class="fig">
+    <svg viewBox="0 0 460 300" role="img" aria-label="一般摻雜與重摻雜的空乏區寬度比較">
+      <defs><marker id="mE" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#d9542b"/></marker></defs>
+      <g font-size="12" fill="#1f2430">
+        <text x="20" y="26" font-weight="700" font-size="13">較輕摻雜：空乏區寬</text>
+        <rect x="20" y="38" width="140" height="64" fill="#fbe5dc" stroke="#1f2430"/>
+        <rect x="160" y="38" width="140" height="64" fill="#fff" stroke="#1f2430"/>
+        <rect x="300" y="38" width="140" height="64" fill="#dde9f7" stroke="#1f2430"/>
+        <text x="90" y="75" text-anchor="middle" font-weight="700">p</text><text x="370" y="75" text-anchor="middle" font-weight="700">n</text>
+        <line x1="290" y1="70" x2="172" y2="70" stroke="#d9542b" stroke-width="1.6" marker-end="url(#mE)"/>
+        <text x="230" y="62" text-anchor="middle" fill="#d9542b">電場較弱</text>
+        <text x="230" y="124" text-anchor="middle" fill="#5d6472">要較高的逆向電壓 → 累增崩潰（約 5 V 以上）</text>
+        <text x="20" y="168" font-weight="700" font-size="13">重摻雜：空乏區很薄</text>
+        <rect x="20" y="180" width="200" height="64" fill="#f6c9b7" stroke="#1f2430"/>
+        <rect x="220" y="180" width="20" height="64" fill="#fff" stroke="#1f2430"/>
+        <rect x="240" y="180" width="200" height="64" fill="#bcd4f0" stroke="#1f2430"/>
+        <text x="120" y="217" text-anchor="middle" font-weight="700">p⁺</text><text x="340" y="217" text-anchor="middle" font-weight="700">n⁺</text>
+        <g stroke="#d9542b" stroke-width="2.4"><line x1="238" y1="196" x2="222" y2="196" marker-end="url(#mE)"/><line x1="238" y1="212" x2="222" y2="212" marker-end="url(#mE)"/><line x1="238" y1="228" x2="222" y2="228" marker-end="url(#mE)"/></g>
+        <text x="230" y="174" text-anchor="middle" fill="#d9542b">電場很強</text>
+        <text x="230" y="266" text-anchor="middle" fill="#5d6472">低逆向電壓就把電子從價帶拉出來 → 齊納崩潰（約 5 V 以下）</text>
+        <text x="230" y="290" text-anchor="middle" fill="#5d6472" font-size="11">（寬度比例為示意）</text>
+      </g>
+    </svg>
+    <div class="cap">摻雜越重，空乏區越薄，同樣電壓下電場越強</div>
+  </div>
+</section>
+
+<section class="slide" id="s5" data-part="Part 1">
+  <span class="slide-no">5</span>
+  <div class="text">
+    <div class="kicker">Part 1 · §3–1</div>
+    <h2>穩壓範圍：\(I_\text{ZK}\) 到 \(I_\text{ZM}\)</h2>
+    <p>逆向電壓從 0 加上去，逆向電流（也叫齊納電流 \(I_Z\)）在<b>膝點</b>之前都極小。到了膝點，崩潰開始，內部的齊納阻抗隨電流急增而變小；從膝點底部開始，\(V_Z\) 基本上固定，只隨 \(I_Z\) 增加而略微上升。</p>
+    <ul>
+      <li><b>下限 \(I_\text{ZK}\)</b>（膝點電流）：電流低於它，電壓會大幅下降，失去穩壓。</li>
+      <li><b>上限 \(I_\text{ZM}\)</b>：超過它，功率過大可能損壞。</li>
+      <li>所以齊納能穩壓的範圍是 \(I_\text{ZK}\) 到 \(I_\text{ZM}\)。</li>
+    </ul>
+    <p>規格表上的標稱 \(V_Z\)，是在一個叫做<b>齊納測試電流</b>（zener test current）的電流下量的。</p>
+    <div class="src">原書 p.122</div>
+  </div>
+  <div class="fig">
+    <canvas id="cZen" width="440" height="300" aria-label="齊納崩潰曲線，拖動工作點看所在區域"></canvas>
+    <div class="ctl"><label>齊納電流 \(I_Z\) <input type="range" id="znI" min="0" max="100" step="1" value="62"><output id="znIv"></output></label></div>
+    <div class="readout" id="znOut"></div>
+    <div class="cap">1N4733A：\(V_Z\) = 5.1 V @ 49 mA、\(I_\text{ZK}\) = 1 mA、\(Z_Z\) = 7 Ω、\(I_\text{ZM}\) = 196 mA（Example 3–5 用的規格表數值）。橫軸是逆向電壓的大小，縱軸是對數刻度；補充：膝點以下的彎曲是示意</div>
+  </div>
+</section>
+
+<section class="slide" id="s6" data-part="Part 1">
+  <span class="slide-no">6</span>
+  <div class="text">
+    <div class="kicker">Part 1 · §3–1</div>
+    <h2>理想與實用模型：齊納阻抗</h2>
+    <p><b>理想模型</b>（第一近似）：一個等於標稱 \(V_Z\) 的固定壓降，用直流電壓源的符號畫，但齊納本身並不產生電壓。</p>
+    <p><b>實用模型</b>（第二近似）：再串上<b>齊納阻抗</b> \(Z_Z\)。實際的崩潰曲線不是完全垂直，電流變化 \(\Delta I_Z\) 會造成小的電壓變化 \(\Delta V_Z\)：</p>
+    <div class="eq">\[ Z_Z = \frac{\Delta V_Z}{\Delta I_Z} \]</div>
+    <ul>
+      <li>\(Z_Z\) 是動態（交流）電阻，通常在測試電流下規定；多數情況可以當成整段範圍內的小常數。</li>
+      <li>避免在膝點附近工作，那裡的阻抗變化劇烈。</li>
+      <li>大多數分析與故障排除用理想模型就夠準；正常工作時兩端應量到標稱崩潰電壓。</li>
+    </ul>
+    <p class="ex" style="margin-top:4px">順帶：Example 3–1，電流變 5 mA、電壓變 50 mV，\(Z_Z = 10\ \Omega\)（Eq. 3–1）。Example 3–4，1N4736A 在測試電流 37 mA 時 6.8 V、\(Z_Z = 3.5\ \Omega\)，50 mA 時 6.85 V、25 mA 時 6.76 V。⚠️ 書中第二小題寫成 \(6.8\ \text{V} - \Delta V_Z\)，但 \(\Delta V_Z\) 已經是 −42 mV，應寫 \(6.8\ \text{V} - 42\ \text{mV}\)；答案 6.76 V 是對的。</p>
+    <p class="note"><span class="tag">補充</span>\(Z_Z = \Delta V_Z/\Delta I_Z\) 和第 2 章順向的 \(r'_d = \Delta V_F/\Delta I_F\) 是同一個定義，只是換到曲線的另一端（<a href="../ed-chapter2/index.html#s9">電子學第 2 章第 9 張</a>）；「\(V_Z\) 串 \(Z_Z\)」也正對應第 2 章「0.7 V 串 \(r'_d\)」的模型（<a href="../ed-chapter2/index.html#s13">第 13 張</a>）。</p>
+    <div class="src">原書 p.122–124、128，Eq. 3–1</div>
+  </div>
+  <div class="fig">
+    <svg viewBox="0 0 460 300" role="img" aria-label="齊納的理想與實用等效電路及對應的特性">
+      <g font-size="12" fill="#1f2430">
+        <text x="115" y="24" text-anchor="middle" font-weight="700" font-size="13">理想模型</text>
+        <text x="345" y="24" text-anchor="middle" font-weight="700" font-size="13">實用模型</text>
+        <line x1="115" y1="40" x2="115" y2="86" stroke="#1f2430" stroke-width="2"/>
+        <line x1="95" y1="86" x2="135" y2="86" stroke="#1f2430" stroke-width="2.4"/>
+        <line x1="103" y1="96" x2="127" y2="96" stroke="#1f2430" stroke-width="4"/>
+        <line x1="115" y1="96" x2="115" y2="140" stroke="#1f2430" stroke-width="2"/>
+        <text x="142" y="95">V<tspan baseline-shift="sub" font-size="9">Z</tspan></text>
+        <text x="92" y="84" text-anchor="end" fill="#d9542b">+</text>
+        <line x1="345" y1="40" x2="345" y2="60" stroke="#1f2430" stroke-width="2"/>
+        <line x1="325" y1="60" x2="365" y2="60" stroke="#1f2430" stroke-width="2.4"/>
+        <line x1="333" y1="70" x2="357" y2="70" stroke="#1f2430" stroke-width="4"/>
+        <polyline points="345,70 345,82 353,86 337,94 353,102 337,110 353,118 345,122 345,140" fill="none" stroke="#1f2430" stroke-width="2"/>
+        <text x="372" y="69">V<tspan baseline-shift="sub" font-size="9">Z</tspan></text>
+        <text x="362" y="108" fill="#1f6f5c">Z<tspan baseline-shift="sub" font-size="9">Z</tspan></text>
+        <text x="322" y="58" text-anchor="end" fill="#d9542b">+</text>
+        <line x1="30" y1="270" x2="205" y2="270" stroke="#b9b4a8"/><line x1="30" y1="280" x2="30" y2="165" stroke="#b9b4a8"/>
+        <polyline points="30,270 120,270 120,175" fill="none" stroke="#1f6f5c" stroke-width="2.6"/>
+        <text x="120" y="290" text-anchor="middle" fill="#5d6472">V<tspan baseline-shift="sub" font-size="9">Z</tspan></text>
+        <text x="205" y="262" text-anchor="end" fill="#5d6472" font-size="11">逆向電壓</text>
+        <text x="36" y="176" fill="#5d6472" font-size="11">逆向電流</text>
+        <line x1="260" y1="270" x2="435" y2="270" stroke="#b9b4a8"/><line x1="260" y1="280" x2="260" y2="165" stroke="#b9b4a8"/>
+        <polyline points="260,270 340,270 362,175" fill="none" stroke="#1f6f5c" stroke-width="2.6"/>
+        <text x="340" y="290" text-anchor="middle" fill="#5d6472">V<tspan baseline-shift="sub" font-size="9">Z</tspan></text>
+        <text x="368" y="215" fill="#1f6f5c">斜率 1/Z<tspan baseline-shift="sub" font-size="9">Z</tspan></text>
+        <text x="435" y="262" text-anchor="end" fill="#5d6472" font-size="11">逆向電壓</text>
+        <text x="266" y="176" fill="#5d6472" font-size="11">逆向電流</text>
+      </g>
+    </svg>
+    <div class="cap">上：等效電路；下：對應的崩潰區特性（逆向電壓與逆向電流都取大小，示意）</div>
+  </div>
+</section>
+
+<section class="slide" id="s7" data-part="Part 1">
+  <span class="slide-no">7</span>
+  <div class="text">
+    <div class="kicker">Part 1 · §3–1</div>
+    <h2>溫度係數與功率降額</h2>
+    <p><b>溫度係數</b>（temperature coefficient, \(TC\)）是每升高 1°C 齊納電壓改變的百分比。例如 12 V、\(+0.01\%/^\circ\text{C}\) 的齊納，接面溫度每升 1°C，\(V_Z\) 增加 1.2 mV：</p>
+    <div class="eq">\[ \Delta V_Z = V_Z \times TC \times \Delta T \]</div>
+    <p>\(V_Z\) 是 25°C 時的標稱值，\(\Delta T\) 是相對於 25°C 的變化（Eq. 3–2）。正 \(TC\) 表示溫度升高 \(V_Z\) 變大，負的則變小。\(TC\) 以 mV/°C 給的時候，直接 \(\Delta V_Z = TC \times \Delta T\)（Eq. 3–3）。</p>
+    <p><b>功率</b>：齊納消耗 \(P = V_ZI_Z\)，製造商給最大值 \(P_D\)（例如 1N746 是 500 mW、1N3305 是 50 W）。\(P_D\) 通常只在某個溫度（例如 50°C）以下成立，超過就要依<b>降額因數</b>（mW/°C）減少：</p>
+    <div class="eq">\[ P_{D(\text{derated})} = P_D - (\text{mW}/^\circ\text{C})\,\Delta T \]</div>
+    <p class="ex" style="margin-top:4px">順帶：Example 3–2，8.2 V、\(+0.05\%/^\circ\text{C}\) 的齊納升到 60°C 是 8.34 V。Example 3–3，50°C 時 400 mW、降額 3.2 mW/°C，到 90°C 只剩 272 mW（右圖）。</p>
+    <div class="src">原書 p.124–125，Eq. 3–2、3–3</div>
+  </div>
+  <div class="fig">
+    <canvas id="cDerate" width="440" height="280" aria-label="功率降額曲線"></canvas>
+    <div class="cap">Example 3–3 的數值：50°C 以下 400 mW，之後每升 1°C 少 3.2 mW（延長到功率為零的線是補充）</div>
+  </div>
+</section>
+
+<section class="slide" id="s8" data-part="Part 1">
+  <span class="slide-no">8</span>
+  <div class="text">
+    <div class="kicker">Part 1 · §3–1</div>
+    <h2>讀齊納規格表</h2>
+    <p>書中以 1 W 的 1N4728A–1N4764A 系列為例：</p>
+    <ul>
+      <li><b>絕對最大額定值</b>：50°C 以下 \(P_D\) = 1.0 W，一般要在這個值以下至少 20% 工作。50°C 以上每度降 6.67 mW，所以 60°C 時是 0.9933 W、125°C 時是 0.4998 W。</li>
+      <li><b>最大電流</b>沒有直接列出，由功率算：\(I_\text{ZM} = P_D/V_Z\)，例如 3.3 V 的型號在 50°C 時是 303 mA。</li>
+      <li>接面溫度與儲存溫度的範圍是 −65°C 到 200°C。</li>
+      <li><b>電氣特性</b>：每個型號列出最小、典型、最大 \(V_Z\) 與測試電流；\(Z_Z\) 是測試電流下的最大阻抗，\(Z_\text{ZK}\) 是膝點電流 \(I_\text{ZK}\) 下的最大阻抗；漏電流在還沒崩潰的低逆向電壓下量。</li>
+    </ul>
+    <p class="note"><span class="tag">補充</span>表上的 \(Z_Z\) 在 6.2 V 的 1N4735A 最小（2 Ω），往兩邊都變大，和上一張「5–6 V 附近最穩」的說法相呼應（這是對表格的觀察，書中沒有解釋）。另外，溫度高於 50°C 時，\(I_\text{ZM}\) 要用降額後的 \(P_D\) 來算。</p>
+    <div class="src">原書 p.125–127</div>
+    <div class="ex"><b>節末自我檢查 §3–1</b>：Section 3–1 Checkup 第 1–5 題——齊納工作在特性曲線的哪一區｜標稱電壓在什麼電流下規定｜齊納阻抗怎麼影響端電壓｜\(+0.05\%/^\circ\text{C}\) 的意思｜什麼是功率降額（p.128）</div>
+  </div>
+  <div class="fig">
+    <table class="mini">
+      <tr><th>項目</th><th>1N4728A 的值</th></tr>
+      <tr><td>\(V_Z\)（最小／典型／最大）</td><td>3.315／3.3／3.465 V</td></tr>
+      <tr><td>測試電流 \(I_Z\)</td><td>76 mA</td></tr>
+      <tr><td>\(Z_Z\)（@ 測試電流）</td><td>10 Ω</td></tr>
+      <tr><td>\(Z_\text{ZK}\)（@ \(I_\text{ZK}\)）</td><td>400 Ω @ 1 mA</td></tr>
+      <tr><td>漏電流</td><td>100 μA @ 1 V</td></tr>
+      <tr><td>\(P_D\)（50°C 以下）</td><td>1.0 W，之後 −6.67 mW/°C</td></tr>
+      <tr><td>\(I_\text{ZM} = P_D/V_Z\)</td><td>303 mA（50°C）</td></tr>
+    </table>
+    <div class="cap">Figure 3–7 中 1N4728A 一列（整理成表）</div>
+  </div>
+</section>
+
+<!-- ================= Part 2 ================= -->
+<div class="part">Part 2　§3–2 齊納二極體的應用</div>
+
+<section class="slide" id="s9" data-part="Part 2">
+  <span class="slide-no">9</span>
+  <div class="text">
+    <div class="kicker">Part 2 · §3–2</div>
+    <h2>最簡單的穩壓器</h2>
+    <p>直流輸入串一顆<b>限流電阻</b> \(R\)，再接一顆齊納到地，輸出取自齊納兩端，這就是<b>齊納穩壓器</b>。</p>
+    <ul>
+      <li>輸入電壓或負載改變時，多出來或少掉的電流由齊納吸收，齊納兩端的電壓幾乎不變。</li>
+      <li>條件是齊納電流始終留在 \(I_\text{ZK}\) 到 \(I_\text{ZM}\) 之間。</li>
+    </ul>
+    <p class="note">“Zener diode regulators can provide a reasonably constant dc level at the output, but they are not particularly efficient.”（p.128）<br>齊納穩壓器能提供相當穩定的直流輸出，但效率不太好。</p>
+    <p>所以它只適合負載電流小的應用。接下來兩張分別看「輸入變動」和「負載變動」。</p>
+    <p class="note"><span class="tag">補充</span>效率差的原因：只要還在穩壓，流過 \(R\) 的總電流 \(I_T\) 幾乎固定，負載沒用到的部分全由齊納變成熱，\(R\) 上也一直消耗 \((V_\text{IN} - V_Z)I_T\)。無載時，電源送出的功率全部變成熱。</p>
+    <div class="src">原書 p.128–129</div>
+  </div>
+  <div class="fig">
+    <svg viewBox="0 0 460 280" role="img" aria-label="齊納穩壓電路與電流分配">
+      <defs><marker id="mI" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#d9542b"/></marker></defs>
+      <g font-size="13" fill="#1f2430">
+        <circle cx="60" cy="150" r="22" fill="#fff" stroke="#1f2430" stroke-width="2"/>
+        <text x="60" y="146" text-anchor="middle" font-size="12">+</text><text x="60" y="162" text-anchor="middle" font-size="12">−</text>
+        <text x="60" y="196" text-anchor="middle">V<tspan baseline-shift="sub" font-size="9">IN</tspan></text>
+        <polyline points="60,128 60,60 110,60" fill="none" stroke="#1f2430" stroke-width="2"/>
+        <polyline points="110,60 117,52 129,68 141,52 153,68 165,52 172,60" fill="none" stroke="#1f2430" stroke-width="2"/>
+        <text x="141" y="40" text-anchor="middle">R</text>
+        <line x1="172" y1="60" x2="380" y2="60" stroke="#1f2430" stroke-width="2"/>
+        <line x1="240" y1="60" x2="240" y2="128" stroke="#1f2430" stroke-width="2"/>
+        <path d="M222 150 L258 150 L240 128 Z" fill="#1f2430"/>
+        <polyline points="216,124 222,128 258,128 264,132" fill="none" stroke="#1f6f5c" stroke-width="3"/>
+        <line x1="240" y1="150" x2="240" y2="240" stroke="#1f2430" stroke-width="2"/>
+        <polyline points="330,60 330,100 338,106 322,118 338,130 322,142 338,154 330,160 330,240" fill="none" stroke="#1f2430" stroke-width="2"/>
+        <text x="346" y="136">R<tspan baseline-shift="sub" font-size="9">L</tspan></text>
+        <polyline points="60,172 60,240 380,240" fill="none" stroke="#1f2430" stroke-width="2"/>
+        <circle cx="380" cy="60" r="4" fill="#1f2430"/><circle cx="380" cy="240" r="4" fill="#1f2430"/>
+        <text x="392" y="64">+</text><text x="392" y="244">−</text>
+        <text x="404" y="156" text-anchor="middle">V<tspan baseline-shift="sub" font-size="9">OUT</tspan></text>
+        <line x1="185" y1="46" x2="225" y2="46" stroke="#d9542b" stroke-width="1.8" marker-end="url(#mI)"/>
+        <text x="205" y="38" text-anchor="middle" fill="#d9542b">I<tspan baseline-shift="sub" font-size="9">T</tspan></text>
+        <line x1="226" y1="80" x2="226" y2="112" stroke="#d9542b" stroke-width="1.8" marker-end="url(#mI)"/>
+        <text x="214" y="100" text-anchor="end" fill="#d9542b">I<tspan baseline-shift="sub" font-size="9">Z</tspan></text>
+        <line x1="316" y1="72" x2="316" y2="96" stroke="#d9542b" stroke-width="1.8" marker-end="url(#mI)"/>
+        <text x="304" y="90" text-anchor="end" fill="#d9542b">I<tspan baseline-shift="sub" font-size="9">L</tspan></text>
+        <text x="230" y="272" text-anchor="middle" fill="#5d6472">I<tspan baseline-shift="sub" font-size="9">T</tspan> = I<tspan baseline-shift="sub" font-size="9">Z</tspan> + I<tspan baseline-shift="sub" font-size="9">L</tspan>，I<tspan baseline-shift="sub" font-size="9">Z</tspan> 要留在 I<tspan baseline-shift="sub" font-size="9">ZK</tspan>–I<tspan baseline-shift="sub" font-size="9">ZM</tspan> 之間</text>
+      </g>
+    </svg>
+    <div class="cap">齊納並在負載兩端，吸收多出來的電流</div>
+  </div>
+</section>
+
+<section class="slide" id="s10" data-part="Part 2">
+  <span class="slide-no">10</span>
+  <div class="text">
+    <div class="kicker">Part 2 · §3–2</div>
+    <h2>輸入電壓變動</h2>
+    <p>輸入電壓在一定範圍內變動時，輸出幾乎不變；但齊納電流 \(I_Z\) 會跟著 \(V_\text{IN}\) 成比例變化。所以輸入能變多少，由 \(I_\text{ZK}\) 和 \(I_\text{ZM}\) 決定（無載時）：</p>
+    <div class="eq">\[ V_{\text{IN}(\min)} = I_\text{ZK}R + V_\text{OUT} \]</div>
+    <div class="eq">\[ V_{\text{IN}(\max)} = I_\text{ZM}R + V_\text{OUT} \]</div>
+    <p>書中先用 1N4740A（10 V）加 220 Ω 的理想模型說明：\(I_\text{ZK} = 0.25\) mA 時 \(R\) 上只有 55 mV，\(V_{\text{IN}(\min)} = 10.055\) V；由 1 W 算出 \(I_\text{ZM} = 100\) mA，\(R\) 上 22 V，\(V_{\text{IN}(\max)} = 32\) V。理想上它能把 10.055 V 到 32 V 的輸入穩成約 10 V。</p>
+    <p class="ex" style="margin-top:4px">順帶：Example 3–5 改用實用模型，1N4733A 加 100 Ω：電流在 \(I_\text{ZK}\) 時輸出 4.76 V、在 \(I_\text{ZM}\) 時 6.13 V，能穩壓的輸入是 4.86 V 到 25.7 V。右圖就是這個電路。</p>
+    <p class="note"><span class="tag">補充</span>這正是第 2 章的<b>線路調整率</b>在問的事（本節沒有用這個名詞；<a href="../ed-chapter2/index.html#s28">電子學第 2 章第 28 張</a>）。用實用模型看，輸入變 \(\Delta V_\text{IN}\) 時輸出只變約 \(\Delta V_\text{IN}\cdot Z_Z/(R + Z_Z)\)；\(R \gg Z_Z\) 時很小。</p>
+    <div class="src">原書 p.129–131</div>
+  </div>
+  <div class="fig">
+    <canvas id="cVin" width="440" height="290" aria-label="拖動輸入電壓，看輸出與齊納電流"></canvas>
+    <div class="ctl"><label>\(V_\text{IN}\) <input type="range" id="viV" min="0" max="30" step="0.1" value="12"><output id="viVv"></output></label></div>
+    <div class="readout" id="viOut"></div>
+    <div class="cap">Example 3–5：100 Ω、1N4733A（5.1 V @ 49 mA、\(Z_Z\) = 7 Ω、\(I_\text{ZK}\) = 1 mA、\(I_\text{ZM}\) = 196 mA），無載</div>
+  </div>
+</section>
+
+<section class="slide" id="s11" data-part="Part 2">
+  <span class="slide-no">11</span>
+  <div class="text">
+    <div class="kicker">Part 2 · §3–2</div>
+    <h2>負載變動：從無載到滿載</h2>
+    <p>齊納電流維持在 \(I_\text{ZK}\) 與 \(I_\text{ZM}\) 之間時，負載兩端的電壓幾乎固定。</p>
+    <ul>
+      <li><b>無載</b>（no load）：輸出開路，\(R_L = \infty\)，負載電流為零，全部電流流過齊納。</li>
+      <li>接上 \(R_L\) 後，總電流一部分給齊納、一部分給負載；只要齊納還在穩壓，流過 \(R\) 的總電流基本上不變。</li>
+      <li>\(R_L\) 變小時 \(I_L\) 變大、\(I_Z\) 變小，直到 \(I_Z\) 降到 \(I_\text{ZK}\)；這時負載電流最大，叫<b>滿載</b>（full load）。</li>
+    </ul>
+    <div class="eq">\[ I_T = \frac{V_\text{IN} - V_\text{OUT}}{R} \]</div>
+    <div class="eq">\[ I_{L(\max)} = I_T - I_\text{ZK}, \qquad R_{L(\min)} = \frac{V_\text{OUT}}{I_{L(\max)}} \]</div>
+    <p class="ex" style="margin-top:4px">順帶：Example 3–6，理想 12 V 齊納、470 Ω、24 V 輸入：\(I_T = 25.5\) mA，\(I_{L(\max)} = 24.5\) mA，\(R_{L(\min)} = 490\ \Omega\)。右圖就是這個電路。</p>
+    <p class="note"><span class="tag">補充</span>這對應第 2 章的<b>負載調整率</b>（<a href="../ed-chapter2/index.html#s28">電子學第 2 章第 28 張</a>）。反過來看，無載時 \(I_Z = I_T\) 最大，是齊納最危險的時候；設計 \(R\) 時要先用無載保證 \(I_Z \le I_\text{ZM}\)。</p>
+    <div class="src">原書 p.131–132</div>
+  </div>
+  <div class="fig">
+    <canvas id="cLoad" width="440" height="300" aria-label="拖動負載電阻，看總電流怎麼分給齊納與負載"></canvas>
+    <div class="ctl"><label>\(R_L\) <input type="range" id="ldR" min="0" max="100" step="1" value="60"><output id="ldRv"></output></label></div>
+    <div class="readout" id="ldOut"></div>
+    <div class="cap">Example 3–6：24 V、470 Ω、理想 12 V 齊納（\(I_\text{ZK}\) = 1 mA、\(I_\text{ZM}\) = 50 mA）；滑桿拉到最右是開路（無載）</div>
+  </div>
+</section>
+
+<section class="slide" id="s12" data-part="Part 2">
+  <span class="slide-no">12</span>
+  <div class="text">
+    <div class="kicker">Part 2 · §3–2</div>
+    <h2>把齊納阻抗算進去</h2>
+    <p>前一張假設 \(Z_Z = 0\)，書中說這個假設常可接受、結果也相當準。要更準時，用實用模型，\(I_Z\) 是規格表的測試電流：</p>
+    <div class="eq">\[ V_\text{OUT} \cong V_Z + (I - I_Z)Z_Z \]</div>
+    <p>設計的順序（右圖）：</p>
+    <ol>
+      <li>由規格表算出電流在 \(I_\text{ZK}\) 與 \(I_\text{ZM}\) 時的輸出範圍。</li>
+      <li><b>無載</b>時齊納電流最大：用 \(R = (V_\text{IN} - V_\text{OUT})/I_\text{ZM}\) 選限流電阻，取比它大的標準值。</li>
+      <li><b>滿載</b>時齊納電流降到 \(I_\text{ZK}\)：求最大負載電流與 \(R_{L(\min)}\)。</li>
+    </ol>
+    <p class="ex" style="margin-top:4px">順帶：Example 3–7，24 V 輸入、1N4744A（15 V @ 17 mA、\(Z_Z = 14\ \Omega\)、\(I_\text{ZK} = 0.25\) mA、\(I_\text{ZM} = 66.7\) mA）：輸出在 14.76 V 到 15.7 V 之間；算出 124 Ω，取 130 Ω；\(R_{L(\min)} = 209\ \Omega\)。</p>
+    <p class="note warn">⚠️ 書中 (b) 的公式寫成 \(R = (V_\text{IN} - V_\text{OUT})/I_\text{ZK}\)，分母應為 \(I_\text{ZM}\)；代入的 66.7 mA 正是 \(I_\text{ZM}\)，答案 124 Ω 也是用 \(I_\text{ZM}\) 算的。</p>
+    <div class="src">原書 p.132–133</div>
+  </div>
+  <div class="fig">
+    <svg viewBox="0 0 460 300" role="img" aria-label="齊納穩壓器的設計流程">
+      <defs><marker id="mF" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#5d6472"/></marker></defs>
+      <g font-size="12.5" fill="#1f2430" text-anchor="middle">
+        <rect x="70" y="14" width="320" height="58" rx="10" fill="#f3f0e9"/>
+        <text x="230" y="38" font-weight="700">① 輸出範圍</text>
+        <text x="230" y="58">I<tspan baseline-shift="sub" font-size="9">ZK</tspan> 時 14.76 V，I<tspan baseline-shift="sub" font-size="9">ZM</tspan> 時 15.7 V</text>
+        <line x1="230" y1="72" x2="230" y2="94" stroke="#5d6472" stroke-width="1.5" marker-end="url(#mF)"/>
+        <rect x="70" y="96" width="320" height="76" rx="10" fill="#fbe5dc" stroke="#d9542b"/>
+        <text x="230" y="120" font-weight="700" fill="#d9542b">② 無載：保護齊納</text>
+        <text x="230" y="140">R<tspan baseline-shift="sub" font-size="9">L</tspan> = ∞，I<tspan baseline-shift="sub" font-size="9">Z</tspan> = I<tspan baseline-shift="sub" font-size="9">T</tspan> 最大，不能超過 I<tspan baseline-shift="sub" font-size="9">ZM</tspan></text>
+        <text x="230" y="160">R = (24 - 15.7) V/66.7 mA = 124 Ω → 取 130 Ω</text>
+        <line x1="230" y1="172" x2="230" y2="194" stroke="#5d6472" stroke-width="1.5" marker-end="url(#mF)"/>
+        <rect x="70" y="196" width="320" height="76" rx="10" fill="#dde9f7" stroke="#2d7dd2"/>
+        <text x="230" y="220" font-weight="700" fill="#2d7dd2">③ 滿載：保住穩壓</text>
+        <text x="230" y="240">I<tspan baseline-shift="sub" font-size="9">Z</tspan> = I<tspan baseline-shift="sub" font-size="9">ZK</tspan>，I<tspan baseline-shift="sub" font-size="9">T</tspan> = 71.0 mA，I<tspan baseline-shift="sub" font-size="9">L</tspan> = 70.75 mA</text>
+        <text x="230" y="260">R<tspan baseline-shift="sub" font-size="9">L(\min)</tspan> = 14.76 V/70.75 mA = 209 Ω</text>
+        <text x="230" y="294" font-size="11.5" fill="#5d6472">數值為 Example 3–7</text>
+      </g>
+    </svg>
+    <div class="cap">無載保 \(I_\text{ZM}\)、滿載保 \(I_\text{ZK}\)</div>
+  </div>
+</section>
+
+<section class="slide" id="s13" data-part="Part 2">
+  <span class="slide-no">13</span>
+  <div class="text">
+    <div class="kicker">Part 2 · §3–2</div>
+    <h2>三端穩壓器裡的齊納</h2>
+    <p>簡單的齊納穩壓器有兩個限制：\(V_Z\) 會隨電流略為改變，能帶的負載電流也有限。要穩得更好、應付更大的負載變化，就把齊納當成關鍵元件，和其他元件組成<b>三端線性穩壓器</b>。</p>
+    <p>第 2 章介紹的三端穩壓器（<a href="../ed-chapter2/index.html#s27">電子學第 2 章第 27 張</a>）就是這種 IC：</p>
+    <ul>
+      <li>內部用一顆齊納提供<b>參考電壓</b>給放大器。</li>
+      <li>在一定的輸入電壓與負載電流範圍內，維持幾乎固定的直流輸出；輸出一定低於輸入。</li>
+      <li>方塊圖由參考（齊納）、誤差放大器、控制元件、回授元件組成；細節在第 17 章。</li>
+    </ul>
+    <p class="note"><span class="tag">補充</span>這是一個負回授的架構：回授元件取樣輸出，和齊納的參考比較，誤差放大器再去調整控制元件。齊納只負責「準」，帶電流的是控制元件，所以克服了簡單齊納穩壓器的電流限制。</p>
+    <div class="src">原書 p.134</div>
+  </div>
+  <div class="fig">
+    <svg viewBox="0 0 460 280" role="img" aria-label="三端穩壓器的方塊圖">
+      <defs><marker id="mB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#1f2430"/></marker></defs>
+      <g font-size="13" fill="#1f2430" text-anchor="middle">
+        <text x="30" y="64">輸入</text>
+        <line x1="50" y1="60" x2="160" y2="60" stroke="#1f2430" stroke-width="2" marker-end="url(#mB)"/>
+        <rect x="160" y="34" width="140" height="52" rx="8" fill="#fbe5dc" stroke="#d9542b"/>
+        <text x="230" y="65" font-weight="700">控制元件</text>
+        <line x1="300" y1="60" x2="420" y2="60" stroke="#1f2430" stroke-width="2" marker-end="url(#mB)"/>
+        <text x="432" y="64">輸出</text>
+        <line x1="380" y1="60" x2="380" y2="150" stroke="#1f2430" stroke-width="1.6"/>
+        <rect x="320" y="150" width="120" height="48" rx="8" fill="#fff" stroke="#5d6472"/>
+        <text x="380" y="179">回授元件</text>
+        <line x1="320" y1="174" x2="282" y2="174" stroke="#1f2430" stroke-width="1.6" marker-end="url(#mB)"/>
+        <rect x="160" y="150" width="120" height="48" rx="8" fill="#fff" stroke="#5d6472"/>
+        <text x="220" y="179">誤差放大器</text>
+        <line x1="220" y1="150" x2="220" y2="90" stroke="#1f2430" stroke-width="1.6" marker-end="url(#mB)"/>
+        <rect x="20" y="150" width="110" height="48" rx="8" fill="#e6efe9" stroke="#1f6f5c"/>
+        <text x="75" y="172" font-weight="700" fill="#1f6f5c">參考</text>
+        <text x="75" y="190" font-size="12" fill="#1f6f5c">（齊納）</text>
+        <line x1="130" y1="174" x2="158" y2="174" stroke="#1f2430" stroke-width="1.6" marker-end="url(#mB)"/>
+        <line x1="20" y1="240" x2="440" y2="240" stroke="#b9b4a8" stroke-width="1.5"/>
+        <text x="230" y="264" font-size="12" fill="#5d6472">第三端：接地（參考端）</text>
+      </g>
+    </svg>
+    <div class="cap">Figure 3–17 的四個方塊（重畫，接法為示意）</div>
+  </div>
+</section>
+
+<section class="slide" id="s14" data-part="Part 2">
+  <span class="slide-no">14</span>
+  <div class="text">
+    <div class="kicker">Part 2 · §3–2</div>
+    <h2>齊納截波器</h2>
+    <p>齊納也能用在交流電路，把電壓擺幅限制在想要的準位（Figure 3–18）：</p>
+    <ul>
+      <li><b>單顆</b>：正半週把峰值限制在 \(V_Z\)；負半週齊納變成順向偏壓的二極體，把負電壓限制在 −0.7 V。</li>
+      <li><b>反接</b>：負峰值由齊納作用限制在 \(-V_Z\)，正電壓限制在 +0.7 V。</li>
+      <li><b>兩顆背對背</b>：正半週一顆崩潰、另一顆順偏，負半週角色互換，兩邊都限制在 \(\pm(V_Z + 0.7\ \text{V})\)。</li>
+    </ul>
+    <p class="ex" style="margin-top:4px">順帶：Example 3–8，兩組背對背齊納：(a) 3.3 V 與 5.1 V、輸入 ±10 V，輸出削在 +5.8 V 與 −4.0 V；(b) 6.2 V 與 15 V、輸入 ±20 V，削在 +6.9 V 與 −15.7 V。右圖預設就是 (a)。</p>
+    <p class="note"><span class="tag">補充</span>第 2 章的偏壓截波器（<a href="../ed-chapter2/index.html#s30">電子學第 2 章第 30 張</a>）要串一顆二極體和一個 \(V_\text{BIAS}\) 電源；齊納把兩者合成一顆，\(V_Z + 0.7\) V 的 0.7 V 來自另一顆順向的齊納。兩顆用不同的 \(V_Z\)，還能做出不對稱的截波準位。</p>
+    <div class="src">原書 p.134–135</div>
+    <div class="ex"><b>節末自我檢查 §3–2</b>：Section 3–2 Checkup 第 1–4 題——什麼負載電阻讓齊納電流最大｜無載與滿載的意思｜齊納順向偏壓時的壓降｜齊納截波器的串聯電阻上有多少電壓（p.135）</div>
+  </div>
+  <div class="fig">
+    <canvas id="cZlim" width="440" height="280" aria-label="齊納截波器的輸出波形"></canvas>
+    <div class="ctl"><button data-zl="one">單顆</button><button data-zl="rev">反接</button><button data-zl="b2b" class="on">背對背</button></div>
+    <div class="ctl"><label>\(V_{Z1}\) <input type="range" id="zlA" min="1" max="15" step="0.1" value="5.1"><output id="zlAv"></output></label><label>\(V_{Z2}\) <input type="range" id="zlB" min="1" max="15" step="0.1" value="3.3"><output id="zlBv"></output></label></div>
+    <div class="ctl"><label>輸入峰值 <input type="range" id="zlV" min="1" max="20" step="0.5" value="10"><output id="zlVv"></output></label></div>
+    <div class="readout" id="zlOut"></div>
+    <div class="cap">\(V_{Z1}\) 是正半週崩潰的那顆、\(V_{Z2}\) 是負半週崩潰的那顆；假設串聯電阻遠小於負載，未截到的部分等於輸入</div>
+  </div>
+</section>
+
+<!-- ================= Part 3 ================= -->
+<div class="part">Part 3　§3–3 變容二極體</div>
+
+<section class="slide" id="s15" data-part="Part 3">
+  <span class="slide-no">15</span>
+  <div class="text">
+    <div class="kicker">Part 3 · §3–3</div>
+    <h2>電壓控制的電容</h2>
+    <p>二極體的接面電容會隨逆向偏壓改變。<b>變容二極體</b>（varactor diode，也叫 varicap 或調諧二極體 tuning diode）專門利用這一點，當成電壓控制的電容，常用在通訊系統。</p>
+    <p>它永遠工作在<b>逆向偏壓</b>，摻雜設計成讓空乏區的電容盡量大：</p>
+    <ul>
+      <li>p、n 區會導電，是電容的兩片<b>極板</b>。</li>
+      <li>空乏區不導電，是兩板之間的<b>介質</b>。</li>
+    </ul>
+    <p class="note">“The depletion region acts as a capacitor dielectric because of its nonconductive characteristic.”（p.136）<br>空乏區不導電，所以扮演電容介質的角色。</p>
+    <div class="eq">\[ C = \frac{A\epsilon}{d} \]</div>
+    <p>\(A\) 是極板面積、\(\epsilon\) 是介電常數、\(d\) 是極板間距。逆向偏壓越大，空乏區越寬，相當於 \(d\) 變大，電容變小；反之變大。標稱電容從幾 pF 到幾百 pF。</p>
+    <p class="note"><span class="tag">補充</span>這就是電磁學裡的平行板電容 \(C = \epsilon_0A/d\) 加上介質（<a href="../chapter2/index.html#s34">電磁學第 2 章第 34 張</a>）。第 2 章也提過，逆向偏壓的空乏區像一個電容（<a href="../ed-chapter2/index.html#s6">電子學第 2 章第 6 張</a>）。差別在於：電磁學的 \(d\) 是固定的幾何量，變容二極體的 \(d\) 由外加電壓決定，所以電容變成電壓的函數。</p>
+    <div class="src">原書 p.136–137</div>
+  </div>
+  <div class="fig">
+    <svg viewBox="0 0 460 300" role="img" aria-label="逆向偏壓小與大時的空乏區寬度與電容">
+      <g font-size="12.5" fill="#1f2430">
+        <text x="20" y="24" font-weight="700" font-size="13">逆向偏壓小：空乏區窄 → 電容大</text>
+        <rect x="20" y="36" width="170" height="70" fill="#fbe5dc" stroke="#1f2430"/>
+        <rect x="190" y="36" width="40" height="70" fill="#fff" stroke="#1f2430"/>
+        <rect x="230" y="36" width="170" height="70" fill="#dde9f7" stroke="#1f2430"/>
+        <text x="105" y="76" text-anchor="middle">p（極板）</text><text x="315" y="76" text-anchor="middle">n（極板）</text>
+        <text x="210" y="122" text-anchor="middle" fill="#5d6472">d 小</text>
+        <text x="20" y="166" font-weight="700" font-size="13">逆向偏壓大：空乏區寬 → 電容小</text>
+        <rect x="20" y="178" width="130" height="70" fill="#fbe5dc" stroke="#1f2430"/>
+        <rect x="150" y="178" width="120" height="70" fill="#fff" stroke="#1f2430"/>
+        <rect x="270" y="178" width="130" height="70" fill="#dde9f7" stroke="#1f2430"/>
+        <text x="85" y="218" text-anchor="middle">p</text><text x="335" y="218" text-anchor="middle">n</text>
+        <text x="210" y="218" text-anchor="middle" fill="#5d6472">空乏區（介質）</text>
+        <line x1="150" y1="262" x2="270" y2="262" stroke="#5d6472"/><line x1="150" y1="256" x2="150" y2="268" stroke="#5d6472"/><line x1="270" y1="256" x2="270" y2="268" stroke="#5d6472"/>
+        <text x="210" y="282" text-anchor="middle" fill="#5d6472">d 大</text>
+      </g>
+    </svg>
+    <div class="cap">極板面積不變，空乏區寬度 \(d\) 隨逆向電壓改變（寬度為示意）</div>
+  </div>
+</section>
+
+<section class="slide" id="s16" data-part="Part 3">
+  <span class="slide-no">16</span>
+  <div class="text">
+    <div class="kicker">Part 3 · §3–3</div>
+    <h2>電容比與背對背接法</h2>
+    <p><b>電容比</b>（capacitance ratio, \(CR\)，也叫調諧比）是最小逆向電壓時的電容除以最大逆向電壓時的電容：</p>
+    <div class="eq">\[ CR = \frac{C_\text{MAX}}{C_\text{MIN}} \]</div>
+    <ul>
+      <li>n、p 區的摻雜做成均勻，讓接面處從 n 到 p 的變化很陡，而不是整流二極體那種漸變；接面的陡峭程度決定電容比。</li>
+      <li>Figure 3–24 的元件，\(V_R\) 從 1 V 到 30 V，電容從 30 pF 降到略低於 4 pF。</li>
+    </ul>
+    <p class="ex" style="margin-top:4px">順帶：Example 3–9，\(CR = 6.0\)、\(C_\text{MAX} = 22\) pF，所以逆向電壓從 2 V 加到 20 V 時，電容從 22 pF 降到 3.7 pF。</p>
+    <p><b>背對背接法</b>：單顆變容二極體用在射頻調諧時，射頻訊號會在部分週期把它順向偏壓，漏電瞬間增加；正負交替的偏壓還會產生諧波失真。兩顆背對背並同時加逆向直流電壓，射頻讓兩顆輪流變成高、低電容，總電容就不受射頻振幅影響。</p>
+    <p class="note"><span class="tag">補充</span>空乏區寬度和電壓不成正比：陡接面的電容大約隨 \((V_R + V_\text{bi})^{-1/2}\) 變化（\(V_\text{bi}\) 約等於障壁電位），超陡接面的指數更大、電容比也更大。這種冪次律在對數座標上近似一條直線。</p>
+    <div class="src">原書 p.137–138</div>
+  </div>
+  <div class="fig">
+    <canvas id="cCV" width="440" height="250" aria-label="電容對逆向電壓的曲線示意"></canvas>
+    <div class="cap">Figure 3–24 的兩個端點（1 V 約 30 pF、30 V 略低於 4 pF），中間以對數座標的直線連起來（示意）</div>
+    <svg viewBox="0 0 460 110" role="img" aria-label="兩顆變容二極體背對背接法">
+      <g font-size="12" fill="#1f2430">
+        <line x1="60" y1="50" x2="140" y2="50" stroke="#1f2430" stroke-width="2"/>
+        <path d="M140 32 L140 68 L176 50 Z" fill="#1f2430"/>
+        <line x1="178" y1="32" x2="178" y2="68" stroke="#1f2430" stroke-width="3"/>
+        <line x1="186" y1="32" x2="186" y2="68" stroke="#1f2430" stroke-width="3"/>
+        <line x1="186" y1="50" x2="274" y2="50" stroke="#1f2430" stroke-width="2"/>
+        <line x1="274" y1="32" x2="274" y2="68" stroke="#1f2430" stroke-width="3"/>
+        <line x1="282" y1="32" x2="282" y2="68" stroke="#1f2430" stroke-width="3"/>
+        <path d="M320 32 L320 68 L284 50 Z" fill="#1f2430"/>
+        <line x1="320" y1="50" x2="400" y2="50" stroke="#1f2430" stroke-width="2"/>
+        <line x1="230" y1="50" x2="230" y2="88" stroke="#d9542b" stroke-width="1.6"/>
+        <text x="230" y="104" text-anchor="middle" fill="#d9542b">共同陰極：接逆向直流偏壓</text>
+        <text x="230" y="22" text-anchor="middle" fill="#5d6472">兩顆變容二極體，陰極接在一起</text>
+      </g>
+    </svg>
+    <div class="cap">背對背接法（Figure 3–25 的概念，示意）</div>
+  </div>
+</section>
+
+<section class="slide" id="s17" data-part="Part 3">
+  <span class="slide-no">17</span>
+  <div class="text">
+    <div class="kicker">Part 3 · §3–3</div>
+    <h2>用電壓調諧 LC 共振</h2>
+    <p>VHF、UHF、衛星接收器和手機通訊都用到變容二極體。把它和電感組成並聯共振電路，就是一個<b>帶通濾波器</b>，共振頻率</p>
+    <div class="eq">\[ f_r \cong \frac{1}{2\pi\sqrt{LC}} \]</div>
+    <ul>
+      <li>變容二極體提供全部的可變電容，用電位器調它的逆向偏壓，就能調整共振頻率。</li>
+      <li>兩顆耦合電容在共振頻率下的電抗可忽略，只用來擋直流：一顆不讓直流流回訊號源，一顆不讓直流流到負載。</li>
+      <li>偏壓要有良好的電壓與溫度穩定度，否則頻率會漂移。</li>
+    </ul>
+    <p class="ex" style="margin-top:4px">順帶：Example 3–10，某變容二極體在 0 V 時約 40 pF、2 V 時 22 pF，\(CR\) 至少 5.0，所以 20 V 時是 4.4 pF；配 \(L = 2\) mH，共振頻率從 563 kHz 調到 1.7 MHz，幾乎涵蓋整個 AM 廣播頻段。模擬的結果是 558 kHz 與 1.69 MHz。</p>
+    <p class="note"><span class="tag">補充</span>LC 電路是電學版的彈簧振子：\(\omega_0 = 1/\sqrt{LC}\) 對應古典力學的 \(\omega_0 = \sqrt{k/m}\)（<a href="../cm-lecture3/index.html#s10">古典力學 Lecture 3 第 10 張</a>；帶通濾波器只讓共振頻率附近通過，就是電路版的共振，<a href="../cm-lecture3/index.html#s27">第 27 張</a>），電感扮演質量、\(1/C\) 扮演彈簧常數；調偏壓就是換一根更硬或更軟的彈簧。也因為 \(f \propto 1/\sqrt{C}\)，頻率要變 3 倍，電容得變約 9 倍（AM 頻段約 530–1700 kHz，需要約 10 倍）。</p>
+    <div class="src">原書 p.138–140</div>
+    <div class="ex"><b>節末自我檢查 §3–3</b>：Section 3–3 Checkup 第 1–5 題——變容二極體的關鍵特性｜工作在哪種偏壓｜哪個部位產生電容｜逆向電壓增加時電容怎麼變｜電容比的定義（p.140）。⚠️ 第 4 題要讀者看「Figure 3–22(c)」，但 Figure 3–22 只有 (a)、(b)；電容對電壓的曲線是 Figure 3–24。</div>
+  </div>
+  <div class="fig">
+    <canvas id="cVarC" width="440" height="170" aria-label="電容對逆向偏壓"></canvas>
+    <canvas id="cVarF" width="440" height="170" aria-label="共振頻率對逆向偏壓"></canvas>
+    <div class="ctl"><label>逆向偏壓 \(V_R\) <input type="range" id="vaV" min="0" max="20" step="0.1" value="2"><output id="vaVv"></output></label></div>
+    <div class="readout" id="vaOut"></div>
+    <div class="cap">Example 3–10 的數值（\(L\) = 2 mH；0 V 40 pF、2 V 22 pF、20 V 4.4 pF）；補充：中間的電容用冪次律內插，是示意</div>
+  </div>
+</section>
+
+<!-- ================= Part 4 ================= -->
+<div class="part">Part 4　§3–4 光學二極體</div>
+
+<section class="slide" id="s18" data-part="Part 4">
+  <span class="slide-no">18</span>
+  <div class="text">
+    <div class="kicker">Part 4 · §3–4</div>
+    <h2>LED：復合放出光子</h2>
+    <p><b>發光二極體</b>（light-emitting diode, LED）順向偏壓時，電子從 n 型材料越過接面，和 p 型材料的電洞復合。導帶的自由電子能量比價帶的電洞高：</p>
+    <p class="note">“When recombination takes place, the recombining electrons release energy in the form of photons.”（p.141）<br>電子電洞復合時，復合的電子以光子的形式放出能量。</p>
+    <ul>
+      <li>放出的光接近單色，顏色取決於<b>能隙</b>（band gap）；有大面積的外露表面讓光射出。這個過程叫<b>電致發光</b>（electroluminescence）。</li>
+      <li>摻雜時加入不同的雜質來決定波長，也就決定顏色；有些 LED 發出波長比可見光長的紅外光（IR）。</li>
+    </ul>
+    <p><b>材料的演進</b>：最早的 GaAs LED 發不可見的紅外光；之後 GaAsP 做出可見紅光，GaP 基板讓它更亮，也能做橘光、淡綠光；GaAlAsP、InGaAlP 做出超亮的紅、橘、黃、綠光；藍光有 SiC 與超亮的 GaN，InGaN 做高亮度綠光與藍光。<b>白光 LED</b> 是在藍光 GaN 上塗螢光粉，吸收藍光再發出白光。</p>
+    <div class="src">原書 p.141–142</div>
+  </div>
+  <div class="fig">
+    <svg viewBox="0 0 460 290" role="img" aria-label="能帶圖上電子從導帶落到價帶放出光子">
+      <defs><marker id="mPh" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#b7791f"/></marker>
+      <marker id="mEl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#2d7dd2"/></marker></defs>
+      <g font-size="12.5" fill="#1f2430">
+        <rect x="30" y="40" width="300" height="50" fill="#dde9f7"/>
+        <text x="40" y="70">導帶（自由電子）</text>
+        <rect x="30" y="190" width="300" height="50" fill="#fbe5dc"/>
+        <text x="40" y="220">價帶（電洞）</text>
+        <line x1="350" y1="90" x2="350" y2="190" stroke="#5d6472" stroke-width="1.3"/>
+        <line x1="342" y1="90" x2="358" y2="90" stroke="#5d6472"/><line x1="342" y1="190" x2="358" y2="190" stroke="#5d6472"/>
+        <text x="364" y="136" fill="#5d6472">能隙</text>
+        <text x="364" y="154" fill="#5d6472">（決定顏色）</text>
+        <circle cx="200" cy="80" r="8" fill="#2d7dd2"/><text x="200" y="84" text-anchor="middle" fill="#fff" font-size="11">−</text>
+        <circle cx="200" cy="200" r="8" fill="#fff" stroke="#d9542b" stroke-width="2"/><text x="200" y="204" text-anchor="middle" fill="#d9542b" font-size="11">+</text>
+        <line x1="200" y1="92" x2="200" y2="186" stroke="#2d7dd2" stroke-width="2" marker-end="url(#mEl)"/>
+        <path d="M212 140 q8 -10 16 0 t16 0 t16 0 t16 0 t16 0 t16 0" fill="none" stroke="#b7791f" stroke-width="2.2" marker-end="url(#mPh)"/>
+        <text x="270" y="128" text-anchor="middle" fill="#b7791f">光子</text>
+        <text x="120" y="140" text-anchor="middle" fill="#2d7dd2">電子落入電洞</text>
+        <text x="180" y="272" text-anchor="middle" fill="#5d6472">順向偏壓把電子推過接面，復合時放出光</text>
+      </g>
+    </svg>
+    <div class="cap">電致發光（示意）：能量差變成光子</div>
+  </div>
+</section>
+
+<section class="slide" id="s19" data-part="Part 4">
+  <span class="slide-no">19</span>
+  <div class="text">
+    <div class="kicker">Part 4 · §3–4</div>
+    <h2>能隙決定顏色</h2>
+    <p>書中各色 LED 正規化輸出的峰值波長：紅 660 nm、黃 590 nm、綠 540 nm、藍 460 nm；紅外 LED 在 940 nm。</p>
+    <p>不同顏色的 LED 需要不同的順向電壓：紅光最低、越往藍光越高，紅光約 2 V，藍光 3 V 到 4 V。不論電壓多少，一般需要 20 mA 到 30 mA 的電流。</p>
+    <p class="note warn">⚠️ p.142 說 LED 的最大順向電壓一般在 1.2 V 到 3.2 V 之間，但 p.148 說藍光要 3–4 V，Figure 3–39 的藍光曲線在 20 mA 時也約 3.6 V；3.2 V 的上限對藍光不成立。</p>
+    <p class="note"><span class="tag">補充</span>光子能量 \(E = hc/\lambda\)，波長以 nm 計時 \(E(\text{eV}) \approx 1240/\lambda\)。紅光 660 nm 約 1.9 eV、藍光 460 nm 約 2.7 eV，和「越往藍越高」的趨勢一致：每個電子至少要被推高一個能隙的電位能，才放得出那個能量的光子，所以順向電壓至少要差不多等於能隙（以伏特計）。</p>
+    <div class="src">原書 p.142–143、148</div>
+  </div>
+  <div class="fig">
+    <canvas id="cLam" width="440" height="290" aria-label="拖動波長，看顏色與光子能量"></canvas>
+    <div class="ctl"><label>波長 \(\lambda\) <input type="range" id="lmL" min="380" max="1000" step="5" value="660"><output id="lmLv"></output></label></div>
+    <div class="readout" id="lmOut"></div>
+    <div class="cap">上：光譜與書中各 LED 的峰值；下：補充，\(E \approx 1240/\lambda\)。顏色條是螢幕上的近似色</div>
+  </div>
+</section>
+
+<section class="slide" id="s20" data-part="Part 4">
+  <span class="slide-no">20</span>
+  <div class="text">
+    <div class="kicker">Part 4 · §3–4</div>
+    <h2>偏壓、光輸出與光的度量</h2>
+    <ul>
+      <li>LED 的順向電壓比矽二極體大得多；逆向崩潰電壓卻小得多，典型值 3 V 到 10 V。</li>
+      <li>順向電流夠大才發光，輸出的光功率<b>正比於順向電流</b>；溫度越高，光越弱。</li>
+      <li>LED 是有方向性的光源，輻射大致垂直於發光面，可用透鏡、擴散膜改變視角。</li>
+    </ul>
+    <p>描述光有兩個量：</p>
+    <ul>
+      <li><b>輻射強度</b>（radiant intensity）\(I_e\)：每單位立體角（steradian, sr）的輸出功率，單位 mW/sr。符號別和電流搞混。</li>
+      <li><b>輻照度</b>（irradiance）\(E\)：距離 LED 某處，每單位面積收到的功率，單位 mW/cm²。光電二極體的反應取決於它收到的輻照度。</li>
+    </ul>
+    <p>書中的 TSMF1000 紅外 LED：逆向最大只有 5 V、順向最大 100 mA，20 mA 時順向壓降約 1.3 V、輻射強度 5 mW/sr，峰值在 870 nm。</p>
+    <p class="ex" style="margin-top:4px">順帶：Example 3–11 從它的曲線讀出：最大輸出 35 mW 時 910 nm 的輻射功率約 8.75 mW；20 mA 時 \(V_F \cong 1.25\) V；40 mA 時 \(I_e \cong 10\) mW/sr。</p>
+    <p class="note"><span class="tag">補充</span>點光源的功率均勻分到立體角上，所以距離 \(r\) 處的輻照度約為 \(I_e/r^2\)。這和庫侖定律、高斯定律的平方反比是同一種幾何：通量分攤在面積正比於 \(r^2\) 的球面上（<a href="../chapter2/index.html#s11">電磁學第 2 章第 11 張</a>）。</p>
+    <div class="src">原書 p.142–145</div>
+  </div>
+  <div class="fig">
+    <svg viewBox="0 0 460 290" role="img" aria-label="輻射強度與輻照度的示意">
+      <g font-size="12.5" fill="#1f2430">
+        <circle cx="50" cy="150" r="10" fill="#b7791f"/>
+        <text x="50" y="186" text-anchor="middle" fill="#5d6472">LED</text>
+        <line x1="50" y1="150" x2="250" y2="95" stroke="#b7791f" stroke-width="1.3"/>
+        <line x1="50" y1="150" x2="250" y2="205" stroke="#b7791f" stroke-width="1.3"/>
+        <line x1="50" y1="150" x2="420" y2="48" stroke="#b7791f" stroke-width="1" stroke-dasharray="4 4"/>
+        <line x1="50" y1="150" x2="420" y2="252" stroke="#b7791f" stroke-width="1" stroke-dasharray="4 4"/>
+        <ellipse cx="250" cy="150" rx="12" ry="55" fill="#fff4dc" stroke="#b7791f" stroke-width="1.6"/>
+        <ellipse cx="420" cy="150" rx="20" ry="102" fill="#fff4dc" stroke="#b7791f" stroke-width="1.6"/>
+        <path d="M80 142 A30 30 0 0 1 80 158" fill="none" stroke="#6b5bb5" stroke-width="2"/>
+        <text x="100" y="128" fill="#6b5bb5">立體角</text>
+        <text x="250" y="80" text-anchor="middle">距離 r</text>
+        <text x="420" y="36" text-anchor="middle">距離 2r</text>
+        <text x="250" y="230" text-anchor="middle" font-size="12">面積 A</text>
+        <text x="420" y="270" text-anchor="middle" font-size="12">面積 4A</text>
+        <text x="30" y="24">I<tspan baseline-shift="sub" font-size="9">e</tspan>：每 sr 的功率（mW/sr）</text>
+        <text x="30" y="44">E：每 cm² 收到的功率（mW/cm²）</text>
+        <text x="230" y="288" text-anchor="middle" fill="#5d6472" font-size="12">同一束光，距離加倍、面積變 4 倍，E 變 1/4（補充）</text>
+      </g>
+    </svg>
+    <div class="cap">輻射強度看光源本身，輻照度看接收的地方</div>
+  </div>
+</section>
+
+<section class="slide" id="s21" data-part="Part 4">
+  <span class="slide-no">21</span>
+  <div class="text">
+    <div class="kicker">Part 4 · §3–4</div>
+    <h2>LED 陣列與限流電阻</h2>
+    <p>LED 的應用很多：</p>
+    <ul>
+      <li><b>七段顯示器</b>：每段一顆 LED，選擇性地順偏某些段就能顯示 0–9 與小數點；有共陽極與共陰極兩種接法。</li>
+      <li><b>紅外 LED</b>：電視、車庫門的遙控器（每個按鍵一組編碼），以及光耦合、位置編碼器、工業計數。</li>
+      <li><b>高亮度 LED</b>：交通號誌、車燈、看板、居家照明。交通號誌的 LED 陣列比白熾燈泡更亮、壽命以年計而不是以月計、耗能少約 90%。</li>
+    </ul>
+    <p><b>陣列怎麼接</b>：全部串聯不實際，一顆斷路全部都熄；全部並聯，每顆都要一顆限流電阻。所以通常接成<b>串並聯</b>來減少電阻數量；高功率陣列則改用 IC 穩壓器調整電流，比較省電、也比較不熱。</p>
+    <p class="ex" style="margin-top:4px">順帶：Example 3–12，用 12 V 推 60 顆綠光 LED（20 mA 時約 2.5 V）：每支串 3 顆，電阻上剩 4.5 V，\(R_\text{LIMIT} = 4.5\ \text{V}/20\ \text{mA} = 225\ \Omega\)，共 20 支。右圖預設就是這一題。</p>
+    <p class="note"><span class="tag">補充</span>寫成一般式：一支串 \(n\) 顆時 \(R_\text{LIMIT} = (V_S - nV_F)/I_F\)，條件是 \(nV_F < V_S\)。書中只代數字。</p>
+    <div class="src">原書 p.146–149</div>
+  </div>
+  <div class="fig">
+    <canvas id="cArr" width="440" height="270" aria-label="LED 陣列：每支串聯顆數與限流電阻"></canvas>
+    <div class="ctl"><label>每支串聯 <input type="range" id="arN" min="1" max="6" step="1" value="3"><output id="arNv"></output></label><label>\(V_F\) <input type="range" id="arF" min="1.8" max="3.6" step="0.1" value="2.5"><output id="arFv"></output></label></div>
+    <div class="readout" id="arOut"></div>
+    <div class="cap">\(V_S\) = 12 V、共 60 顆、\(I_F\) = 20 mA（Example 3–12 的條件）</div>
+  </div>
+</section>
+
+<section class="slide" id="s22" data-part="Part 4">
+  <span class="slide-no">22</span>
+  <div class="text">
+    <div class="kicker">Part 4 · §3–4</div>
+    <h2>顯示器與白光</h2>
+    <p><b>LED 顯示器</b>：全彩螢幕的每個<b>像素</b>（pixel）是一組高亮度的紅、綠、藍 LED，螢幕由數千個這樣的 RGB 像素組成。</p>
+    <ul>
+      <li>紅綠藍是原色，以不同比例混合可以產生可見光譜中的任何顏色。</li>
+      <li>每顆 LED 的亮度靠順向電流獨立調整。</li>
+      <li>有些電視再加一顆黃色（RGBY）。</li>
+    </ul>
+    <p><b>白光 LED</b>：大多是藍光 GaN LED 加上偏黃的螢光粉。黃光刺激眼睛的紅、綠感受器，和藍光混在一起看起來就是白色。</p>
+    <p><b>照明</b>：照明用 LED 每瓦可達 50–60 流明，約是標準白熾燈泡的五倍效率，很多型式可以直接裝在 120 V 的標準燈座。車燈用的 LED 在惡劣天氣下更容易被看見，壽命可達白熾燈的 100 倍。</p>
+    <div class="src">原書 p.143–144、149–150</div>
+  </div>
+  <div class="fig">
+    <svg viewBox="0 0 460 290" role="img" aria-label="RGB 像素與白光 LED 的組成">
+      <g font-size="12.5" fill="#1f2430">
+        <text x="110" y="24" text-anchor="middle" font-weight="700" font-size="13">一個 RGB 像素</text>
+        <rect x="30" y="38" width="160" height="110" rx="10" fill="#2b2f38"/>
+        <rect x="46" y="54" width="36" height="78" rx="6" fill="#e0453a"/>
+        <rect x="92" y="54" width="36" height="78" rx="6" fill="#3fae5a"/>
+        <rect x="138" y="54" width="36" height="78" rx="6" fill="#3a6fe0"/>
+        <text x="110" y="170" text-anchor="middle" fill="#5d6472">各自調電流 → 混出任意顏色</text>
+        <text x="340" y="24" text-anchor="middle" font-weight="700" font-size="13">白光 LED</text>
+        <rect x="270" y="38" width="140" height="44" rx="8" fill="#3a6fe0"/>
+        <text x="340" y="65" text-anchor="middle" fill="#fff">藍光 GaN 晶片</text>
+        <rect x="270" y="90" width="140" height="44" rx="8" fill="#f2d14b"/>
+        <text x="340" y="117" text-anchor="middle">偏黃的螢光粉</text>
+        <text x="340" y="160" text-anchor="middle" fill="#5d6472">藍 ＋ 黃 → 看起來是白色</text>
+        <line x1="30" y1="200" x2="430" y2="200" stroke="#e2ded5"/>
+        <text x="230" y="228" text-anchor="middle">照明效率：LED 每瓦 50–60 流明</text>
+        <rect x="80" y="244" width="300" height="16" rx="4" fill="#f3f0e9"/>
+        <rect x="80" y="244" width="300" height="16" rx="4" fill="#1f6f5c"/>
+        <rect x="80" y="266" width="60" height="16" rx="4" fill="#b9b4a8"/>
+        <text x="390" y="257" fill="#1f6f5c" font-size="12">LED</text>
+        <text x="150" y="279" fill="#5d6472" font-size="12">白熾燈（約 1/5）</text>
+      </g>
+    </svg>
+    <div class="cap">像素與白光的組成（示意）</div>
+  </div>
+</section>
+
+<section class="slide" id="s23" data-part="Part 4">
+  <span class="slide-no">23</span>
+  <div class="text">
+    <div class="kicker">Part 4 · §3–4</div>
+    <h2>OLED 與量子點</h2>
+    <p><b>有機 LED</b>（organic LED, OLED）由兩或三層有機分子（含碳）或聚合物構成，加電壓就發光，這個過程叫<b>電致磷光</b>（electrophosphorescence）。它用分子軌域扮演無機 LED 價帶、導帶的角色，光的顏色取決於發光層的有機分子。</p>
+    <ul>
+      <li>陰極與陽極之間有電流時，電子送進發光層、從導電層移走而留下電洞，兩者在兩層交界附近復合，光穿過透明的陰極射出；陽極和基板也透明時，光往兩面發出。</li>
+      <li>能像噴墨印刷一樣噴在基板上，成本大幅降低，可做成大型顯示器；效率與功耗優於一般 LED，壽命結束後可回收。全世界約 20% 的電力用在照明，省照明用電的影響很大。</li>
+    </ul>
+    <p><b>量子點</b>（quantum dots）是矽、鍺、硫化鎘、硒化鎘、磷化銦等半導體做成的奈米晶體，直徑只有 1 nm 到 12 nm。</p>
+    <ul>
+      <li>尺寸太小，電子與電洞被侷限，出現量子效應：<b>能隙取決於點的大小</b>。小的點能隙大、發藍光；大的點能隙小、發紅光。</li>
+      <li>量子點不是二極體，但能用來做 LED 與顯示器：它吸收高能量的藍光，以較低能量的光重新發出，不損失入射光，所以能控制顏色而不犧牲效率。</li>
+    </ul>
+    <div class="src">原書 p.150–151</div>
+  </div>
+  <div class="fig">
+    <svg viewBox="0 0 460 300" role="img" aria-label="OLED 的層狀結構與大小不同的量子點">
+      <defs><marker id="mLt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#b7791f"/></marker></defs>
+      <g font-size="12.5" fill="#1f2430">
+        <text x="236" y="24" font-weight="700" font-size="13">OLED（兩層型）</text>
+        <text x="236" y="42" font-size="12" fill="#b7791f">光從透明陰極射出</text>
+        <rect x="40" y="34" width="180" height="24" fill="#eef3fb" stroke="#5d6472"/><text x="130" y="51" text-anchor="middle">陰極（透明）</text>
+        <rect x="40" y="58" width="180" height="30" fill="#fbe5dc" stroke="#5d6472"/><text x="130" y="78" text-anchor="middle">發光層</text>
+        <rect x="40" y="88" width="180" height="30" fill="#dde9f7" stroke="#5d6472"/><text x="130" y="108" text-anchor="middle">導電層</text>
+        <rect x="40" y="118" width="180" height="24" fill="#f3f0e9" stroke="#5d6472"/><text x="130" y="135" text-anchor="middle">陽極</text>
+        <rect x="40" y="142" width="180" height="20" fill="#e2ded5" stroke="#5d6472"/><text x="130" y="157" text-anchor="middle" font-size="11.5">基板</text>
+        <line x1="90" y1="34" x2="90" y2="8" stroke="#b7791f" stroke-width="2" marker-end="url(#mLt)"/>
+        <line x1="170" y1="34" x2="170" y2="8" stroke="#b7791f" stroke-width="2" marker-end="url(#mLt)"/>
+        <text x="240" y="92" fill="#d9542b" font-size="12">← 交界附近復合發光</text>
+        <text x="230" y="196" text-anchor="middle" font-weight="700" font-size="13">量子點：越小越藍</text>
+        <circle cx="80" cy="244" r="9" fill="#3a6fe0"/>
+        <circle cx="150" cy="244" r="15" fill="#3fae5a"/>
+        <circle cx="235" cy="244" r="21" fill="#e8b630"/>
+        <circle cx="335" cy="244" r="28" fill="#e0453a"/>
+        <text x="80" y="290" text-anchor="middle" font-size="12" fill="#5d6472">小：能隙大</text>
+        <text x="335" y="290" text-anchor="middle" font-size="12" fill="#5d6472">大：能隙小</text>
+        <text x="410" y="248" font-size="12" fill="#5d6472">1–12 nm</text>
+      </g>
+    </svg>
+    <div class="cap">層的順序與大小比例為示意</div>
+  </div>
+</section>
+
+<section class="slide" id="s24" data-part="Part 4">
+  <span class="slide-no">24</span>
+  <div class="text">
+    <div class="kicker">Part 4 · §3–4</div>
+    <h2>光電二極體</h2>
+    <p><b>光電二極體</b>（photodiode）工作在<b>逆向偏壓</b>，有一個小透明窗讓光照到 pn 接面；逆向光電流記作 \(I_\lambda\)。</p>
+    <ul>
+      <li>和整流二極體一樣，逆偏時有很小的漏電流，來自空乏區中熱產生的電子電洞對。</li>
+      <li>不同的是，接面照到光時，逆向電流隨光強增加。光強以輻照度（mW/cm²）表示，輻照度越大，逆向電流越大；光照到時，逆向電流正比於輻照度。</li>
+    </ul>
+    <p class="note">“When there is no incident light, the reverse current, \(I_\lambda\), is almost negligible and is called the dark current.”（p.152）<br>沒有入射光時，逆向電流 \(I_\lambda\) 幾乎可以忽略，稱為暗電流。</p>
+    <p>所以光電二極體可以當成光控的可變電阻：</p>
+    <div class="eq">\[ R_R = \frac{V_R}{I_\lambda} \]</div>
+    <p>書中某元件在 \(V_R = 10\) V、0.5 mW/cm² 時約 1.4 μA，\(R_R = 7.14\) MΩ；20 mW/cm² 時約 55 μA，\(R_R = 182\) kΩ。</p>
+    <p class="note"><span class="tag">補充</span>LED 是「電子電洞復合 → 光子」，光電二極體是「光子 → 電子電洞對」，方向相反。另外，Figure 3–44(b) 的每條曲線幾乎不隨 \(V_R\) 變，所以它其實比較像「由光控制的電流源」；換算成 \(R_R\) 只是方便理解。</p>
+    <div class="src">原書 p.151–153</div>
+  </div>
+  <div class="fig">
+    <canvas id="cPd" width="440" height="280" aria-label="拖動輻照度，看光電流與等效電阻"></canvas>
+    <div class="ctl"><label>輻照度 \(E\) <input type="range" id="pdE" min="0" max="20" step="0.5" value="0.5"><output id="pdEv"></output></label></div>
+    <div class="readout" id="pdOut"></div>
+    <div class="cap">\(V_R\) = 10 V；補充：用書中 0.5 與 20 mW/cm² 兩個讀數連成直線（0 附近的暗電流為示意）</div>
+  </div>
+</section>
+
+<section class="slide" id="s25" data-part="Part 4">
+  <span class="slide-no">25</span>
+  <div class="text">
+    <div class="kicker">Part 4 · §3–4</div>
+    <h2>讀光電二極體規格表</h2>
+    <p>書中以 TEMD1000 為例：</p>
+    <ul>
+      <li>最大逆向電壓 60 V；\(V_R = 10\) V 時暗電流典型 1 nA。暗電流隨逆向電壓與溫度增加。</li>
+      <li><b>光譜靈敏度</b>：對不同波長的反應不同，有一個最靈敏的波長。</li>
+      <li><b>角度響應</b>：光偏離元件的正前方時，靈敏度下降。</li>
+    </ul>
+    <p class="ex" style="margin-top:4px">順帶：Example 3–13，(a) 10 V 時的最大暗電流是 10 nA；(b) 1 mW/cm²、850 nm、偏離 10°、5 V 時，逆向光電流約 6.62 μA。</p>
+    <p class="note warn">⚠️ 書中有三處不一致：峰值靈敏度的波長，內文寫 950 nm、規格表的表格寫 900 nm、圖上看起來約 940 nm；偏 10° 的靈敏度，內文說約最大值的 82%，Example 3–13 卻用 0.92；例題中間寫的「0.6(12 μA) = 72 μA」應為 7.2 μA（最後答案 6.62 μA 是用 7.2 μA 算的）。</p>
+    <p class="note"><span class="tag">補充</span>光電流正比於每秒入射的光子數，也就是輻照度。規格表上的「絕對光譜靈敏度」（A/W）就是這個比例常數：TEMD1000 在 870 nm 是 0.60 A/W。</p>
+    <div class="src">原書 p.153–154</div>
+    <div class="ex"><b>節末自我檢查 §3–4</b>：Section 3–4 Checkup 第 1–9 題——依發光光譜分的兩種 LED｜可見光與紅外光誰的波長長｜LED 的偏壓｜順向電流增加時發光怎麼變｜「LED 的順向壓降是 0.7 V」的是非題｜什麼是像素｜光電二極體的偏壓｜輻照度增加時內部逆向電阻怎麼變｜什麼是暗電流（p.154–155）</div>
+  </div>
+  <div class="fig">
+    <table class="mini">
+      <tr><th>項目</th><th>TEMD1000</th></tr>
+      <tr><td>最大逆向電壓</td><td>60 V</td></tr>
+      <tr><td>暗電流（\(V_R\) = 10 V）</td><td>典型 1 nA；Example 3–13 取最大 10 nA</td></tr>
+      <tr><td>絕對光譜靈敏度</td><td>0.60 A/W（870 nm）</td></tr>
+      <tr><td>峰值靈敏度的波長</td><td>⚠️ 內文 950 nm／表格 900 nm／圖約 940 nm</td></tr>
+      <tr><td>偏 10° 的相對靈敏度</td><td>⚠️ 內文約 82%／例題 0.92</td></tr>
+    </table>
+    <div class="cap">Figure 3–46 的重點（整理成表，只列書中給的數字）</div>
+  </div>
+</section>
+
+<!-- ================= Part 5 ================= -->
+<div class="part">Part 5　§3–5 太陽能電池</div>
+
+<section class="slide" id="s26" data-part="Part 5">
+  <span class="slide-no">26</span>
+  <div class="text">
+    <div class="kicker">Part 5 · §3–5</div>
+    <h2>光伏效應</h2>
+    <p class="note">“The photovoltaic effect is the basic physical process by which a solar cell converts sunlight into electricity.”（p.155）<br>光伏效應是太陽能電池把陽光轉成電的基本物理過程。</p>
+    <p><b>太陽能電池</b>（solar cell）通常不被當成二極體，但它的關鍵就是一個 pn 接面，而且不加偏壓。</p>
+    <ul>
+      <li><b>運作</b>：光子穿進電池，以足夠能量撞擊接面附近的矽原子，把電子打出價帶，留下電洞；所需的能量就是能隙，矽是 1.12 eV。空乏區的電場把 p 區的自由電子掃到 n 區、n 區的電洞掃到 p 區，電子在 n 區、電洞在 p 區累積，上下接點之間就有電壓。</li>
+      <li>接上負載，電子從 n 區經頂面柵線、負載流回底面進入 p 區和電洞復合；陽光持續產生新的電子電洞對，電流就持續。</li>
+      <li><b>結構</b>：最普遍的是結晶矽電池。n 區比 p 區薄得多，讓光穿透到 p 區；頂面是極細的導電柵線，讓矽表面盡量多曝光、又讓電子走的路短；底面整片接點；頂面加抗反射膜，最後貼上玻璃或透明塑膠防風雨。整顆約蛋殼厚。</li>
+    </ul>
+    <p class="note"><span class="tag">補充</span>LED（復合 → 光子）、光電二極體與太陽能電池（光子 → 電子電洞對）都繞著同一個能隙轉：光電二極體加逆偏當感測器，太陽能電池不加偏壓當電源。</p>
+    <div class="src">原書 p.155–156</div>
+  </div>
+  <div class="fig">
+    <svg viewBox="0 0 460 300" role="img" aria-label="太陽能電池的剖面與電子、電洞的去向">
+      <defs><marker id="mSn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#b7791f"/></marker>
+      <marker id="mSe" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#2d7dd2"/></marker>
+      <marker id="mSh" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#d9542b"/></marker></defs>
+      <g font-size="12" fill="#1f2430">
+        <rect x="40" y="62" width="300" height="12" fill="#e8f1f7" stroke="#9fb8c8"/><text x="350" y="72">玻璃</text>
+        <rect x="40" y="74" width="300" height="6" fill="#4b5a8a"/><text x="350" y="84">抗反射膜</text>
+        <g fill="#5d6472"><rect x="70" y="80" width="6" height="8"/><rect x="130" y="80" width="6" height="8"/><rect x="190" y="80" width="6" height="8"/><rect x="250" y="80" width="6" height="8"/><rect x="310" y="80" width="6" height="8"/></g>
+        <text x="350" y="100">柵線（負接點）</text>
+        <rect x="40" y="88" width="300" height="30" fill="#dde9f7" stroke="#1f2430"/>
+        <text x="60" y="108" font-weight="700">n（很薄）</text>
+        <rect x="40" y="118" width="300" height="12" fill="#fff" stroke="#1f2430" stroke-dasharray="3 3"/>
+        <text x="350" y="128">空乏區</text>
+        <rect x="40" y="130" width="300" height="110" fill="#fbe5dc" stroke="#1f2430"/>
+        <text x="60" y="230" font-weight="700">p（較厚）</text>
+        <rect x="40" y="240" width="300" height="12" fill="#5d6472"/><text x="350" y="250">底面接點（正）</text>
+        <line x1="150" y1="20" x2="170" y2="150" stroke="#b7791f" stroke-width="2" marker-end="url(#mSn)"/>
+        <text x="130" y="30" fill="#b7791f">光子</text>
+        <circle cx="176" cy="158" r="7" fill="#2d7dd2"/>
+        <circle cx="200" cy="170" r="7" fill="#fff" stroke="#d9542b" stroke-width="2"/>
+        <line x1="176" y1="148" x2="176" y2="104" stroke="#2d7dd2" stroke-width="2" marker-end="url(#mSe)"/>
+        <line x1="200" y1="180" x2="200" y2="224" stroke="#d9542b" stroke-width="2" marker-end="url(#mSh)"/>
+        <text x="186" y="104" fill="#2d7dd2">電子 → n 區</text>
+        <text x="210" y="222" fill="#d9542b">電洞 → p 區</text>
+        <text x="190" y="284" text-anchor="middle" fill="#5d6472">上下接點之間出現約 0.5–0.6 V</text>
+      </g>
+    </svg>
+    <div class="cap">結晶矽電池的剖面（厚度比例為示意）</div>
+  </div>
+</section>
+
+<section class="slide" id="s27" data-part="Part 5">
+  <span class="slide-no">27</span>
+  <div class="text">
+    <div class="kicker">Part 5 · §3–5</div>
+    <h2>最大功率點</h2>
+    <p>電池面積一般 100 cm² 到 225 cm²，矽電池可用的電壓約 0.5–0.6 V。</p>
+    <ul>
+      <li>端電壓只稍微受光強影響，<b>電流隨光強增加</b>：100 cm² 的電池在 1000 W/m² 下最大約 2 A。</li>
+      <li>負載決定工作點（\(R_L = V/I\)）；某個光強下的最大功率出現在曲線的「膝點」區。</li>
+      <li>溫度升高時輸出電壓下降，電流只受一點影響。</li>
+    </ul>
+    <p><b>最大功率點追蹤</b>（maximum power point tracking, MPPT）：太陽能系統的負載通常是充電控制器或變流器，它偵測工作點、調整負載，讓工作點留在膝點。書中最強光的曲線，最大功率點是 0.5 V、1.5 A，負載 0.33 Ω；光變弱到另一條曲線，要維持最大功率就得改成 \(0.5\ \text{V}/0.8\ \text{A} = 0.625\ \Omega\)。負載不改的話，電壓會掉到 \((0.8\ \text{A})(0.33\ \Omega) = 0.264\) V。</p>
+    <p class="note warn">⚠️ 書中這一式把單位印成 0.33 W，應為 0.33 Ω。</p>
+    <p class="note"><span class="tag">補充</span>最大功率點的條件：\(P = VI\)，令 \(dP/dV = 0\) 得 \(V/I = -dV/dI\)，負載電阻等於曲線在該點的動態電阻大小，所以落在膝點。照書上的數字，負載不跟著改，功率從約 0.4 W 掉到約 0.21 W，將近一半。溫度效應約 −2 mV/°C，和<a href="../ed-chapter2/index.html#s10">電子學第 2 章第 10 張</a>障壁電位的溫度效應一致。</p>
+    <div class="src">原書 p.157</div>
+  </div>
+  <div class="fig">
+    <canvas id="cSol" width="440" height="300" aria-label="太陽能電池的 V-I 曲線、負載線與最大功率點"></canvas>
+    <div class="ctl"><label>光強 <input type="range" id="soS" min="20" max="100" step="1" value="100"><output id="soSv"></output></label><label>\(R_L\) <input type="range" id="soR" min="0.1" max="1.5" step="0.01" value="0.33"><output id="soRv"></output></label></div>
+    <div class="ctl"><button id="soM">讓負載跟上（MPPT）</button></div>
+    <div class="readout" id="soOut"></div>
+    <div class="cap">補充：曲線用「二極體曲線往下平移一個光電流」的模型畫，參數取讓最強光時最大功率點約 0.5 V、1.5 A，不是書上的 Figure 3–51；虛線是通過最大功率點的等功率線</div>
+  </div>
+</section>
+
+<section class="slide" id="s28" data-part="Part 5">
+  <span class="slide-no">28</span>
+  <div class="text">
+    <div class="kicker">Part 5 · §3–5</div>
+    <h2>太陽能板</h2>
+    <p>困難在於以合理的成本收集足夠的太陽能。陽光充足的地方，約 1 m² 的板子產生 100 W；陰天還能收一些，夜間完全沒有。</p>
+    <p>單顆只有約 0.5–0.6 V，大多數應用不夠：</p>
+    <ul>
+      <li><b>串聯</b>提高電壓：6 顆理想上是 \(6(0.5\ \text{V}) = 3\) V，電流和單顆相同。</li>
+      <li>串聯組再<b>並聯</b>提高電流：12 顆串並聯，每顆 2 A 時，可在 3 V 下供應 4 A。</li>
+      <li>多顆連成指定功率輸出的組合叫<b>太陽能板</b>（solar panel）或太陽能模組。</li>
+    </ul>
+    <p>太陽能板有 12、24、36、48 V 等版本。12 V 的板子實際輸出 15–20 V，才能對 12 V 電池充電並補償串聯壓降與其他損失；理想上 24 顆就有 12 V，實務上通常用 30 顆以上。製造商以 1000 W/m² 的<b>峰值日照</b>（peak sun irradiance）標示功率。</p>
+    <p class="ex" style="margin-top:4px">順帶：Example 3–14，標稱 12 V 的板子在峰值條件下以 17 V、3.5 A 供電，功率 \(P = VI = 59.5\) W。</p>
+    <p class="note"><span class="tag">補充</span>1 m² 在 1000 W/m² 下收到 1000 W，產生 100 W，效率約 10%（書中的「陽光充足」未必等於峰值日照）。</p>
+    <div class="src">原書 p.157–158</div>
+    <div class="ex"><b>節末自我檢查 §3–5</b>：Section 3–5 Checkup 第 1–3 題——太陽能電池的基本結構｜怎麼連接以提高電壓｜怎麼連接以提高電流（p.159）</div>
+  </div>
+  <div class="fig">
+    <svg viewBox="0 0 460 290" role="img" aria-label="太陽能電池串聯與串並聯">
+      <g font-size="12.5" fill="#1f2430">
+        <text x="230" y="22" text-anchor="middle" font-weight="700" font-size="13">串聯：電壓相加</text>
+        <g fill="#dde9f7" stroke="#2d7dd2">
+          <rect x="40" y="36" width="56" height="40" rx="4"/><rect x="104" y="36" width="56" height="40" rx="4"/><rect x="168" y="36" width="56" height="40" rx="4"/><rect x="232" y="36" width="56" height="40" rx="4"/><rect x="296" y="36" width="56" height="40" rx="4"/><rect x="360" y="36" width="56" height="40" rx="4"/>
+        </g>
+        <g text-anchor="middle" font-size="12"><text x="68" y="61">0.5 V</text><text x="132" y="61">0.5 V</text><text x="196" y="61">0.5 V</text><text x="260" y="61">0.5 V</text><text x="324" y="61">0.5 V</text><text x="388" y="61">0.5 V</text></g>
+        <text x="230" y="98" text-anchor="middle" fill="#2d7dd2">6 顆 → 3 V，電流同單顆（2 A）</text>
+        <text x="230" y="138" text-anchor="middle" font-weight="700" font-size="13">串並聯：再把電流相加</text>
+        <g fill="#e6efe9" stroke="#1f6f5c">
+          <rect x="40" y="150" width="56" height="34" rx="4"/><rect x="104" y="150" width="56" height="34" rx="4"/><rect x="168" y="150" width="56" height="34" rx="4"/><rect x="232" y="150" width="56" height="34" rx="4"/><rect x="296" y="150" width="56" height="34" rx="4"/><rect x="360" y="150" width="56" height="34" rx="4"/>
+          <rect x="40" y="196" width="56" height="34" rx="4"/><rect x="104" y="196" width="56" height="34" rx="4"/><rect x="168" y="196" width="56" height="34" rx="4"/><rect x="232" y="196" width="56" height="34" rx="4"/><rect x="296" y="196" width="56" height="34" rx="4"/><rect x="360" y="196" width="56" height="34" rx="4"/>
+        </g>
+        <line x1="28" y1="167" x2="28" y2="213" stroke="#1f6f5c" stroke-width="2"/><line x1="28" y1="167" x2="40" y2="167" stroke="#1f6f5c" stroke-width="2"/><line x1="28" y1="213" x2="40" y2="213" stroke="#1f6f5c" stroke-width="2"/>
+        <line x1="428" y1="167" x2="428" y2="213" stroke="#1f6f5c" stroke-width="2"/><line x1="416" y1="167" x2="428" y2="167" stroke="#1f6f5c" stroke-width="2"/><line x1="416" y1="213" x2="428" y2="213" stroke="#1f6f5c" stroke-width="2"/>
+        <text x="230" y="254" text-anchor="middle" fill="#1f6f5c">12 顆（兩串並聯）→ 3 V、4 A</text>
+        <text x="230" y="280" text-anchor="middle" fill="#5d6472" font-size="12">12 V 太陽能板：實際輸出 15–20 V，通常 30 顆以上</text>
+      </g>
+    </svg>
+    <div class="cap">Figure 3–53 的兩種接法（重畫）</div>
+  </div>
+</section>
+
+<!-- ================= Part 6 ================= -->
+<div class="part">Part 6　§3–6 其他二極體</div>
+
+<section class="slide" id="s29" data-part="Part 6">
+  <span class="slide-no">29</span>
+  <div class="text">
+    <div class="kicker">Part 6 · §3–6</div>
+    <h2>雷射二極體</h2>
+    <p>laser 是 light amplification by stimulated emission of radiation 的縮寫。雷射光是單色的，也叫<b>同調光</b>（coherent light）；LED 發的是非同調光。兩者的電路符號相同。</p>
+    <ul>
+      <li><b>構造</b>：兩層摻雜的砷化鎵（GaAs）形成 pn 接面，接面長度和要發出的波長有精確的關係；一端是高反射面、另一端是部分反射面，形成光子的<b>共振腔</b>。</li>
+      <li><b>運作</b>：順向偏壓，電子電洞復合放出光子；光子撞擊原子又放出光子。電流增加時，有些光子垂直打到反射面，在兩端來回、撞出更多光子，像滾雪球一樣增強，最後從部分反射端射出一道強光。每個光子的能階、相位、頻率都相同。</li>
+      <li><b>門檻電流</b>：電流高於門檻才有雷射作用；低於門檻時，它基本上就是一顆 LED。</li>
+    </ul>
+    <p><b>應用</b>：CD、DVD、藍光光碟都用雷射二極體加光電二極體讀取；波長越短，凹坑越小、容量越大（藍光用波長更短的藍光雷射）。也用在雷射印表機、光纖系統、條碼掃描器。</p>
+    <p class="note"><span class="tag">補充</span>關鍵是<b>受激輻射</b>：光子誘發已在導帶的電子和電洞復合，放出能量、相位、方向都和它相同的光子；書中「撞擊原子放出光子」是簡化的說法。兩面反射鏡之間只有整數個半波長能形成駐波，這就是接面長度和波長要精確配合的原因。</p>
+    <div class="src">原書 p.159–160</div>
+  </div>
+  <div class="fig">
+    <svg viewBox="0 0 460 300" role="img" aria-label="雷射二極體的共振腔與同調光">
+      <defs><marker id="mLs" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#d9542b"/></marker></defs>
+      <g font-size="12.5" fill="#1f2430">
+        <rect x="70" y="40" width="250" height="40" fill="#fbe5dc" stroke="#1f2430"/><text x="195" y="64" text-anchor="middle">p 型 GaAs</text>
+        <rect x="70" y="80" width="250" height="16" fill="#fff4dc" stroke="#1f2430"/>
+        <rect x="70" y="96" width="250" height="40" fill="#dde9f7" stroke="#1f2430"/><text x="195" y="120" text-anchor="middle">n 型 GaAs</text>
+        <rect x="60" y="36" width="10" height="104" fill="#5d6472"/>
+        <rect x="320" y="36" width="8" height="104" fill="#b9b4a8" stroke="#5d6472" stroke-dasharray="3 2"/>
+        <g stroke="#d9542b" stroke-width="1.6"><line x1="80" y1="85" x2="310" y2="85" marker-end="url(#mLs)"/><line x1="310" y1="91" x2="80" y2="91" marker-end="url(#mLs)"/></g>
+        <line x1="330" y1="88" x2="440" y2="88" stroke="#d9542b" stroke-width="4" marker-end="url(#mLs)"/>
+        <text x="40" y="160" font-size="12" fill="#5d6472">高反射面</text>
+        <text x="300" y="160" font-size="12" fill="#5d6472">部分反射面</text>
+        <text x="386" y="76" text-anchor="middle" fill="#d9542b">雷射光</text>
+        <text x="195" y="26" text-anchor="middle" fill="#5d6472">光子在共振腔裡來回增強</text>
+        <text x="115" y="196" text-anchor="middle" font-weight="700">同調光（雷射）</text>
+        <path d="M30 230 q12 -18 24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0" fill="none" stroke="#d9542b" stroke-width="1.8"/>
+        <path d="M30 250 q12 -18 24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0" fill="none" stroke="#d9542b" stroke-width="1.8"/>
+        <path d="M30 270 q12 -18 24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0" fill="none" stroke="#d9542b" stroke-width="1.8"/>
+        <text x="345" y="196" text-anchor="middle" font-weight="700">非同調光（LED）</text>
+        <path d="M260 232 q9 -14 18 0 t18 0 t18 0 t18 0 t18 0 t18 0 t18 0 t18 0 t18 0" fill="none" stroke="#3fae5a" stroke-width="1.6"/>
+        <path d="M268 250 q14 -20 28 0 t28 0 t28 0 t28 0 t28 0" fill="none" stroke="#e0453a" stroke-width="1.6"/>
+        <path d="M262 272 q11 -16 22 0 t22 0 t22 0 t22 0 t22 0 t22 0 t22 0" fill="none" stroke="#3a6fe0" stroke-width="1.6"/>
+        <text x="230" y="294" text-anchor="middle" fill="#5d6472" font-size="12">同一波長、相位一致 vs. 多種波長、相位雜亂</text>
+      </g>
+    </svg>
+    <div class="cap">共振腔的構造（Figure 3–54 的概念，示意）</div>
+  </div>
+</section>
+
+<section class="slide" id="s30" data-part="Part 6">
+  <span class="slide-no">30</span>
+  <div class="text">
+    <div class="kicker">Part 6 · §3–6</div>
+    <h2>蕭特基、PIN 與步級回復</h2>
+    <p><b>蕭特基二極體</b>（Schottky diode，也叫熱載子二極體）：n 型半導體接上金、銀、鉑等金屬，是金屬-半導體接面而不是 pn 接面。順向壓降約 0.3 V；只靠<b>多數載子</b>，沒有少數載子，所以對偏壓變化反應很快，用在高頻電路與數位電路的快速切換，例如 TTL 的 LS（low-power Schottky）系列。</p>
+    <p class="note warn">⚠️ <span class="tag">補充</span>書中說它「沒有空乏區」所以壓降低、又「沒有逆向漏電流」。這兩句是簡化：金屬-半導體接面在半導體一側仍有空乏區（蕭特基障壁），壓降低是因為障壁比較低；蕭特基二極體的逆向漏電流通常比矽 pn 二極體還大。真正沒有的是少數載子的儲存電荷，那才是它切換快的原因。</p>
+    <p><b>PIN 二極體</b>：重摻雜的 p、n 區之間夾一層本質（intrinsic）區。逆偏時像一個幾乎固定的電容（Figure 3–58 約 0.7 pF）；順偏時像電流控制的可變電阻，約從 1 mA 時的 1.2 Ω 降到 15 mA 時的 0.3 Ω。用作直流控制的微波開關、調變器、衰減器，有些當光纖系統的光偵測器。</p>
+    <p class="note warn">⚠️ Figure 3–57(a) 上方的文字標籤由左而右寫「n region、intrinsic region、p region」，但下方方塊由陽極起是 p、i、n；n、p 兩個標籤寫反了。</p>
+    <p><b>步級回復二極體</b>（step-recovery diode）：漸變摻雜，越接近接面摻雜越低。從順偏切到逆偏時，儲存的電荷能快速釋放，關斷非常陡；切回順偏時電流也很快重建。用在 VHF 與快速切換。</p>
+    <div class="src">原書 p.160–162</div>
+  </div>
+  <div class="fig">
+    <svg viewBox="0 0 460 300" role="img" aria-label="蕭特基、PIN 與步級回復二極體的結構">
+      <defs><linearGradient id="gStep" x1="0" x2="1"><stop offset="0" stop-color="#e98b6a"/><stop offset="0.48" stop-color="#fdf1ec"/><stop offset="0.52" stop-color="#eef4fb"/><stop offset="1" stop-color="#6f9fd8"/></linearGradient></defs>
+      <g font-size="12.5" fill="#1f2430">
+        <text x="20" y="22" font-weight="700" font-size="13">蕭特基</text>
+        <rect x="110" y="8" width="110" height="40" fill="#c9c4b8" stroke="#1f2430"/><text x="165" y="33" text-anchor="middle">金屬</text>
+        <rect x="220" y="8" width="150" height="40" fill="#dde9f7" stroke="#1f2430"/><text x="295" y="33" text-anchor="middle">n</text>
+        <text x="110" y="66" fill="#5d6472">約 0.3 V；只有多數載子 → 切換快</text>
+        <text x="20" y="112" font-weight="700" font-size="13">PIN</text>
+        <rect x="110" y="98" width="70" height="40" fill="#f6c9b7" stroke="#1f2430"/><text x="145" y="123" text-anchor="middle">p⁺</text>
+        <rect x="180" y="98" width="120" height="40" fill="#fff" stroke="#1f2430"/><text x="240" y="123" text-anchor="middle">i（本質）</text>
+        <rect x="300" y="98" width="70" height="40" fill="#bcd4f0" stroke="#1f2430"/><text x="335" y="123" text-anchor="middle">n⁺</text>
+        <text x="110" y="156" fill="#5d6472">逆偏：約 0.7 pF，幾乎不變</text>
+        <text x="110" y="174" fill="#5d6472">順偏：1.2 Ω（1 mA）→ 0.3 Ω（15 mA）</text>
+        <text x="20" y="222" font-weight="700" font-size="13">步級回復</text>
+        <rect x="110" y="208" width="260" height="40" fill="url(#gStep)" stroke="#1f2430"/>
+        <text x="130" y="233">p</text><text x="350" y="233">n</text>
+        <text x="240" y="233" text-anchor="middle" font-size="11.5" fill="#5d6472">越近接面摻雜越低</text>
+        <text x="110" y="266" fill="#5d6472">關斷時間非常陡 → VHF、快速切換</text>
+      </g>
+    </svg>
+    <div class="cap">三種結構（示意；PIN 的數字讀自 Figure 3–58）</div>
+  </div>
+</section>
+
+<section class="slide" id="s31" data-part="Part 6">
+  <span class="slide-no">31</span>
+  <div class="text">
+    <div class="kicker">Part 6 · §3–6</div>
+    <h2>穿隧二極體：讓振盪不停</h2>
+    <p class="note">“The tunnel diode exhibits a special characteristic known as negative resistance.”（p.162）<br>穿隧二極體有一個特殊的性質，叫做負電阻。</p>
+    <ul>
+      <li>用鍺或砷化鎵製作，摻雜比一般整流二極體重得多，空乏區極窄。所有逆向電壓下都導通，沒有崩潰效應。</li>
+      <li>順向電壓很低時，電子就能「穿隧」過接面，二極體像導體一樣（曲線 A 到 B）。</li>
+      <li>到 B 點後，電壓繼續增加，電流反而減少，這段是<b>負電阻區</b>，\(R_F = \Delta V_F/\Delta I_F\) 為負；到 C 點以後變成一般的順向二極體。</li>
+    </ul>
+    <p><b>振盪器</b>：電容、電感與電阻 \(R_P\) 並聯的槽路（tank circuit）被激發後，只會輸出<b>衰減</b>的正弦波，因為電流流過電阻時損失能量。把穿隧二極體和槽路串聯、偏壓在負電阻區的中心，負電阻抵消槽路的正電阻，就得到固定振幅的持續振盪。穿隧二極體只用在非常高的頻率。</p>
+    <p class="note"><span class="tag">補充</span>槽路的電壓滿足 \(\ddot v + 2\beta\dot v + \omega_0^2v = 0\)，\(\omega_0 = 1/\sqrt{LC}\)、\(\beta = 1/(2R_PC)\)，和<a href="../cm-lecture3/index.html#s19">古典力學 Lecture 3 第 19 張</a>的阻尼振盪同型。負電阻就是<b>負阻尼</b>：把 \(\beta\) 抵消成零，阻尼振盪就變回簡諧運動。能量不是負電阻變出來的，而是偏壓電源供給的；負的也只是動態電阻 \(\Delta V/\Delta I\)，\(V/I\) 本身仍是正的。</p>
+    <div class="src">原書 p.162–163</div>
+  </div>
+  <div class="fig">
+    <canvas id="cTunIV" width="440" height="150" aria-label="穿隧二極體的特性曲線示意"></canvas>
+    <canvas id="cTun" width="440" height="190" aria-label="槽路輸出隨負電阻抵消比例的變化"></canvas>
+    <div class="ctl"><label>負電阻抵消的比例 \(x\) <input type="range" id="tuX" min="0" max="1.3" step="0.05" value="0"><output id="tuXv"></output></label></div>
+    <div class="readout" id="tuOut"></div>
+    <div class="cap">上：特性曲線（示意，A、B、C 依 Figure 3–60）；下：補充，線性模型 \(v(t) = e^{-\beta(1-x)t}\cos\omega t\)</div>
+  </div>
+</section>
+
+<section class="slide" id="s32" data-part="Part 6">
+  <span class="slide-no">32</span>
+  <div class="text">
+    <div class="kicker">Part 6 · §3–6</div>
+    <h2>定電流二極體</h2>
+    <p><b>定電流二極體</b>（current regulator diode，也叫恆流二極體）和齊納相反：齊納維持固定電壓，它維持<b>固定電流</b>。</p>
+    <ul>
+      <li>工作在<b>順向偏壓</b>。順向電壓在約 1.5 V 到 6 V 之間（依型號）時，順向電流維持在一個規定值，叫<b>調整電流</b>（regulator current）\(I_P\)。</li>
+      <li>例如 1N5283–1N5314 系列，標稱調整電流從 220 μA 到 4.7 mA。可以並聯得到更大的電流。</li>
+      <li>沒有明確的逆向崩潰，\(V_\text{AK}\) 小於 0 時逆向電流就開始增加，所以<b>絕不能逆偏</b>使用。</li>
+    </ul>
+    <p class="note">特性曲線 Figure 3–64 在 p.164，§3–7 Troubleshooting 也在後面，都不在手上的檔案裡。</p>
+    <p class="note"><span class="tag">補充</span>定電壓與定電流是一對：齊納在崩潰區像「電壓源串小電阻」，定電流二極體在工作區像「電流源並大電阻」。常見的用途是驅動 LED：LED 的曲線很陡，用電阻限流時電流會隨電源和 \(V_F\) 變，串一顆定電流二極體，電流就固定在 \(I_P\)。</p>
+    <div class="src">原書 p.163</div>
+  </div>
+  <div class="fig">
+    <canvas id="cCrd" width="440" height="270" aria-label="齊納與定電流二極體的特性對照"></canvas>
+    <div class="cap">左：齊納（逆向崩潰區，電壓固定）；右：定電流二極體（順向 1.5–6 V，電流固定）。都是示意，右圖的形狀不是書上的 Figure 3–64</div>
+  </div>
+</section>
+
+<!-- ================= 結尾 ================= -->
+<div class="part">結尾</div>
+
+<section class="slide" id="s33" data-part="結尾">
+  <span class="slide-no">33</span>
+  <div class="text">
+    <div class="kicker">結尾</div>
+    <h2>一張表看全章</h2>
+    <p><span class="tag">補充</span>把本章的元件依「工作在哪一區」排成一張表（書中是一節一節分開講，這張表是整理）：</p>
+    <ul>
+      <li><b>逆向崩潰</b>：齊納二極體，定電壓。</li>
+      <li><b>逆向、不崩潰</b>：變容二極體（空乏區電容）、光電二極體（光產生電子電洞對）。</li>
+      <li><b>順向</b>：LED 與雷射二極體（復合發光）、定電流二極體（定電流）、穿隧二極體（負電阻區）。</li>
+      <li><b>順逆兩用</b>：PIN 二極體，順向是可變電阻、逆向是固定電容。</li>
+      <li><b>不加偏壓</b>：太陽能電池，自己產生電壓。</li>
+    </ul>
+    <p>蕭特基與步級回復二極體的重點在切換速度。另外，讀規格表是每一節的收尾功課：齊納的 1N4728A 系列、紅外 LED TSMF1000、光電二極體 TEMD1000，讀法都是先看絕對最大額定值，再看電氣特性，最後看曲線。</p>
+    <div class="src">原書 p.121–163</div>
+  </div>
+  <div class="fig">
+    <table class="mini">
+      <tr><th>元件</th><th>工作區</th><th>用途</th><th>關鍵式／數字</th></tr>
+      <tr><td>齊納</td><td>逆向崩潰</td><td>參考電壓、穩壓、截波</td><td>\(Z_Z = \Delta V_Z/\Delta I_Z\)</td></tr>
+      <tr><td>變容</td><td>逆向</td><td>電壓調諧</td><td>\(C = A\epsilon/d\)</td></tr>
+      <tr><td>LED</td><td>順向</td><td>指示、顯示、照明</td><td>顏色由能隙決定</td></tr>
+      <tr><td>光電二極體</td><td>逆向</td><td>光感測</td><td>\(R_R = V_R/I_\lambda\)</td></tr>
+      <tr><td>太陽能電池</td><td>不加偏壓</td><td>發電</td><td>0.5–0.6 V／顆</td></tr>
+      <tr><td>雷射</td><td>順向（超過門檻）</td><td>光碟、光纖</td><td>同調光</td></tr>
+      <tr><td>蕭特基</td><td>順向</td><td>高頻、快速切換</td><td>約 0.3 V</td></tr>
+      <tr><td>PIN</td><td>順逆兩用</td><td>微波開關、衰減</td><td>逆偏約 0.7 pF</td></tr>
+      <tr><td>穿隧</td><td>順向負電阻區</td><td>振盪器</td><td>\(R_F\) 為負</td></tr>
+      <tr><td>定電流</td><td>順向</td><td>定電流</td><td>\(I_P\) 220 μA–4.7 mA</td></tr>
+    </table>
+    <div class="cap">本章的元件總表（整理）</div>
+  </div>
+</section>
+
+<section class="slide" id="s34" data-part="結尾">
+  <span class="slide-no">34</span>
+  <div class="text">
+    <div class="kicker">結尾</div>
+    <h2>跨書，再到第 4 章</h2>
+    <p><span class="tag">補充</span>這一章和另外兩門課有四個交會點：</p>
+    <ul>
+      <li>變容二極體的 \(C = A\epsilon/d\) 就是平行板電容，只是 \(d\) 由電壓決定（第 15 張；<a href="../chapter2/index.html#s34">電磁學第 2 章第 34 張</a>）。</li>
+      <li>LC 調諧是電學版的彈簧振子：\(1/\sqrt{LC}\) 對應 \(\sqrt{k/m}\)（第 17 張；<a href="../cm-lecture3/index.html#s10">古典力學 Lecture 3 第 10 張</a>）。</li>
+      <li>穿隧二極體振盪器用負電阻抵消阻尼，把阻尼振盪變回簡諧運動（第 31 張；<a href="../cm-lecture3/index.html#s19">古典力學 Lecture 3 第 19 張</a>）。</li>
+      <li>LED 的輻照度隨距離平方反比，和庫侖定律、高斯定律同一種球面幾何（第 20 張；<a href="../chapter2/index.html#s11">電磁學第 2 章第 11 張</a>）。</li>
+    </ul>
+    <p><b>第 4 章</b>接著談雙極接面電晶體（BJT）：結構與工作原理、特性曲線與參數（β、飽和、截止、負載線）、當放大器與當開關。</p>
+    <p class="note"><span class="tag">補充</span>第 2 章順帶提到的兩件事——逆向崩潰與空乏區電容——在本章變成了主角；第 4 章則把兩個 pn 接面背靠背接在一起。</p>
+    <div class="src">原書 p.137、139、144、162–163；第 4 章大綱依書籍頁的核心主題</div>
+  </div>
+  <div class="fig">
+    <svg viewBox="0 0 460 300" role="img" aria-label="跨書連結與第 4 章預告">
+      <defs><marker id="mAd3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#6b5bb5"/></marker></defs>
+      <g font-size="12.5" fill="#1f2430">
+        <text x="110" y="20" text-anchor="middle" font-weight="700" fill="#5d6472">電磁學／古典力學</text>
+        <text x="350" y="20" text-anchor="middle" font-weight="700" fill="#5d6472">電子學第 3 章</text>
+        <rect x="14" y="32" width="192" height="40" rx="8" fill="#f3f0e9"/><text x="110" y="57" text-anchor="middle">平行板電容 C = εA/d</text>
+        <rect x="254" y="32" width="192" height="40" rx="8" fill="#e6efe9" stroke="#1f6f5c"/><text x="350" y="57" text-anchor="middle">變容二極體</text>
+        <rect x="14" y="84" width="192" height="40" rx="8" fill="#f3f0e9"/><text x="110" y="109" text-anchor="middle">彈簧振子 ω₀ = √(k/m)</text>
+        <rect x="254" y="84" width="192" height="40" rx="8" fill="#e6efe9" stroke="#1f6f5c"/><text x="350" y="109" text-anchor="middle">LC 調諧 1/√(LC)</text>
+        <rect x="14" y="136" width="192" height="40" rx="8" fill="#f3f0e9"/><text x="110" y="161" text-anchor="middle">阻尼振盪的 β</text>
+        <rect x="254" y="136" width="192" height="40" rx="8" fill="#e6efe9" stroke="#1f6f5c"/><text x="350" y="161" text-anchor="middle">穿隧二極體的負電阻</text>
+        <rect x="14" y="188" width="192" height="40" rx="8" fill="#f3f0e9"/><text x="110" y="213" text-anchor="middle">平方反比（通量）</text>
+        <rect x="254" y="188" width="192" height="40" rx="8" fill="#e6efe9" stroke="#1f6f5c"/><text x="350" y="213" text-anchor="middle">LED 的輻照度</text>
+        <g stroke="#6b5bb5" stroke-width="1.5" stroke-dasharray="5 3">
+          <line x1="206" y1="52" x2="250" y2="52" marker-end="url(#mAd3)"/>
+          <line x1="206" y1="104" x2="250" y2="104" marker-end="url(#mAd3)"/>
+          <line x1="206" y1="156" x2="250" y2="156" marker-end="url(#mAd3)"/>
+          <line x1="206" y1="208" x2="250" y2="208" marker-end="url(#mAd3)"/>
+        </g>
+        <rect x="120" y="246" width="220" height="44" rx="10" fill="#fff" stroke="#1f2430"/>
+        <text x="230" y="266" text-anchor="middle" font-weight="700">第 4 章：雙極接面電晶體</text>
+        <text x="230" y="283" text-anchor="middle" font-size="12" fill="#5d6472">兩個 pn 接面：放大與開關</text>
+      </g>
+    </svg>
+    <div class="cap">四條跨書連結（補充）與下一章</div>
+  </div>
+</section>
+
+<footer>本頁為學習筆記，內容以改寫方式整理，出處為 Thomas L. Floyd《Electronic Devices (Conventional Current Version)》第 10 版的印刷頁碼。互動圖依書中公式與例題數值即時計算；標「補充」的數值、模型與圖為書以外的整理。　<a href="../index.html">回學期首頁</a></footer>
+</div>
+
+<script>
+(function () {
+  const $ = id => document.getElementById(id);
+  const FONT = '13px "Noto Sans TC", sans-serif', SMALL = '12px "Noto Sans TC", sans-serif';
+  const INK = '#1f2430', MUT = '#5d6472', ACC = '#1f6f5c', ADD = '#6b5bb5', C1 = '#d9542b', C2 = '#2d7dd2', C3 = '#b7791f', GRID = '#f0ede6', AX = '#b9b4a8';
+  const PI = Math.PI;
+
+  // ---------- 目錄 ----------
+  (function toc() {
+    const t = $('toc'); let part = '';
+    document.querySelectorAll('.slide').forEach(s => {
+      if (s.dataset.part !== part) { part = s.dataset.part; const b = document.createElement('b'); b.textContent = part; t.appendChild(b); }
+      const a = document.createElement('a'); a.href = '#' + s.id;
+      a.textContent = s.querySelector('.slide-no').textContent + '. ' + s.querySelector('h2').textContent; t.appendChild(a);
+    });
+  })();
+
+  window.addEventListener('load', () => {
+    if (window.renderMathInElement) renderMathInElement(document.body, {
+      delimiters: [{ left: '\\[', right: '\\]', display: true }, { left: '\\(', right: '\\)', display: false }], throwOnError: false
+    });
+  });
+
+  // ---------- 共用工具 ----------
+  function seg(attr, cb) {
+    const btns = document.querySelectorAll('[data-' + attr + ']');
+    btns.forEach(b => b.addEventListener('click', () => { btns.forEach(x => x.classList.toggle('on', x === b)); cb(b.dataset[attr]); }));
+  }
+  function label(ctx, text, x, y, color, align, font) {
+    ctx.font = font || FONT; ctx.textAlign = align || 'left'; const w = ctx.measureText(text).width, x0 = align === 'center' ? x - w / 2 : (align === 'right' ? x - w : x);
+    ctx.fillStyle = 'rgba(255,255,255,.85)'; ctx.fillRect(x0 - 3, y - 13, w + 6, 18); ctx.fillStyle = color || INK; ctx.fillText(text, x, y);
+  }
+  function dot(ctx, x, y, r, color) { ctx.fillStyle = color; ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill(); }
+  function clear(ctx, W, H) { ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, W, H); }
+  function loop(step) {
+    let id = null, last = null;
+    const f = ts => { const dt = last === null ? 0 : Math.min(0.1, (ts - last) / 1000); last = ts; if (step(dt) === false) { id = null; last = null; } else id = requestAnimationFrame(f); };
+    return { start() { if (id === null) { last = null; id = requestAnimationFrame(f); } }, stop() { if (id !== null) cancelAnimationFrame(id); id = null; last = null; } };
+  }
+  function whenVisible(el, on, off) {
+    el = el.closest('.slide') || el; // 觀察整張投影片：捲動版把圖移到固定舞台後，仍以投影片是否在畫面上為準
+    if (!('IntersectionObserver' in window)) { on(); return; }
+    new IntersectionObserver(es => es.forEach(e => (e.isIntersecting ? on : off)())).observe(el);
+  }
+  const fmt = (v, d) => v.toFixed(d === undefined ? 2 : d);
+  function niceStep(range) { const r = range / 4, p = Math.pow(10, Math.floor(Math.log10(r))), m = r / p; return (m < 1.5 ? 1 : m < 3.5 ? 2 : m < 7.5 ? 5 : 10) * p; }
+
+  // 座標框：o = {x0,x1,y0,y1,pad:[l,r,t,b],xt,yt,xl,yl,grid,keep}
+  function frame(ctx, W, H, o) {
+    const [l, r, t, b] = o.pad || [44, 14, 14, 32];
+    const F = { l, r, t, b, W, H, o, X: x => l + (x - o.x0) / (o.x1 - o.x0) * (W - l - r), Y: y => H - b - (y - o.y0) / (o.y1 - o.y0) * (H - t - b) };
+    if (!o.keep) clear(ctx, W, H);
+    const xt = o.xt || [], yt = o.yt || [];
+    ctx.lineWidth = 1;
+    if (o.grid !== false) {
+      ctx.strokeStyle = GRID;
+      xt.forEach(([v]) => { ctx.beginPath(); ctx.moveTo(F.X(v), t); ctx.lineTo(F.X(v), H - b); ctx.stroke(); });
+      yt.forEach(([v]) => { ctx.beginPath(); ctx.moveTo(l, F.Y(v)); ctx.lineTo(W - r, F.Y(v)); ctx.stroke(); });
+    }
+    ctx.strokeStyle = AX; ctx.lineWidth = 1.2;
+    const yAx = (o.y0 <= 0 && o.y1 >= 0) ? F.Y(0) : H - b, xAx = (o.x0 <= 0 && o.x1 >= 0) ? F.X(0) : l;
+    ctx.beginPath(); ctx.moveTo(l, yAx); ctx.lineTo(W - r, yAx); ctx.moveTo(xAx, t); ctx.lineTo(xAx, H - b); ctx.stroke();
+    ctx.font = SMALL; ctx.fillStyle = MUT;
+    ctx.textAlign = 'center'; xt.forEach(([v, s]) => ctx.fillText(s, F.X(v), H - b + 15));
+    ctx.textAlign = 'right'; yt.forEach(([v, s]) => ctx.fillText(s, l - 5, F.Y(v) + 4));
+    if (o.xl) { ctx.textAlign = 'right'; ctx.fillText(o.xl, W - r, H - b - 6); }
+    if (o.yl) { ctx.textAlign = 'left'; ctx.fillText(o.yl, xAx + 5, t + 11); }
+    return F;
+  }
+  function curve(ctx, F, f, color, w, dash, n, xa, xb) {
+    const o = F.o, a = xa === undefined ? o.x0 : xa, bb = xb === undefined ? o.x1 : xb, N = n || 400;
+    ctx.save(); ctx.beginPath(); ctx.rect(F.l, F.t - 2, F.W - F.l - F.r, F.H - F.t - F.b + 4); ctx.clip();
+    ctx.strokeStyle = color; ctx.lineWidth = w || 2; ctx.setLineDash(dash || []); ctx.beginPath();
+    let pen = false; const span = o.y1 - o.y0;
+    for (let i = 0; i <= N; i++) {
+      const x = a + (bb - a) * i / N, y = f(x);
+      if (!isFinite(y) || y > o.y1 + span || y < o.y0 - span) { pen = false; continue; }
+      if (pen) ctx.lineTo(F.X(x), F.Y(y)); else { ctx.moveTo(F.X(x), F.Y(y)); pen = true; }
+    }
+    ctx.stroke(); ctx.restore(); ctx.setLineDash([]);
+  }
+  function vline(ctx, F, x, color, dash) { ctx.strokeStyle = color; ctx.lineWidth = 1.3; ctx.setLineDash(dash || [4, 4]); ctx.beginPath(); ctx.moveTo(F.X(x), F.t); ctx.lineTo(F.X(x), F.H - F.b); ctx.stroke(); ctx.setLineDash([]); }
+  const piTicks = (max, step) => { const out = []; for (let k = 0; k * step <= max + 1e-9; k++) { const v = k * step, m = Math.round(v / PI * 2); out.push([v, m === 0 ? '0' : (m % 2 === 0 ? (m / 2 === 1 ? 'π' : m / 2 + 'π') : (m === 1 ? 'π/2' : m + 'π/2'))]); } return out; };
+  const numTicks = (a, b, st, d) => { const out = []; for (let v = Math.ceil(a / st - 1e-9) * st; v <= b + 1e-9; v += st) out.push([v, fmt(Math.abs(v) < 1e-9 ? 0 : v, d === undefined ? (st < 1 ? 1 : 0) : d)]); return out; };
+  // ---------- 本章共用：電路元件與文字 ----------
+  function ln(ctx, pts, color, w, dash) { ctx.strokeStyle = color || INK; ctx.lineWidth = w || 2; ctx.setLineDash(dash || []); ctx.beginPath(); pts.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); ctx.stroke(); ctx.setLineDash([]); }
+  function diode(ctx, ax, ay, kx, ky, color, w) {
+    const dx = kx - ax, dy = ky - ay, L = Math.hypot(dx, dy), ux = dx / L, uy = dy / L, nx = -uy, ny = ux, mx = (ax + kx) / 2, my = (ay + ky) / 2, s = 10;
+    ln(ctx, [[ax, ay], [mx - ux * s, my - uy * s]], color, w); ln(ctx, [[mx + ux * s, my + uy * s], [kx, ky]], color, w);
+    ctx.fillStyle = color; ctx.beginPath(); ctx.moveTo(mx - ux * s + nx * s, my - uy * s + ny * s); ctx.lineTo(mx - ux * s - nx * s, my - uy * s - ny * s); ctx.lineTo(mx + ux * s, my + uy * s); ctx.closePath(); ctx.fill();
+    ln(ctx, [[mx + ux * s + nx * s, my + uy * s + ny * s], [mx + ux * s - nx * s, my + uy * s - ny * s]], color, 3);
+  }
+  function coil(ctx, x, y0, n, r, right, color) { ctx.strokeStyle = color || INK; ctx.lineWidth = 2; ctx.beginPath(); for (let i = 0; i < n; i++) { const cy = y0 + r + 2 * r * i; ctx.moveTo(x, cy - r); ctx.arc(x, cy, r, -PI / 2, PI / 2, !right); } ctx.stroke(); }
+  function resV(ctx, x, y0, y1, color) { const n = 6, h = (y1 - y0) / n, p = [[x, y0]]; for (let i = 0; i < n; i++) p.push([x + (i % 2 ? -8 : 8), y0 + h * (i + 0.5)]); p.push([x, y1]); ln(ctx, p, color); }
+  function resH(ctx, x0, x1, y, color) { const n = 6, w = (x1 - x0) / n, p = [[x0, y]]; for (let i = 0; i < n; i++) p.push([x0 + w * (i + 0.5), y + (i % 2 ? 8 : -8)]); p.push([x1, y]); ln(ctx, p, color); }
+  function capV(ctx, x, y0, y1, color) { const m = (y0 + y1) / 2; ln(ctx, [[x, y0], [x, m - 4]], color); ln(ctx, [[x, m + 4], [x, y1]], color); ln(ctx, [[x - 13, m - 4], [x + 13, m - 4]], color, 2.6); ln(ctx, [[x - 13, m + 4], [x + 13, m + 4]], color, 2.6); }
+  function capH(ctx, x0, x1, y, color) { const m = (x0 + x1) / 2; ln(ctx, [[x0, y], [m - 4, y]], color); ln(ctx, [[m + 4, y], [x1, y]], color); ln(ctx, [[m - 4, y - 13], [m - 4, y + 13]], color, 2.6); ln(ctx, [[m + 4, y - 13], [m + 4, y + 13]], color, 2.6); }
+  function gnd(ctx, x, y) { ln(ctx, [[x - 10, y], [x + 10, y]], INK, 2); ln(ctx, [[x - 6, y + 4], [x + 6, y + 4]], INK, 2); ln(ctx, [[x - 2, y + 8], [x + 2, y + 8]], INK, 2); }
+  function acsrc(ctx, x, y, r) { ctx.strokeStyle = INK; ctx.lineWidth = 2; ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill(); ctx.stroke(); ctx.lineWidth = 1.5; ctx.beginPath(); for (let i = 0; i <= 20; i++) { const t = i / 20, xx = x - r * 0.6 + 1.2 * r * t, yy = y - r * 0.35 * Math.sin(2 * PI * t); i ? ctx.lineTo(xx, yy) : ctx.moveTo(xx, yy); } ctx.stroke(); }
+  function arrow(ctx, x1, y1, x2, y2, color, w) { ln(ctx, [[x1, y1], [x2, y2]], color, w || 1.6); const a = Math.atan2(y2 - y1, x2 - x1), s = 8; ctx.fillStyle = color; ctx.beginPath(); ctx.moveTo(x2, y2); ctx.lineTo(x2 - s * Math.cos(a - 0.45), y2 - s * Math.sin(a - 0.45)); ctx.lineTo(x2 - s * Math.cos(a + 0.45), y2 - s * Math.sin(a + 0.45)); ctx.closePath(); ctx.fill(); }
+  function txt(ctx, s, x, y, color, align, font) { ctx.font = font || FONT; ctx.fillStyle = color || INK; ctx.textAlign = align || 'left'; ctx.fillText(s, x, y); }
+  const BOLD = 'bold 13px "Noto Sans TC", sans-serif';
+  // 含下標的文字：parts 例如 ['V', ['p(sec)'], '/2']，陣列表示下標
+  function rt(ctx, parts, x, y, color, align, size) {
+    const S = size || 13, f0 = S + 'px "Noto Sans TC", sans-serif', f1 = Math.round(S * 0.72) + 'px "Noto Sans TC", sans-serif';
+    let w = 0; parts.forEach(p => { ctx.font = typeof p === 'string' ? f0 : f1; w += ctx.measureText(typeof p === 'string' ? p : p[0]).width; });
+    let cx = align === 'center' ? x - w / 2 : align === 'right' ? x - w : x;
+    ctx.fillStyle = color || INK; ctx.textAlign = 'left';
+    parts.forEach(p => { const sub = typeof p !== 'string', s = sub ? p[0] : p; ctx.font = sub ? f1 : f0; ctx.fillText(s, cx, y + (sub ? S * 0.28 : 0)); cx += ctx.measureText(s).width; });
+    return w;
+  }
+  function poly(ctx, F, pts, color, w, dash) {
+    ctx.save(); ctx.beginPath(); ctx.rect(F.l, F.t - 2, F.W - F.l - F.r, F.H - F.t - F.b + 4); ctx.clip();
+    ctx.strokeStyle = color; ctx.lineWidth = w || 2; ctx.setLineDash(dash || []); ctx.beginPath();
+    pts.forEach(([x, y], i) => i ? ctx.lineTo(F.X(x), F.Y(y)) : ctx.moveTo(F.X(x), F.Y(y))); ctx.stroke(); ctx.restore(); ctx.setLineDash([]);
+  }
+  function hline(ctx, F, y, color, dash, w) { ctx.strokeStyle = color; ctx.lineWidth = w || 1.4; ctx.setLineDash(dash || [5, 4]); ctx.beginPath(); ctx.moveTo(F.l, F.Y(y)); ctx.lineTo(F.W - F.r, F.Y(y)); ctx.stroke(); ctx.setLineDash([]); }
+  function box(ctx, x, y, w, h, fill, stroke) { ctx.fillStyle = fill; ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(x, y, w, h, 8); else ctx.rect(x, y, w, h); ctx.fill(); if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = 1.2; ctx.stroke(); } }
+  const OFF = '#c9c4b8', GRY = '#9a9fa8';
+  const fm = (v, d) => fmt(v, d).replace('-', '−'); // 負號用 U+2212
+
+
+  const logTicks = (vals, unit) => vals.map(v => [Math.log10(v), v + (unit || '')]);
+  const ohm = r => r >= 1e6 ? fmt(r / 1e6, 2) + ' MΩ' : r >= 1e3 ? fmt(r / 1e3, r >= 1e4 ? 0 : 1) + ' kΩ' : fmt(r, 0) + ' Ω';
+
+  // ---------- #5 齊納崩潰曲線 ----------
+  (function () {
+    const cv = $('cZen'), ctx = cv.getContext('2d'), W = cv.width, H = cv.height;
+    const VZT = 5.1, IZT = 49, ZZ = 7, IZK = 1, IZM = 196; // V、mA、Ω（1N4733A）
+    const VK = VZT - (IZT - IZK) * ZZ / 1000;
+    const Vof = I => I >= IZK ? VZT + (I - IZT) * ZZ / 1000 : VK - 0.55 * Math.log(IZK / I); // 膝點以下為示意
+    const Imin = 0.01, Imax = 300, Iof = v => Imin * Math.pow(Imax / Imin, v / 100);
+    function draw() {
+      const I = Iof(+$('znI').value), V = Vof(I);
+      $('znIv').textContent = I < 1 ? fmt(I, 2) + ' mA' : fmt(I, I < 10 ? 1 : 0) + ' mA';
+      const F = frame(ctx, W, H, { x0: 0, x1: 7, y0: -2, y1: Math.log10(Imax), xt: numTicks(0, 7, 1), yt: logTicks([0.01, 0.1, 1, 10, 100]), xl: '逆向電壓 (V)', yl: 'I_Z (mA，對數)', pad: [44, 14, 16, 32] });
+      ctx.fillStyle = 'rgba(31,111,92,.08)'; ctx.fillRect(F.l, F.Y(Math.log10(IZM)), W - F.l - F.r, F.Y(Math.log10(IZK)) - F.Y(Math.log10(IZM)));
+      hline(ctx, F, Math.log10(IZK), ACC, [4, 4], 1.2); hline(ctx, F, Math.log10(IZM), C1, [4, 4], 1.2);
+      label(ctx, 'I_ZK = 1 mA', F.l + 6, F.Y(Math.log10(IZK)) + 15, ACC, 'left', SMALL);
+      label(ctx, 'I_ZM = 196 mA', F.l + 6, F.Y(Math.log10(IZM)) - 5, C1, 'left', SMALL);
+      label(ctx, '穩壓區', F.l + 6, F.Y(1.2), ACC, 'left', SMALL);
+      const lo = [], hi = [];
+      for (let k = 0; k <= 200; k++) { const i = Imin * Math.pow(IZK / Imin, k / 200); lo.push([Vof(i), Math.log10(i)]); }
+      for (let k = 0; k <= 200; k++) { const i = IZK * Math.pow(Imax / IZK, k / 200); hi.push([Vof(i), Math.log10(i)]); }
+      poly(ctx, F, lo, GRY, 2, [5, 4]); poly(ctx, F, hi, INK, 2.4);
+      dot(ctx, F.X(Vof(IZT)), F.Y(Math.log10(IZT)), 3.5, MUT);
+      label(ctx, '測試電流 49 mA', F.X(Vof(IZT)) - 8, F.Y(Math.log10(IZT)) + 4, MUT, 'right', SMALL);
+      const col = I < IZK ? C2 : I > IZM ? C1 : ACC;
+      dot(ctx, F.X(V), F.Y(Math.log10(I)), 6, col);
+      let msg;
+      if (I < IZK) msg = '<span class="neg">膝點以下</span>：I<sub>Z</sub> 小於 I<sub>ZK</sub>，電壓約 ' + fmt(V, 2) + ' V，已經掉下來，<b>失去穩壓</b>';
+      else if (I <= IZM) msg = '<span class="ok">穩壓區</span>：V<sub>Z</sub> ≅ 5.1 V + (I<sub>Z</sub> − 49 mA)(7 Ω) = <b>' + fmt(V, 3) + ' V</b>；功率 V<sub>Z</sub>I<sub>Z</sub> = ' + fmt(V * I, 0) + ' mW';
+      else msg = '<span class="pos">超過 I<sub>ZM</sub></span>：功率 V<sub>Z</sub>I<sub>Z</sub> = ' + fmt(V * I / 1000, 2) + ' W，超過 1 W，會過熱損壞';
+      $('znOut').innerHTML = msg;
+    }
+    $('znI').addEventListener('input', draw); draw();
+  })();
+
+  // ---------- #7 功率降額（靜態） ----------
+  (function () {
+    const cv = $('cDerate'), ctx = cv.getContext('2d'), W = cv.width, H = cv.height;
+    const P = T => T <= 50 ? 400 : Math.max(0, 400 - 3.2 * (T - 50));
+    const F = frame(ctx, W, H, { x0: 0, x1: 200, y0: 0, y1: 460, xt: numTicks(0, 200, 25), yt: numTicks(0, 400, 100), xl: '溫度 (°C)', yl: 'P_D (mW)', pad: [44, 14, 16, 32] });
+    curve(ctx, F, P, ACC, 2.6, null, 400, 0, 175);
+    vline(ctx, F, 50, GRY); vline(ctx, F, 90, C1);
+    dot(ctx, F.X(90), F.Y(272), 5, C1);
+    label(ctx, '90°C：272 mW', F.X(90) + 8, F.Y(272) - 6, C1, 'left', SMALL);
+    label(ctx, '50°C 以下：400 mW', F.X(4), F.Y(400) + 20, ACC, 'left', SMALL);
+    label(ctx, '斜率 −3.2 mW/°C', F.X(128), F.Y(P(128)) - 8, ACC, 'left', SMALL);
+    label(ctx, '175°C 時為零（補充）', F.X(176), F.Y(0) - 30, ADD, 'right', SMALL);
+  })();
+
+  // ---------- #10 輸入電壓變動 ----------
+  (function () {
+    const cv = $('cVin'), ctx = cv.getContext('2d'), W = cv.width, H = cv.height;
+    const R = 100, VZT = 5.1, IZT = 0.049, ZZ = 7, IZK = 0.001, IZM = 0.196;
+    const V0 = VZT - IZT * ZZ, Vmin = V0 + IZK * (R + ZZ), Vmax = V0 + IZM * (R + ZZ);
+    const st = Vin => { if (Vin <= V0) return { I: 0, Vo: Vin }; const I = (Vin - V0) / (R + ZZ); return { I, Vo: V0 + I * ZZ }; };
+    function draw() {
+      const Vin = +$('viV').value, s = st(Vin);
+      $('viVv').textContent = fmt(Vin, 1) + ' V';
+      const F = frame(ctx, W, H, { x0: 0, x1: 30, y0: 0, y1: 8, xt: numTicks(0, 30, 5), yt: numTicks(0, 8, 2), xl: 'V_IN (V)', yl: 'V_OUT (V)', pad: [40, 14, 16, 32] });
+      ctx.fillStyle = 'rgba(31,111,92,.08)'; ctx.fillRect(F.X(Vmin), F.t, F.X(Vmax) - F.X(Vmin), H - F.t - F.b);
+      vline(ctx, F, Vmin, ACC); vline(ctx, F, Vmax, C1);
+      label(ctx, fmt(Vmin, 2) + ' V', F.X(Vmin) + 4, F.t + 30, ACC, 'left', SMALL);
+      label(ctx, fmt(Vmax, 1) + ' V', F.X(Vmax) - 4, F.t + 30, C1, 'right', SMALL);
+      label(ctx, '穩壓範圍', (F.X(Vmin) + F.X(Vmax)) / 2, F.t + 50, ACC, 'center', SMALL);
+      curve(ctx, F, x => st(x).Vo, GRY, 1.6, [5, 4], 300, 0, Vmin);
+      curve(ctx, F, x => st(x).Vo, INK, 2.4, null, 300, Vmin, Vmax);
+      curve(ctx, F, x => st(x).Vo, C1, 2, [5, 4], 100, Vmax, 30);
+      const col = s.I < IZK ? C2 : s.I > IZM ? C1 : ACC;
+      dot(ctx, F.X(Vin), F.Y(s.Vo), 6, col);
+      const Ima = s.I * 1000;
+      let msg = 'I<sub>Z</sub> = <b>' + fmt(Ima, Ima < 10 ? 2 : 1) + ' mA</b>，V<sub>OUT</sub> = <b>' + fmt(s.Vo, 2) + ' V</b><br>';
+      if (s.I < IZK) msg += '<span class="neg">I<sub>Z</sub> &lt; I<sub>ZK</sub> = 1 mA</span>：還沒穩定進入崩潰區，輸出跟著輸入走（示意）';
+      else if (s.I <= IZM) msg += '<span class="ok">穩壓中</span>：輸入從 4.86 V 到 25.7 V，輸出只在 4.76–6.13 V 之間';
+      else msg += '<span class="pos">I<sub>Z</sub> &gt; I<sub>ZM</sub> = 196 mA</span>：齊納功率超過 1 W，會過熱損壞';
+      $('viOut').innerHTML = msg;
+    }
+    $('viV').addEventListener('input', draw); draw();
+  })();
+
+  // ---------- #11 負載變動 ----------
+  (function () {
+    const cv = $('cLoad'), ctx = cv.getContext('2d'), W = cv.width, H = cv.height;
+    const VIN = 24, R = 470, VZ = 12, IZK = 1, IZM = 50, IT = (VIN - VZ) / R * 1000; // mA
+    const RLmin = VZ / (IT - IZK) * 1000;
+    const RLof = v => v >= 100 ? Infinity : 100 * Math.pow(100, v / 99);
+    const st = RL => {
+      if (!isFinite(RL)) return { IL: 0, IZ: IT, Vo: VZ, reg: true };
+      const IL = VZ / RL * 1000;
+      if (IT - IL >= IZK) return { IL, IZ: IT - IL, Vo: VZ, reg: true };
+      const Vd = VIN * RL / (R + RL);
+      if (Vd >= VZ) return { IL, IZ: Math.max(0, IT - IL), Vo: VZ, reg: false };
+      return { IL: Vd / RL * 1000, IZ: 0, Vo: Vd, reg: false };
+    };
+    function draw() {
+      const RL = RLof(+$('ldR').value), s = st(RL);
+      $('ldRv').textContent = isFinite(RL) ? ohm(RL) : '開路';
+      const F = frame(ctx, W, H, { x0: 2, x1: 4.2, y0: 0, y1: 14, xt: [[2, '100'], [Math.log10(490), '490'], [3, '1k'], [4, '10k'], [4.2, '開路']], yt: numTicks(0, 14, 4), xl: 'R_L (Ω，對數)', yl: 'V_OUT (V)', pad: [40, 14, 118, 32] });
+      vline(ctx, F, Math.log10(RLmin), C2);
+      curve(ctx, F, x => st(Math.pow(10, x)).Vo, INK, 2.4, null, 300, 2, 4);
+      hline(ctx, F, VZ, GRY, [3, 4], 1);
+      const xs = isFinite(RL) ? Math.log10(RL) : 4.2;
+      dot(ctx, F.X(xs), F.Y(s.Vo), 6, s.reg ? ACC : C1);
+      label(ctx, 'R_L(min) = 490 Ω', F.X(Math.log10(RLmin)) + 4, F.Y(2), C2, 'left', SMALL);
+      // 上方：總電流分給 I_L 與 I_Z
+      const x0 = 40, x1 = W - 14, sc = (x1 - x0) / 30, y0 = 34, h = 26;
+      txt(ctx, '流過 R 的電流怎麼分（mA）', x0, 18, MUT, 'left', SMALL);
+      box(ctx, x0, y0, (x1 - x0), h, '#f6f4ef');
+      const wL = s.IL * sc, wZ = s.IZ * sc;
+      ctx.fillStyle = C2; ctx.fillRect(x0, y0, wL, h);
+      ctx.fillStyle = C1; ctx.fillRect(x0 + wL, y0, wZ, h);
+      ctx.strokeStyle = INK; ctx.lineWidth = 1.4; ctx.setLineDash([3, 3]);
+      ctx.beginPath(); ctx.moveTo(x0 + IT * sc, y0 - 6); ctx.lineTo(x0 + IT * sc, y0 + h + 6); ctx.stroke(); ctx.setLineDash([]);
+      txt(ctx, 'I_T = ' + fmt(IT, 1), x0 + IT * sc + 4, y0 + h + 18, INK, 'left', SMALL);
+      txt(ctx, 'I_L ' + fmt(s.IL, 1), x0 + 4, y0 + h + 18, C2, 'left', SMALL);
+      if (wZ > 50) txt(ctx, 'I_Z ' + fmt(s.IZ, 1), x0 + wL + 4, y0 + 18, '#fff', 'left', SMALL);
+      [0, 10, 20, 30].forEach(v => txt(ctx, String(v), x0 + v * sc, y0 + h + 34, MUT, 'center', SMALL));
+      let msg = 'I<sub>L</sub> = <b>' + fmt(s.IL, 2) + ' mA</b>，I<sub>Z</sub> = <b>' + fmt(s.IZ, 2) + ' mA</b>，V<sub>OUT</sub> = <b>' + fmt(s.Vo, 2) + ' V</b><br>';
+      if (!isFinite(RL)) msg += '<span class="ok">無載</span>：全部 25.5 mA 都流過齊納（小於 I<sub>ZM</sub> = 50 mA，吃得下）';
+      else if (s.reg) msg += '<span class="ok">穩壓中</span>：R<sub>L</sub> 越小，負載拿走越多，留給齊納的越少';
+      else msg += '<span class="pos">失去穩壓</span>：R<sub>L</sub> 小於 490 Ω，I<sub>Z</sub> 掉到 I<sub>ZK</sub> 以下；輸出改由 R 與 R<sub>L</sub> 分壓決定';
+      $('ldOut').innerHTML = msg;
+    }
+    $('ldR').addEventListener('input', draw); draw();
+  })();
+
+  // ---------- #14 齊納截波器 ----------
+  (function () {
+    const cv = $('cZlim'), ctx = cv.getContext('2d'), W = cv.width, H = cv.height;
+    let mode = 'b2b';
+    function draw() {
+      const A = +$('zlA').value, B = +$('zlB').value, Vp = +$('zlV').value;
+      $('zlAv').textContent = fmt(A, 1) + ' V'; $('zlBv').textContent = fmt(B, 1) + ' V'; $('zlVv').textContent = fmt(Vp, 1) + ' V';
+      const hi = mode === 'one' ? A : mode === 'rev' ? 0.7 : A + 0.7;
+      const lo = mode === 'one' ? -0.7 : mode === 'rev' ? -B : -(B + 0.7);
+      const M = Math.max(Vp, hi, -lo) + 2, stp = niceStep(2 * M);
+      const F = frame(ctx, W, H, { x0: 0, x1: 4 * PI, y0: -M, y1: M, xt: piTicks(4 * PI, PI), yt: numTicks(-M, M, stp), xl: 'θ', yl: 'V', pad: [40, 14, 14, 30] });
+      hline(ctx, F, hi, C1, [3, 4], 1.2); hline(ctx, F, lo, C2, [3, 4], 1.2);
+      label(ctx, '+' + fmt(hi, 1) + ' V', F.X(4 * PI) - 4, F.Y(hi) - 5, C1, 'right', SMALL);
+      label(ctx, fm(lo, 1) + ' V', F.X(4 * PI) - 4, F.Y(lo) + 15, C2, 'right', SMALL);
+      curve(ctx, F, x => Vp * Math.sin(x), GRY, 1.4, [5, 4]);
+      curve(ctx, F, x => Math.min(Math.max(Vp * Math.sin(x), lo), hi), ACC, 2.8);
+      let msg = mode === 'one' ? '單顆（V<sub>Z1</sub>）：正半週截在 V<sub>Z</sub> = ' + fmt(A, 1) + ' V，負半週順偏截在 −0.7 V'
+        : mode === 'rev' ? '反接（V<sub>Z2</sub>）：負半週截在 −V<sub>Z</sub> = ' + fm(-B, 1) + ' V，正半週順偏截在 +0.7 V'
+        : '背對背：正半週 V<sub>Z1</sub> 崩潰、另一顆順偏 → +' + fmt(hi, 1) + ' V；負半週反過來 → ' + fm(lo, 1) + ' V';
+      if (Vp <= hi && -Vp >= lo) msg += '<br>輸入峰值沒有超過截波準位：齊納始終不導通，輸出＝輸入';
+      $('zlOut').innerHTML = msg;
+    }
+    seg('zl', m => { mode = m; draw(); });
+    ['zlA', 'zlB', 'zlV'].forEach(id => $(id).addEventListener('input', draw)); draw();
+  })();
+
+  // ---------- #16 電容對逆向電壓（靜態） ----------
+  (function () {
+    const cv = $('cCV'), ctx = cv.getContext('2d'), W = cv.width, H = cv.height;
+    const F = frame(ctx, W, H, { x0: 0, x1: Math.log10(30), y0: Math.log10(2), y1: Math.log10(50), xt: logTicks([1, 2, 5, 10, 20, 30]), yt: logTicks([2, 5, 10, 20, 50]), xl: 'V_R (V，對數)', yl: 'C_T (pF，對數)', pad: [40, 14, 14, 30] });
+    const a = [0, Math.log10(30)], b = [Math.log10(30), Math.log10(3.9)];
+    poly(ctx, F, [a, b], ACC, 2.6);
+    dot(ctx, F.X(a[0]), F.Y(a[1]), 5, C1); dot(ctx, F.X(b[0]), F.Y(b[1]), 5, C1);
+    label(ctx, '1 V：約 30 pF', F.X(a[0]) + 10, F.Y(a[1]) + 4, C1, 'left', SMALL);
+    label(ctx, '30 V：略低於 4 pF', F.X(b[0]) - 8, F.Y(b[1]) - 10, C1, 'right', SMALL);
+    label(ctx, '逆向電壓越大，電容越小', F.X(0.55), F.Y(Math.log10(22)), MUT, 'left', SMALL);
+  })();
+
+  // ---------- #17 變容調諧 ----------
+  (function () {
+    const cA = $('cVarC'), xA = cA.getContext('2d'), cB = $('cVarF'), xB = cB.getContext('2d'), W = cA.width, H = cA.height;
+    const L = 2e-3, C0 = 40, C2v = 22, C20 = 4.4;
+    // 冪次律 C = C0/(1 + V/φ)^m 通過三點（補充，示意）
+    const g = ph => Math.log(1 + 20 / ph) / Math.log(1 + 2 / ph) - Math.log(C0 / C20) / Math.log(C0 / C2v);
+    let lo = 0.05, hi = 200; for (let k = 0; k < 80; k++) { const mid = (lo + hi) / 2; (g(lo) * g(mid) <= 0) ? hi = mid : lo = mid; }
+    const PH = (lo + hi) / 2, M = Math.log(C0 / C2v) / Math.log(1 + 2 / PH);
+    const C = V => C0 / Math.pow(1 + V / PH, M);
+    const f = V => 1 / (2 * PI * Math.sqrt(L * C(V) * 1e-12)) / 1e3; // kHz
+    function draw() {
+      const V = +$('vaV').value; $('vaVv').textContent = fmt(V, 1) + ' V';
+      const F1 = frame(xA, W, H, { x0: 0, x1: 20, y0: 0, y1: 45, xt: numTicks(0, 20, 5), yt: numTicks(0, 40, 20), xl: 'V_R (V)', yl: 'C (pF)', pad: [44, 14, 12, 28] });
+      curve(xA, F1, C, ACC, 2.4);
+      [[0, C0], [2, C2v], [20, C20]].forEach(([v, c]) => dot(xA, F1.X(v), F1.Y(c), 4, INK));
+      dot(xA, F1.X(V), F1.Y(C(V)), 6, C1);
+      label(xA, fmt(C(V), 1) + ' pF', F1.X(V) + 8, F1.Y(C(V)) - 6, C1, V > 14 ? 'right' : 'left', SMALL);
+      const F2 = frame(xB, W, H, { x0: 0, x1: 20, y0: 400, y1: 1900, xt: numTicks(0, 20, 5), yt: [[500, '500'], [1000, '1000'], [1500, '1500']], xl: 'V_R (V)', yl: 'f_r (kHz)', pad: [44, 14, 12, 28] });
+      xB.fillStyle = 'rgba(107,91,181,.08)'; xB.fillRect(F2.l, F2.Y(1700), W - F2.l - F2.r, F2.Y(530) - F2.Y(1700));
+      label(xB, 'AM 廣播頻段約 530–1700 kHz（補充）', F2.X(20) - 4, F2.Y(1700) + 16, ADD, 'right', SMALL);
+      curve(xB, F2, f, C2, 2.4);
+      dot(xB, F2.X(V), F2.Y(f(V)), 6, C1);
+      $('vaOut').innerHTML = 'C ≈ <b>' + fmt(C(V), 1) + ' pF</b>，f<sub>r</sub> = 1/(2π√(LC)) ≈ <b>' + (f(V) >= 1000 ? fmt(f(V) / 1000, 2) + ' MHz' : fmt(f(V), 0) + ' kHz') + '</b><br>0 V 時 563 kHz、20 V 時 1.7 MHz（Example 3–10）；電容變約 9 倍，頻率才變約 3 倍';
+    }
+    $('vaV').addEventListener('input', draw); draw();
+  })();
+
+  // ---------- #19 波長與顏色 ----------
+  (function () {
+    const cv = $('cLam'), ctx = cv.getContext('2d'), W = cv.width, H = cv.height;
+    function rgb(l) {
+      let r = 0, g = 0, b = 0;
+      if (l < 440) { r = (440 - l) / 60; b = 1; } else if (l < 490) { g = (l - 440) / 50; b = 1; } else if (l < 510) { g = 1; b = (510 - l) / 20; }
+      else if (l < 580) { r = (l - 510) / 70; g = 1; } else if (l < 645) { r = 1; g = (645 - l) / 65; } else if (l <= 780) r = 1;
+      let k = l < 420 ? 0.3 + 0.7 * (l - 380) / 40 : l > 700 ? Math.max(0.3, 0.3 + 0.7 * (780 - l) / 80) : 1;
+      if (l > 780) return '#b9b4a8';
+      const c = v => Math.round(255 * Math.pow(v * k, 0.8));
+      return 'rgb(' + c(r) + ',' + c(g) + ',' + c(b) + ')';
+    }
+    const name = l => l < 450 ? '紫' : l < 495 ? '藍' : l < 570 ? '綠' : l < 590 ? '黃' : l < 620 ? '橘' : l <= 750 ? '紅' : '紅外（看不見）';
+    const marks = [[460, '藍'], [540, '綠'], [590, '黃'], [660, '紅'], [870, 'TSMF1000'], [940, '紅外 LED']];
+    function draw() {
+      const l = +$('lmL').value; $('lmLv').textContent = l + ' nm';
+      const F = frame(ctx, W, H, { x0: 380, x1: 1000, y0: 1, y1: 3.4, xt: numTicks(400, 1000, 100), yt: numTicks(1, 3, 0.5, 1), xl: 'λ (nm)', yl: 'E (eV)', pad: [40, 14, 100, 30] });
+      for (let x = F.l; x <= W - F.r; x++) { const lam = 380 + (x - F.l) / (W - F.l - F.r) * 620; ctx.fillStyle = rgb(lam); ctx.fillRect(x, 26, 1.2, 30); }
+      marks.forEach(([m, s], i) => { const X = F.X(m); ln(ctx, [[X, 22], [X, 60]], INK, 1.4); txt(ctx, s, X, i % 2 ? 76 : 16, INK, 'center', SMALL); });
+      txt(ctx, '← 可見光 →', F.X(580), 94, MUT, 'center', SMALL);
+      ln(ctx, [[F.X(l), 22], [F.X(l), 60]], C1, 3);
+      curve(ctx, F, x => 1240 / x, ADD, 2.2);
+      dot(ctx, F.X(l), F.Y(1240 / l), 6, C1);
+      label(ctx, '補充：E ≈ 1240/λ', F.X(700), F.Y(2.3), ADD, 'left', SMALL);
+      ctx.fillStyle = rgb(l); ctx.fillRect(W - 60, F.t + 6, 40, 22); ctx.strokeStyle = INK; ctx.lineWidth = 1; ctx.strokeRect(W - 60, F.t + 6, 40, 22);
+      const E = 1240 / l;
+      $('lmOut').innerHTML = 'λ = <b>' + l + ' nm</b>（' + name(l) + '）；補充：光子能量約 <b>' + fmt(E, 2) + ' eV</b>，順向電壓至少要約 ' + fmt(E, 1) + ' V 才推得出這種光子';
+    }
+    $('lmL').addEventListener('input', draw); draw();
+  })();
+
+  // ---------- #21 LED 陣列 ----------
+  (function () {
+    const cv = $('cArr'), ctx = cv.getContext('2d'), W = cv.width, H = cv.height;
+    const VS = 12, N = 60, IF = 0.02;
+    function draw() {
+      const n = +$('arN').value, VF = +$('arF').value;
+      $('arNv').textContent = n + ' 顆'; $('arFv').textContent = fmt(VF, 1) + ' V';
+      clear(ctx, W, H);
+      const fits = n * VF < VS, nb = Math.ceil(N / n), last = N - (nb - 1) * n;
+      const perRow = Math.min(nb, 10), rows = Math.ceil(nb / perRow), cw = (W - 40) / perRow, rh = Math.min(140, (H - 30) / rows);
+      const rl = Math.min(18, rh * 0.3), dotGap = Math.min(14, (rh - rl - 16) / n), top = 22 + Math.max(0, (H - 30 - rows * rh) / 2);
+      const zig = (x, y0, y1, col) => { const p = [[x, y0]]; for (let i = 0; i < 4; i++) p.push([x + (i % 2 ? -4.5 : 4.5), y0 + (y1 - y0) * (i + 0.5) / 4]); p.push([x, y1]); ln(ctx, p, col, 1.4); };
+      for (let b = 0; b < nb; b++) {
+        const r = Math.floor(b / perRow), c = b % perRow, x = 20 + cw * (c + 0.5), y = top + r * rh;
+        const cnt = b === nb - 1 ? last : n, yb = y + rl + 6 + dotGap * n;
+        if (c === 0) { const xe = 20 + cw * (Math.min(perRow, nb - r * perRow) - 0.5); ln(ctx, [[x - 8, y], [xe + 8, y]], fits ? C1 : GRY, 1.6); ln(ctx, [[x - 8, yb], [xe + 8, yb]], fits ? INK : GRY, 1.6); }
+        zig(x, y, y + rl, fits ? INK : GRY);
+        ln(ctx, [[x, y + rl], [x, yb]], OFF, 1.2);
+        for (let k = 0; k < cnt; k++) dot(ctx, x, y + rl + 3 + dotGap * (k + 0.5), Math.min(4.2, dotGap * 0.4), fits ? '#3fae5a' : OFF);
+      }
+      txt(ctx, '+12 V（每列上方紅線）', 4, 14, fits ? C1 : GRY, 'left', SMALL);
+      let msg;
+      if (!fits) msg = '<span class="pos">放不下</span>：' + n + ' × ' + fmt(VF, 1) + ' V = ' + fmt(n * VF, 1) + ' V，已經不小於電源 12 V，LED 推不亮';
+      else {
+        const VR = VS - n * VF, R = VR / IF;
+        msg = '每支 LED 共 ' + fmt(n * VF, 1) + ' V，電阻上剩 ' + fmt(VR, 1) + ' V → R<sub>LIMIT</sub> = ' + fmt(VR, 1) + ' V ÷ 20 mA = <b>' + fmt(R, 0) + ' Ω</b><br>需要 <b>' + nb + ' 支</b>（' + nb + ' 顆電阻），每顆電阻消耗 ' + fmt(VR * IF * 1000, 0) + ' mW';
+        if (last !== n) msg += '；最後一支只有 ' + last + ' 顆，電阻要另外算';
+      }
+      $('arOut').innerHTML = msg;
+    }
+    ['arN', 'arF'].forEach(id => $(id).addEventListener('input', draw)); draw();
+  })();
+
+  // ---------- #24 光電二極體 ----------
+  (function () {
+    const cv = $('cPd'), ctx = cv.getContext('2d'), W = cv.width, H = cv.height;
+    const VR = 10, k = (55 - 1.4) / (20 - 0.5), b0 = 1.4 - 0.5 * k; // μA
+    const I = E => b0 + k * E;
+    function draw() {
+      const E = +$('pdE').value; $('pdEv').textContent = fmt(E, 1) + ' mW/cm²';
+      const F = frame(ctx, W, H, { x0: 0, x1: 20, y0: 0, y1: 60, xt: numTicks(0, 20, 5), yt: numTicks(0, 60, 20), xl: 'E (mW/cm²)', yl: 'I_λ (μA)', pad: [40, 14, 16, 32] });
+      curve(ctx, F, I, ACC, 2.4);
+      [[0.5, 1.4], [20, 55]].forEach(([e, i]) => dot(ctx, F.X(e), F.Y(i), 4.5, INK));
+      label(ctx, '書：20 mW/cm²，55 μA', F.X(20) - 8, F.Y(55) + 18, INK, 'right', SMALL);
+      label(ctx, '書：0.5 mW/cm²，1.4 μA', F.X(0.5) + 10, F.Y(1.4) - 10, INK, 'left', SMALL);
+      dot(ctx, F.X(E), F.Y(I(E)), 6, C1);
+      let msg;
+      if (E === 0) msg = '沒有光：只剩極小的<b>暗電流</b>，R<sub>R</sub> 非常大（示意）';
+      else { const i = I(E); msg = 'I<sub>λ</sub> ≈ <b>' + fmt(i, i < 10 ? 2 : 1) + ' μA</b>，R<sub>R</sub> = V<sub>R</sub>/I<sub>λ</sub> = 10 V ÷ ' + fmt(i, i < 10 ? 2 : 1) + ' μA ≈ <b>' + ohm(VR / (i * 1e-6)) + '</b><br>光越強，逆向電流越大，等效電阻越小'; }
+      $('pdOut').innerHTML = msg;
+    }
+    $('pdE').addEventListener('input', draw); draw();
+  })();
+
+  // ---------- #27 太陽能電池的工作點 ----------
+  (function () {
+    const cv = $('cSol'), ctx = cv.getContext('2d'), W = cv.width, H = cv.height;
+    const a = 0.03, IL0 = 1.5 + 3 * a, I0 = 3 * a * Math.exp(-0.5 / a); // 補充：讓 100% 時最大功率點約 0.5 V、1.5 A
+    function cell(s) {
+      const IL = IL0 * s, Voc = a * Math.log(IL / I0 + 1), I = V => IL - I0 * (Math.exp(V / a) - 1);
+      let best = 0, Vm = 0; for (let k = 0; k <= 2000; k++) { const V = Voc * k / 2000, P = V * I(V); if (P > best) { best = P; Vm = V; } }
+      return { IL, Voc, I, Vm, Im: I(Vm), Pm: best };
+    }
+    function op(c, R) { let lo = 0, hi = c.Voc; for (let k = 0; k < 60; k++) { const m = (lo + hi) / 2; (c.I(m) - m / R > 0) ? lo = m : hi = m; } const V = (lo + hi) / 2; return { V, I: V / R }; }
+    function draw() {
+      const s = +$('soS').value / 100, R = +$('soR').value, c = cell(s), o = op(c, R), P = o.V * o.I;
+      $('soSv').textContent = Math.round(s * 100) + '%'; $('soRv').textContent = fmt(R, 2) + ' Ω';
+      const F = frame(ctx, W, H, { x0: 0, x1: 0.65, y0: 0, y1: 1.8, xt: numTicks(0, 0.6, 0.1, 1), yt: numTicks(0, 1.8, 0.5, 1), xl: 'V (V)', yl: 'I (A)', pad: [40, 14, 16, 32] });
+      if (s < 1) curve(ctx, F, cell(1).I, OFF, 1.4, [4, 4], 300, 0, cell(1).Voc);
+      curve(ctx, F, c.I, INK, 2.4, null, 400, 0, c.Voc);
+      curve(ctx, F, V => c.Pm / V, ADD, 1.2, [5, 4], 300, 0.05, 0.65);
+      curve(ctx, F, V => V / R, C2, 1.6, null, 300, 0, 0.65);
+      dot(ctx, F.X(c.Vm), F.Y(c.Im), 6, ACC);
+      dot(ctx, F.X(o.V), F.Y(o.I), 6, C1);
+      label(ctx, '最大功率點', F.X(c.Vm) - 10, F.Y(c.Im) + 22, ACC, 'right', SMALL);
+      label(ctx, '負載線 I = V/R_L', F.X(Math.min(0.6, 1.7 * R)) - 4, F.Y(Math.min(1.7, 0.6 / R)) + (R < 0.36 ? 16 : -6), C2, 'right', SMALL);
+      const eff = P / c.Pm * 100;
+      $('soOut').innerHTML = '工作點 <b>' + fmt(o.V, 3) + ' V、' + fmt(o.I, 2) + ' A，P = ' + fmt(P, 2) + ' W</b><br>最大功率點 ' + fmt(c.Vm, 3) + ' V、' + fmt(c.Im, 2) + ' A，P = ' + fmt(c.Pm, 2) + ' W（需要 R<sub>L</sub> = ' + fmt(c.Vm / c.Im, 3) + ' Ω）；目前是最大值的 <b>' + fmt(eff, 0) + '%</b>';
+    }
+    $('soM').addEventListener('click', () => { const c = cell(+$('soS').value / 100); $('soR').value = Math.min(1.5, Math.max(0.1, c.Vm / c.Im)).toFixed(2); draw(); });
+    ['soS', 'soR'].forEach(id => $(id).addEventListener('input', draw)); draw();
+  })();
+
+  // ---------- #31 穿隧二極體 ----------
+  (function () {
+    const c1 = $('cTunIV'), x1 = c1.getContext('2d'), W = c1.width, H1 = c1.height;
+    const Vp = 0.08, It = V => (V / Vp) * Math.exp(1 - V / Vp) + 1e-4 * (Math.exp(V / 0.05) - 1);
+    let Vv = 0.1, Iv = 9; for (let V = 0.1; V < 0.45; V += 0.001) { if (It(V) < Iv) { Iv = It(V); Vv = V; } }
+    const F1 = frame(x1, W, H1, { x0: -0.12, x1: 0.55, y0: -0.6, y1: 1.3, xt: [], yt: [], xl: 'V_F', yl: 'I_F', pad: [24, 14, 12, 16] });
+    x1.fillStyle = 'rgba(217,84,43,.08)'; x1.fillRect(F1.X(Vp), F1.t, F1.X(Vv) - F1.X(Vp), H1 - F1.t - F1.b);
+    curve(x1, F1, It, INK, 2.4, null, 400, -0.12, 0.52);
+    dot(x1, F1.X(0), F1.Y(0), 4, MUT); dot(x1, F1.X(Vp), F1.Y(It(Vp)), 4.5, C1); dot(x1, F1.X(Vv), F1.Y(Iv), 4.5, C1);
+    label(x1, 'A', F1.X(0) - 6, F1.Y(0) - 6, MUT, 'right', SMALL);
+    label(x1, 'B', F1.X(Vp), F1.Y(It(Vp)) - 8, C1, 'center', SMALL);
+    label(x1, 'C', F1.X(Vv), F1.Y(Iv) + 18, C1, 'center', SMALL);
+    label(x1, '負電阻區', (F1.X(Vp) + F1.X(Vv)) / 2, F1.Y(1.15), C1, 'center', SMALL);
+    label(x1, '逆向：一直導通', F1.X(-0.11), F1.Y(-0.42), MUT, 'left', SMALL);
+
+    const cv = $('cTun'), ctx = cv.getContext('2d'), H = cv.height, beta = 0.3, cap = 1.4;
+    function draw() {
+      const x = +$('tuX').value; $('tuXv').textContent = fmt(x, 2);
+      const be = beta * (1 - x), env = t => Math.min(cap, Math.exp(-be * t));
+      const F = frame(ctx, W, H, { x0: 0, x1: 10, y0: -1.6, y1: 1.6, xt: numTicks(0, 10, 2), yt: numTicks(-1, 1, 1), xl: 't（週期）', yl: 'v', pad: [34, 14, 12, 28] });
+      curve(ctx, F, env, GRY, 1.2, [4, 4]); curve(ctx, F, t => -env(t), GRY, 1.2, [4, 4]);
+      curve(ctx, F, t => env(t) * Math.cos(2 * PI * t), Math.abs(x - 1) < 0.026 ? ACC : x > 1 ? C1 : C2, 2.2, null, 1200);
+      let msg = 'β<sub>eff</sub> = β(1 − x) = ' + fm(be, 3) + '（β 取 0.3／週期，示意）<br>';
+      if (x === 0) msg += '只有槽路的電阻：振幅指數衰減，就是阻尼振盪';
+      else if (Math.abs(x - 1) < 0.026) msg += '<span class="ok">負電阻剛好抵消 R<sub>P</sub> 的損耗</span>：振幅固定，就是簡諧運動，也就是書中的持續振盪';
+      else if (x < 1) msg += '部分抵消：衰減變慢，但還是會停';
+      else msg += '<span class="pos">負電阻大於損耗</span>：振幅成長，實際上會被曲線的非線性限制住（圖中在 1.4 處截平，示意）';
+      $('tuOut').innerHTML = msg;
+    }
+    $('tuX').addEventListener('input', draw); draw();
+  })();
+
+  // ---------- #32 齊納與定電流二極體（靜態） ----------
+  (function () {
+    const cv = $('cCrd'), ctx = cv.getContext('2d'), W = cv.width, H = cv.height;
+    const F1 = frame(ctx, W, H, { x0: -7, x1: 1.2, y0: -30, y1: 12, xt: [[-5.1, '−V_Z'], [0.7, '0.7']], yt: [], xl: 'V', yl: 'I', pad: [14, 236, 20, 30] });
+    curve(ctx, F1, v => v > 0.55 ? (v - 0.55) * 60 : 0, INK, 2.4, null, 200, 0, 1.2);
+    poly(ctx, F1, [[0, 0], [-4.9, -0.4], [-5.1, -3], [-5.25, -30]], ACC, 2.6);
+    label(ctx, '電壓固定', F1.X(-5.1) + 8, F1.Y(-20), ACC, 'left', SMALL);
+    txt(ctx, '齊納：定電壓', F1.X(-6.8), 14, ACC, 'left', BOLD);
+    const F2 = frame(ctx, W, H, { x0: -1.5, x1: 7.5, y0: -1.5, y1: 3, xt: [[1.5, '1.5'], [6, '6 V']], yt: [[2, 'I_P']], xl: 'V', yl: 'I', pad: [262, 10, 20, 30], keep: true });
+    poly(ctx, F2, [[0, 0], [0.6, 1.3], [1.2, 1.85], [1.5, 1.97], [6, 2.06]], C2, 2.6);
+    poly(ctx, F2, [[0, 0], [-0.6, -0.4], [-1.2, -1.3]], C1, 1.8, [4, 3]);
+    hline(ctx, F2, 2, GRY, [3, 4], 1);
+    label(ctx, '電流固定', F2.X(3.6), F2.Y(2) - 8, C2, 'center', SMALL);
+    label(ctx, '逆偏：不可用', F2.X(-1.3), F2.Y(-1.1), C1, 'left', SMALL);
+    txt(ctx, '定電流二極體：定電流', F2.X(-1.3), 14, C2, 'left', BOLD);
+  })();
+})();
+</script>
+
+<script>
+(function () {
+  const wrap = document.querySelector('.wrap');
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const firstPart = document.querySelector('.wrap > .part');
+  const scrolly = document.createElement('div'); scrolly.className = 'scrolly';
+  const steps = document.createElement('div'); steps.className = 'steps';
+  const stage = document.createElement('div'); stage.className = 'stage'; stage.setAttribute('aria-live', 'polite');
+  wrap.insertBefore(scrolly, firstPart);
+  Array.from(wrap.querySelectorAll(':scope > .part, :scope > .slide')).forEach(n => steps.appendChild(n));
+  scrolly.appendChild(steps); scrolly.appendChild(stage);
+
+  const items = slides.map(s => {
+    const it = document.createElement('div'); it.className = 'stage-item';
+    const lab = document.createElement('div'); lab.className = 'stage-label';
+    lab.textContent = s.dataset.part + '　·　' + s.querySelector('.slide-no').textContent + ' / ' + slides.length;
+    it.appendChild(lab); stage.appendChild(it);
+    return { s, it, fig: s.querySelector('.fig') };
+  });
+
+  const mq = window.matchMedia('(min-width: 900px)');
+  let current = null;
+  function layout() {
+    if (mq.matches) { items.forEach(o => o.it.appendChild(o.fig)); document.body.classList.add('is-scrolly'); }
+    else { items.forEach(o => o.s.appendChild(o.fig)); document.body.classList.remove('is-scrolly'); current = null; }
+    pick();
+  }
+  function pick() {
+    const h = document.documentElement;
+    document.querySelector('.progress').style.width = (h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight) * 100) + '%';
+    if (!mq.matches) return;
+    const line = window.innerHeight * 0.45;
+    let best = items[0], dist = Infinity;
+    items.forEach(o => { const r = o.s.getBoundingClientRect(); const d = line < r.top ? r.top - line : (line > r.bottom ? line - r.bottom : 0); if (d < dist) { dist = d; best = o; } });
+    if (best === current) return;
+    current = best;
+    items.forEach(o => { o.s.classList.toggle('is-active', o === best); o.it.classList.toggle('on', o === best); });
+  }
+  // 窄螢幕：捲到時淡入
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -12% 0px' });
+    slides.forEach(s => { if (!mq.matches) { s.classList.add('reveal'); io.observe(s); } });
+  }
+  window.addEventListener('scroll', () => requestAnimationFrame(pick), { passive: true });
+  window.addEventListener('resize', pick);
+  if (mq.addEventListener) mq.addEventListener('change', layout); else mq.addListener(layout);
+  layout();
+})();
+</script>
+</body>
+</html>
