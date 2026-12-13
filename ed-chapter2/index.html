@@ -1,0 +1,2053 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>只准單行的元件——電子學第 2 章導讀</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+<style>
+  :root {
+    color-scheme: light;
+    --bg: #f4f2ed; --card: #ffffff; --ink: #1f2430; --muted: #5d6472; --line: #e2ded5; --soft: #f3f0e9;
+    --pos: #d9542b; --neg: #2d7dd2; --accent: #1f6f5c; --warn: #b7791f; --add: #6b5bb5;
+    --font: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+    --serif: "Noto Serif TC", "Songti TC", serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font); font-size: 15px; line-height: 1.7; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 32px 20px 80px; }
+  .review { background: #fff8e8; border: 1px solid #ecd9a8; border-radius: 10px; padding: 12px 16px; font-size: 13.5px; margin-bottom: 20px; }
+  h1 { font-family: var(--serif); font-size: 32px; line-height: 1.25; margin: 0 0 6px; }
+  .sub { color: var(--muted); margin: 0 0 18px; }
+  .toc { columns: 3 240px; font-size: 13px; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px 18px; margin-bottom: 30px; }
+  .toc a { color: var(--ink); text-decoration: none; display: block; }
+  .toc a:hover { color: var(--accent); }
+  .toc b { display: block; color: var(--accent); margin-top: 4px; break-after: avoid; }
+  .part { font-family: var(--serif); font-size: 22px; margin: 36px 0 12px; padding-top: 8px; border-top: 2px solid var(--ink); }
+
+  .slide { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 26px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 24px 26px; margin-bottom: 18px; position: relative; scroll-margin-top: 16px; }
+  .slide-no { position: absolute; top: -10px; left: 18px; background: var(--ink); color: #fff; font-size: 12px; font-weight: 700; padding: 1px 10px; border-radius: 999px; }
+  .kicker { font-size: 12px; letter-spacing: .1em; color: var(--accent); font-weight: 700; }
+  .slide h2 { font-family: var(--serif); font-size: 22px; line-height: 1.35; margin: 4px 0 10px; }
+  .slide p { margin: 0 0 9px; }
+  .slide ul, .slide ol { margin: 0 0 9px; padding-left: 1.25em; }
+  .slide li { margin-bottom: 3px; }
+  .eq { overflow-x: auto; overflow-y: hidden; margin: 4px 0 10px; position: relative; }
+  .text { min-width: 0; }
+  .src { font-size: 12.5px; color: var(--muted); margin-top: 6px; }
+  .tag { display: inline-block; font-size: 11.5px; font-weight: 700; color: var(--add); border: 1px solid #c9c0ea; background: #f4f1fc; border-radius: 4px; padding: 0 6px; margin-right: 4px; vertical-align: 1px; }
+  .note { background: var(--soft); border-radius: 8px; padding: 9px 12px; font-size: 14px; margin: 6px 0 9px; }
+  .note.warn { border-left: 3px solid var(--warn); border-radius: 0 8px 8px 0; }
+  .note.good { border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; }
+  .ex { font-size: 13.5px; color: var(--muted); border-top: 1px dashed var(--line); padding-top: 8px; margin-top: 10px; }
+  .ex b { color: var(--ink); }
+  .pos { color: var(--pos); font-weight: 700; } .neg { color: var(--neg); font-weight: 700; } .ok { color: var(--accent); font-weight: 700; }
+
+  .fig { display: flex; flex-direction: column; align-items: center; justify-content: center; min-width: 0; }
+  .fig svg, .fig canvas { width: 100%; height: auto; display: block; max-width: 460px; }
+  .fig canvas { border-radius: 8px; border: 1px solid var(--line); }
+  .fig canvas + canvas { margin-top: 8px; }
+  .cap { font-size: 12.5px; color: var(--muted); text-align: center; margin-top: 6px; }
+  .ctl { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 12px; margin-top: 8px; font-size: 13px; }
+  .ctl button { font: inherit; font-size: 12.5px; border: 1px solid var(--ink); background: #fff; color: var(--ink); padding: 3px 12px; border-radius: 999px; cursor: pointer; }
+  .ctl button.on { background: var(--ink); color: #fff; }
+  .ctl input[type=range] { width: 170px; accent-color: var(--accent); }
+  .ctl label { display: inline-flex; align-items: center; gap: 4px; }
+  .ctl output { min-width: 3.2em; font-variant-numeric: tabular-nums; }
+  .readout { font-size: 13px; text-align: center; margin-top: 6px; font-variant-numeric: tabular-nums; max-width: 460px; }
+  .formula-card { width: 100%; max-width: 460px; background: var(--soft); border-radius: 10px; padding: 14px 16px; overflow-x: auto; }
+  table.nowrap td, table.nowrap th { white-space: nowrap; }
+  .formula-card .eq { margin: 4px 0; }
+  .formula-card .step { font-size: 12.5px; color: var(--muted); margin-top: 6px; }
+  table.mini { border-collapse: collapse; font-size: 13px; width: 100%; max-width: 460px; }
+  table.mini th, table.mini td { border-bottom: 1px solid var(--line); padding: 5px 6px; text-align: left; vertical-align: top; }
+  table.mini th { background: var(--soft); font-weight: 700; }
+  footer { margin-top: 40px; font-size: 13px; color: var(--muted); }
+
+  @media (max-width: 820px) {
+    .slide { grid-template-columns: minmax(0, 1fr); padding: 20px 16px; }
+    .wrap { padding: 20px 14px 60px; }
+  }
+
+  /* ===== 第 4 階段：捲動版面 ===== */
+  html { scroll-behavior: smooth; }
+  .progress { position: fixed; left: 0; top: 0; height: 3px; width: 0; background: var(--accent); z-index: 30; }
+  .hero { min-height: 86vh; display: flex; flex-direction: column; justify-content: center; max-width: 760px; }
+  .hero .kicker { font-size: 13px; }
+  .hero h1 { font-size: clamp(34px, 6vw, 58px); margin: 10px 0 12px; }
+  .hero .sub { font-size: 16px; }
+  .hero .cue { margin-top: 26px; font-size: 13px; color: var(--muted); }
+  .hero .cue span { display: inline-block; animation: bob 1.6s ease-in-out infinite; }
+  @keyframes bob { 50% { transform: translateY(5px); } }
+  details.toc-box { margin-top: 18px; font-size: 13px; }
+  details.toc-box summary { cursor: pointer; color: var(--accent); font-weight: 700; }
+  details.toc-box .toc { margin: 10px 0 0; }
+
+  .scrolly { display: block; }
+  .stage { display: none; }
+  .slide.reveal { opacity: 0; transform: translateY(18px); transition: opacity .5s ease, transform .5s ease; }
+  .slide.reveal.in { opacity: 1; transform: none; }
+
+  @media (min-width: 900px) {
+    .wrap { max-width: 1260px; }
+    body.is-scrolly .scrolly { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 36px; align-items: start; }
+    body.is-scrolly .steps .eq .katex { font-size: 1.02em; }
+    body.is-scrolly .steps { padding: 6vh 0 40vh; }
+    body.is-scrolly .steps .slide { display: block; margin: 0 0 42vh; opacity: .42; transition: opacity .35s ease, border-color .35s ease, box-shadow .35s ease; }
+    body.is-scrolly .steps .slide.is-active { opacity: 1; border-color: #b9d3c8; box-shadow: 0 8px 28px rgba(31,36,48,.07); }
+    body.is-scrolly .steps .part { margin: 10vh 0 18px; }
+    body.is-scrolly .stage { display: block; position: sticky; top: 3vh; height: 94vh; }
+    .stage-item { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; align-items: center;
+      background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 44px 22px 22px; overflow: auto;
+      opacity: 0; transform: translateY(16px) scale(.985); transition: opacity .45s ease, transform .45s ease; pointer-events: none; }
+    .stage-item.on { opacity: 1; transform: none; pointer-events: auto; }
+    .stage-item .fig { width: 100%; }
+    .stage-item .fig svg, .stage-item .fig canvas { max-width: 520px; max-height: 66vh; width: auto; max-width: min(520px, 100%); }
+    .stage-item .fig table.mini { max-width: 520px; }
+    .stage-label { position: absolute; top: 14px; left: 18px; font-size: 12px; color: var(--muted); letter-spacing: .06em; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .slide.reveal, .stage-item, .steps .slide { transition: none !important; }
+    .hero .cue span { animation: none; }
+  }
+
+  /* ===== 學期講義：回首頁連結 ===== */
+  .home-link { align-self: flex-start; font-size: 13px; font-weight: 700; color: var(--accent); text-decoration: none; margin-bottom: 6px; }
+  .home-link:hover { text-decoration: underline; }
+  footer a { color: var(--accent); }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="progress"></div>
+<header class="hero">
+  <a class="home-link" href="../index.html">← 回學期首頁</a>
+  <h1>只准單行的元件</h1>
+  <p class="sub">Thomas L. Floyd《Electronic Devices (Conventional Current Version)》第 10 版・第 2 章 Diodes and Applications 導讀｜學期講義</p>
+  <details class="toc-box"><summary>目錄（37 張）</summary><nav class="toc" id="toc"></nav></details>
+  <div class="cue">往下捲動 <span>↓</span></div>
+</header>
+
+<!-- ================= 開場 ================= -->
+<div class="part">開場</div>
+
+<section class="slide" id="s1" data-part="開場">
+  <span class="slide-no">1</span>
+  <div class="text">
+    <div class="kicker">開場 · 第 2 章</div>
+    <h2>只准單行的元件</h2>
+    <p><b>二極體</b>（diode）是兩塊摻雜矽之間夾一個 pn 接面的雙端半導體元件。用外加電壓讓它一個方向導通、反方向阻擋，這個過程叫<b>偏壓</b>（biasing）。本章講的是最常見的通用二極體（general-purpose diode），依用途也叫整流二極體或訊號二極體。</p>
+    <p>這一章的路線：</p>
+    <ul>
+      <li><b>元件本身</b>：§2–1 怎麼導通與阻擋、§2–2 電壓與電流的關係、§2–3 分析電路用的三種近似模型。</li>
+      <li><b>直流電源</b>：§2–4 半波整流、§2–5 全波整流、§2–6 濾波與穩壓。</li>
+      <li><b>波形電路</b>：§2–7 截波器與箝位器、§2–8 倍壓器。</li>
+      <li><b>讀規格表</b>：§2–9 二極體規格表。</li>
+    </ul>
+    <p class="note"><span class="tag">補充</span>可以把二極體想成水管裡的單向閥：水只能往一個方向流，而且要有一點壓力才推得開閥門——那一點壓力，就是 §2–1 的障壁電位。</p>
+    <div class="src">原書 p.43</div>
+  </div>
+  <div class="fig">
+    <svg viewBox="0 0 460 300" role="img" aria-label="本章路線圖">
+      <g font-size="13" fill="#1f2430">
+        <rect x="20" y="16" width="200" height="72" rx="10" fill="#e6efe9" stroke="#1f6f5c"/>
+        <text x="120" y="44" text-anchor="middle" font-weight="700">元件本身</text>
+        <text x="120" y="66" text-anchor="middle" font-size="12" fill="#5d6472">§2–1–2–3　偏壓、V-I、模型</text>
+        <rect x="240" y="16" width="200" height="72" rx="10" fill="#fff" stroke="#5d6472"/>
+        <text x="340" y="44" text-anchor="middle" font-weight="700">直流電源</text>
+        <text x="340" y="66" text-anchor="middle" font-size="12" fill="#5d6472">§2–4–2–6　整流、濾波、穩壓</text>
+        <rect x="240" y="116" width="200" height="72" rx="10" fill="#fff" stroke="#5d6472"/>
+        <text x="340" y="144" text-anchor="middle" font-weight="700">波形電路</text>
+        <text x="340" y="166" text-anchor="middle" font-size="12" fill="#5d6472">§2–7–2–8　截波、箝位、倍壓</text>
+        <rect x="20" y="116" width="200" height="72" rx="10" fill="#f3f0e9"/>
+        <text x="120" y="144" text-anchor="middle" font-weight="700">讀規格表</text>
+        <text x="120" y="166" text-anchor="middle" font-size="12" fill="#5d6472">§2–9　1N4001–1N4007</text>
+        <line x1="220" y1="52" x2="236" y2="52" stroke="#5d6472" stroke-width="1.5" marker-end="url(#mMut)"/>
+        <line x1="340" y1="88" x2="340" y2="112" stroke="#5d6472" stroke-width="1.5" marker-end="url(#mMut)"/>
+        <line x1="240" y1="152" x2="224" y2="152" stroke="#5d6472" stroke-width="1.5" marker-end="url(#mMut)"/>
+        <line x1="110" y1="250" x2="205" y2="250" stroke="#1f2430" stroke-width="2.2"/>
+        <path d="M205 228 L205 272 L250 250 Z" fill="#1f2430"/>
+        <line x1="252" y1="228" x2="252" y2="272" stroke="#1f2430" stroke-width="3"/>
+        <line x1="252" y1="250" x2="350" y2="250" stroke="#1f2430" stroke-width="2.2"/>
+        <text x="110" y="276" font-size="12" fill="#5d6472">陽極 A</text>
+        <text x="350" y="276" text-anchor="end" font-size="12" fill="#5d6472">陰極 K</text>
+        <line x1="150" y1="222" x2="310" y2="222" stroke="#1f6f5c" stroke-width="1.6" marker-end="url(#mAcc)"/>
+        <text x="230" y="214" text-anchor="middle" font-size="12" fill="#1f6f5c">順向電流只能這樣走</text>
+      </g>
+    </svg>
+    <div class="cap">先看元件，再看它組成的電路，最後回到規格表</div>
+  </div>
+</section>
+
+<section class="slide" id="s2" data-part="開場">
+  <span class="slide-no">2</span>
+  <div class="text">
+    <div class="kicker">開場</div>
+    <h2>符號與約定</h2>
+    <p>這本是「Conventional Current Version」：電路圖上的電流一律用<b>傳統電流</b>，由電源正端流出。另有一個用電子流方向的版本。</p>
+    <ul>
+      <li>節、例題、公式的編號用 en dash：§2–1、Example 2–1、Eq. 2–1。</li>
+      <li>矽二極體導通時的壓降一律取 <b>0.7 V</b>，書中叫「diode drop」；橋式整流有兩顆串聯，所以扣 1.4 V。</li>
+      <li>元件內部的電阻用小寫加撇號（\(r'_d\)、\(r'_R\)），和外接電阻 \(R\) 區分。</li>
+      <li>書中的市電是北美的 120 V、60 Hz。</li>
+    </ul>
+    <p class="note warn">⚠️ <b>匝數比</b>採 IEEE 的定義 \(n = N_\text{sec}/N_\text{pri}\)（二次側除以一次側），和很多電路學課本的 \(a = N_1/N_2\) 相反。電路圖上的「2:1」是 \(N_\text{pri}:N_\text{sec}\)，也就是 \(n = 0.5\)。</p>
+    <p class="note">本頁只涵蓋 §2–1 到 §2–9（§2–9 只到 p.87）。§2–10 Troubleshooting、Device Application 與章末習題不在手上的檔案裡，所以每個 Part 的最後一張改附該節 Section Checkup 的題目主題。</p>
+    <div class="src">原書 p.43–87</div>
+  </div>
+  <div class="fig">
+    <table class="mini">
+      <tr><th>寫法</th><th>意思</th></tr>
+      <tr><td>\(V_F\)、\(I_F\)</td><td>順向電壓、順向電流</td></tr>
+      <tr><td>\(V_R\)、\(I_R\)</td><td>逆向電壓、逆向電流</td></tr>
+      <tr><td>\(V_\text{BR}\)</td><td>崩潰電壓</td></tr>
+      <tr><td>\(V_p\)、\(V_\text{rms}\)</td><td>峰值、均方根值，\(V_p = 1.414\,V_\text{rms}\)</td></tr>
+      <tr><td>\(V_\text{AVG}\)</td><td>平均值（直流電壓表的讀數）</td></tr>
+      <tr><td>\(V_{p(\text{in})}\)、\(V_{p(\text{out})}\)、\(V_{p(\text{sec})}\)</td><td>輸入、輸出、二次側的峰值</td></tr>
+      <tr><td>\(V_{r(\text{pp})}\)、\(V_\text{DC}\)</td><td>漣波峰對峰值、濾波後的直流值</td></tr>
+      <tr><td>PIV</td><td>峰值逆向電壓</td></tr>
+      <tr><td>\(r'_d\)、\(r'_R\)</td><td>動態電阻、逆向電阻（元件內部）</td></tr>
+    </table>
+    <div class="cap">本頁常用的符號（依原書的寫法）</div>
+  </div>
+</section>
+
+<!-- ================= Part 1 ================= -->
+<div class="part">Part 1　§2–1 二極體的工作原理</div>
+
+<section class="slide" id="s3" data-part="Part 1">
+  <span class="slide-no">3</span>
+  <div class="text">
+    <div class="kicker">Part 1 · §2–1</div>
+    <h2>二極體的構造</h2>
+    <p>二極體由兩個摻雜區組成：<b>p 區是陽極</b>（anode），<b>n 區是陰極</b>（cathode）。兩區的交界是 pn 接面，接面附近是<b>空乏區</b>（depletion region），兩端各接一個導電端子。</p>
+    <p>封裝上一定會標出陰極：</p>
+    <ul>
+      <li>插件式二極體用色帶、凸片等標陰極；有一支腳接外殼時，外殼就是陰極。</li>
+      <li>表面黏著型多半也用色帶標陰極；三支腳的型號要看規格表。</li>
+    </ul>
+    <p>陰極用字母 <b>K</b> 而不用 C，是為了避免和其他用 C 表示的電量混淆。</p>
+    <div class="src">原書 p.43–44</div>
+  </div>
+  <div class="fig">
+    <svg viewBox="0 0 460 310" role="img" aria-label="二極體的構造、電路符號與封裝">
+      <g font-size="13" fill="#1f2430">
+        <text x="230" y="20" text-anchor="middle" font-size="12" fill="#5d6472">空乏區</text>
+        <rect x="70" y="30" width="130" height="78" fill="#fbe5dc" stroke="#1f2430"/>
+        <rect x="200" y="30" width="60" height="78" fill="#fff" stroke="#1f2430"/>
+        <rect x="260" y="30" width="130" height="78" fill="#dde9f7" stroke="#1f2430"/>
+        <text x="135" y="74" text-anchor="middle" font-weight="700">p 區</text>
+        <text x="325" y="74" text-anchor="middle" font-weight="700">n 區</text>
+        <g font-size="12" text-anchor="middle">
+          <circle cx="215" cy="50" r="8" fill="#fff" stroke="#2d7dd2"/><text x="215" y="54" fill="#2d7dd2">−</text>
+          <circle cx="215" cy="88" r="8" fill="#fff" stroke="#2d7dd2"/><text x="215" y="92" fill="#2d7dd2">−</text>
+          <circle cx="245" cy="50" r="8" fill="#fff" stroke="#d9542b"/><text x="245" y="54" fill="#d9542b">+</text>
+          <circle cx="245" cy="88" r="8" fill="#fff" stroke="#d9542b"/><text x="245" y="92" fill="#d9542b">+</text>
+        </g>
+        <line x1="22" y1="69" x2="70" y2="69" stroke="#1f2430" stroke-width="2"/>
+        <line x1="390" y1="69" x2="438" y2="69" stroke="#1f2430" stroke-width="2"/>
+        <text x="22" y="128" font-size="12" fill="#5d6472">陽極 A</text>
+        <text x="438" y="128" text-anchor="end" font-size="12" fill="#5d6472">陰極 K</text>
+        <line x1="110" y1="190" x2="205" y2="190" stroke="#1f2430" stroke-width="2.2"/>
+        <path d="M205 168 L205 212 L250 190 Z" fill="#1f2430"/>
+        <line x1="252" y1="168" x2="252" y2="212" stroke="#1f2430" stroke-width="3"/>
+        <line x1="252" y1="190" x2="350" y2="190" stroke="#1f2430" stroke-width="2.2"/>
+        <text x="100" y="195" text-anchor="end" font-weight="700">A</text>
+        <text x="360" y="195" font-weight="700">K</text>
+        <text x="230" y="160" text-anchor="middle" font-size="12" fill="#5d6472">電路符號</text>
+        <line x1="110" y1="268" x2="160" y2="268" stroke="#5d6472" stroke-width="2"/>
+        <rect x="160" y="254" width="140" height="28" rx="6" fill="#2b2f38"/>
+        <rect x="276" y="254" width="12" height="28" fill="#e9e4d8"/>
+        <line x1="300" y1="268" x2="350" y2="268" stroke="#5d6472" stroke-width="2"/>
+        <text x="282" y="302" text-anchor="middle" font-size="12" fill="#5d6472">色帶那一端是陰極</text>
+        <line x1="282" y1="288" x2="282" y2="290" stroke="#5d6472"/>
+      </g>
+    </svg>
+    <div class="cap">上：構造（示意）；中：電路符號；下：插件式封裝</div>
+  </div>
+</section>
+
+<section class="slide" id="s4" data-part="Part 1">
+  <span class="slide-no">4</span>
+  <div class="text">
+    <div class="kicker">Part 1 · §2–1</div>
+    <h2>順向偏壓</h2>
+    <p><b>接法</b>：電源正端接 p 區、負端接 n 區，而且 \(V_\text{BIAS}\) 要大於障壁電位。串一個<b>限流電阻</b>，免得電流大到燒壞二極體。</p>
+    <p><b>載子怎麼動</b>：</p>
+    <ul>
+      <li>負端把 n 區的自由電子（多數載子）推向接面；電子從電源得到足夠能量，越過空乏區進入 p 區，在那裡和電洞復合，成為價電子。</li>
+      <li>正端吸引這些價電子沿著電洞往左移，等效上電洞（p 區的多數載子）往右移向接面，這是<b>電洞流</b>。</li>
+      <li>電子從 p 區流出到導線，留下的電洞繼續和越過接面的電子復合，電流因此持續。</li>
+    </ul>
+    <p>n 側推進空乏區的電子和 p 側的電洞復合，<b>空乏區變窄</b>。</p>
+    <p class="note"><span class="tag">補充</span>傳統電流的方向就是電洞流的方向、電子流的反方向，所以本書電路圖上的電流方向和這裡的載子運動並不矛盾。</p>
+    <div class="src">原書 p.44–45</div>
+  </div>
+  <div class="fig">
+    <svg viewBox="0 0 460 300" role="img" aria-label="順向偏壓的接法與載子運動">
+      <g font-size="13" fill="#1f2430">
+        <rect x="100" y="50" width="122" height="80" fill="#fbe5dc" stroke="#1f2430"/>
+        <rect x="222" y="50" width="16" height="80" fill="#fff" stroke="#1f2430"/>
+        <rect x="238" y="50" width="122" height="80" fill="#dde9f7" stroke="#1f2430"/>
+        <text x="130" y="44" text-anchor="middle" font-weight="700">p</text>
+        <text x="330" y="44" text-anchor="middle" font-weight="700">n</text>
+        <g fill="none" stroke="#d9542b" stroke-width="1.4">
+          <circle cx="130" cy="78" r="5"/><circle cx="165" cy="102" r="5"/><circle cx="195" cy="74" r="5"/><circle cx="150" cy="118" r="5"/>
+        </g>
+        <g fill="#2d7dd2">
+          <circle cx="260" cy="76" r="5"/><circle cx="292" cy="104" r="5"/><circle cx="325" cy="72" r="5"/><circle cx="340" cy="116" r="5"/>
+        </g>
+        <line x1="120" y1="92" x2="200" y2="92" stroke="#d9542b" stroke-width="1.6" marker-end="url(#mC1)"/>
+        <text x="160" y="148" text-anchor="middle" font-size="12" fill="#d9542b">電洞流 →</text>
+        <line x1="345" y1="92" x2="262" y2="92" stroke="#2d7dd2" stroke-width="1.6" marker-end="url(#mC2)"/>
+        <text x="300" y="148" text-anchor="middle" font-size="12" fill="#2d7dd2">← 電子流</text>
+        <text x="230" y="20" text-anchor="middle" font-size="12" fill="#1f6f5c">空乏區變窄</text>
+        <line x1="230" y1="25" x2="230" y2="46" stroke="#1f6f5c" stroke-width="1.2" marker-end="url(#mAcc)"/>
+        <path d="M100 90 H50 V240 H110" fill="none" stroke="#1f2430" stroke-width="2"/>
+        <polyline points="110,240 118,230 130,250 142,230 154,250 166,230 178,250 186,240" fill="none" stroke="#1f2430" stroke-width="2"/>
+        <line x1="186" y1="240" x2="214" y2="240" stroke="#1f2430" stroke-width="2"/>
+        <line x1="214" y1="222" x2="214" y2="258" stroke="#1f2430" stroke-width="2.6"/>
+        <line x1="226" y1="231" x2="226" y2="249" stroke="#1f2430" stroke-width="2.6"/>
+        <path d="M226 240 H410 V90 H360" fill="none" stroke="#1f2430" stroke-width="2"/>
+        <text x="148" y="222" text-anchor="middle" font-size="12">R<tspan font-size="9" dy="3">LIMIT</tspan></text>
+        <text x="206" y="218" text-anchor="middle" font-size="13" fill="#d9542b">+</text>
+        <text x="236" y="226" text-anchor="middle" font-size="13" fill="#2d7dd2">−</text>
+        <text x="220" y="280" text-anchor="middle" font-size="12">V<tspan font-size="9" dy="3">BIAS</tspan></text>
+        <line x1="96" y1="262" x2="62" y2="262" stroke="#1f6f5c" stroke-width="1.6" marker-end="url(#mAcc)"/>
+        <text x="80" y="282" text-anchor="middle" font-size="12" fill="#1f6f5c">I<tspan font-size="9" dy="3">F</tspan></text>
+        <line x1="424" y1="200" x2="424" y2="130" stroke="#2d7dd2" stroke-width="1.4" marker-end="url(#mC2)"/>
+        <text x="440" y="170" font-size="11" fill="#2d7dd2" writing-mode="tb">電子</text>
+      </g>
+    </svg>
+    <div class="cap">綠色箭頭是傳統電流 \(I_F\)（由正端流出）；藍色是導線中的電子流</div>
+  </div>
+</section>
+
+<section class="slide" id="s5" data-part="Part 1">
+  <span class="slide-no">5</span>
+  <div class="text">
+    <div class="kicker">Part 1 · §2–1</div>
+    <h2>障壁電位：一座能量山</h2>
+    <p>平衡時，接面兩側正、負離子之間的電場形成一座「<b>能量山</b>」，擋住自由電子擴散過接面。這就是<b>障壁電位</b>（barrier potential），矽約 <b>0.7 V</b>。</p>
+    <p>順向偏壓給電子足夠的能量「爬過能量山」。作者這樣定義它的大小：</p>
+    <p class="note">“The energy per charge that the electrons require in order to cross the depletion region is equal to the barrier potential.”（p.46）<br>電子越過空乏區所需的每單位電荷能量，就等於障壁電位。</p>
+    <p>電子在接面損失的這份能量，形成約 0.7 V 的壓降。p、n 區本身的電阻（動態電阻）還會再造成一點壓降，通常可以忽略，§2–2 再談。</p>
+    <p class="note"><span class="tag">補充</span>「每單位電荷的能量」正是 Griffiths 對電位差的定義：\(V(\mathbf b) - V(\mathbf a) = W/Q\)（Eq. 2.38）。所以 0.7 V 的意思是每庫侖電荷越過接面要付出 0.7 J。見<a href="../chapter2/index.html#s25">電磁學第 2 章第 25 張：搬運電荷的功</a>。</p>
+    <div class="src">原書 p.46；補充對照 <i>Introduction to Electrodynamics</i> p.89</div>
+  </div>
+  <div class="fig">
+    <svg viewBox="0 0 460 310" role="img" aria-label="接面附近的能量山">
+      <g font-size="13" fill="#1f2430">
+        <rect x="190" y="30" width="80" height="200" fill="#f3f0e9"/>
+        <text x="115" y="24" text-anchor="middle" font-weight="700">p 區</text>
+        <text x="230" y="24" text-anchor="middle" font-size="12" fill="#5d6472">空乏區</text>
+        <text x="345" y="24" text-anchor="middle" font-weight="700">n 區</text>
+        <path d="M40 80 L190 80 C228 80 232 180 270 180 L430 180" fill="none" stroke="#1f2430" stroke-width="2.6"/>
+        <line x1="110" y1="180" x2="270" y2="180" stroke="#b9b4a8" stroke-width="1.2" stroke-dasharray="4 4"/>
+        <line x1="120" y1="176" x2="120" y2="86" stroke="#1f6f5c" stroke-width="1.6" marker-start="url(#mAcc)" marker-end="url(#mAcc)"/>
+        <text x="130" y="128" fill="#1f6f5c" font-weight="700">約 0.7 V</text>
+        <text x="130" y="146" font-size="11.5" fill="#1f6f5c">每單位電荷的能量</text>
+        <circle cx="340" cy="171" r="8" fill="#2d7dd2"/>
+        <path d="M326 160 C300 150 285 130 272 112" fill="none" stroke="#2d7dd2" stroke-width="1.5" stroke-dasharray="5 3" marker-end="url(#mC2)"/>
+        <text x="350" y="150" font-size="12" fill="#2d7dd2">n 區的自由電子</text>
+        <text x="30" y="130" font-size="11.5" fill="#5d6472" writing-mode="tb">電子的能量（示意）</text>
+        <g font-size="12" text-anchor="middle">
+          <circle cx="205" cy="262" r="9" fill="#fff" stroke="#2d7dd2"/><text x="205" y="266" fill="#2d7dd2">−</text>
+          <circle cx="227" cy="262" r="9" fill="#fff" stroke="#2d7dd2"/><text x="227" y="266" fill="#2d7dd2">−</text>
+          <circle cx="235" cy="262" r="0" fill="none"/>
+          <circle cx="245" cy="262" r="9" fill="#fff" stroke="#d9542b"/><text x="245" y="266" fill="#d9542b">+</text>
+          <circle cx="262" cy="262" r="9" fill="#fff" stroke="#d9542b"/><text x="262" y="266" fill="#d9542b">+</text>
+        </g>
+        <line x1="268" y1="292" x2="198" y2="292" stroke="#1f2430" stroke-width="1.5" marker-end="url(#mInk)"/>
+        <text x="290" y="297" font-size="12">離子之間的電場</text>
+      </g>
+    </svg>
+    <div class="cap">電子要從 n 區爬到 p 區，得先爬過這座山（示意圖，高度不按比例）</div>
+  </div>
+</section>
+
+<section class="slide" id="s6" data-part="Part 1">
+  <span class="slide-no">6</span>
+  <div class="text">
+    <div class="kicker">Part 1 · §2–1</div>
+    <h2>逆向偏壓與逆向電流</h2>
+    <p><b>接法</b>：電源正端接 n 區、負端接 p 區。</p>
+    <ul>
+      <li>正端把 n 區的自由電子拉離接面，空乏區留下更多正離子；p 區有電子從負端進來，在空乏區邊緣形成更多負離子。結果<b>空乏區變寬</b>，多數載子被耗盡。</li>
+      <li>這股過渡電流只持續很短的時間：空乏區越寬，電場越強，直到<b>空乏區兩端的電位差等於 \(V_\text{BIAS}\)</b>，過渡電流就停止。</li>
+      <li>之後只剩可忽略的<b>逆向電流</b>，來自熱產生的少數載子。p 區的少數電子到了寬廣的空乏區，就「滾下能量山」，不需要額外的能量就能通過。</li>
+    </ul>
+    <p class="note"><span class="tag">補充</span>空乏區兩側是一層正離子、一層負離子，外加逆向電壓時離子層變厚，直到兩層之間的電位差等於外加電壓——和平行板電容充電到電源電壓一樣。逆向電壓越大、空乏區越寬，電容越小，這就是第 3 章變容二極體的原理。見<a href="../chapter2/index.html#s34">電磁學第 2 章第 34 張：電容</a>。</p>
+    <div class="src">原書 p.46–47</div>
+  </div>
+  <div class="fig">
+    <svg viewBox="0 0 460 300" role="img" aria-label="順向、零偏壓、逆向時空乏區的寬度">
+      <g font-size="13" fill="#1f2430">
+        <g id="dep-rows"></g>
+        <text x="20" y="62" font-weight="700">順向</text><text x="20" y="80" font-size="11.5" fill="#5d6472">p 接正</text>
+        <rect x="100" y="40" width="142" height="54" fill="#fbe5dc" stroke="#1f2430"/>
+        <rect x="242" y="40" width="16" height="54" fill="#fff" stroke="#1f2430"/>
+        <rect x="258" y="40" width="142" height="54" fill="#dde9f7" stroke="#1f2430"/>
+        <text x="20" y="152" font-weight="700">零偏壓</text><text x="20" y="170" font-size="11.5" fill="#5d6472">平衡</text>
+        <rect x="100" y="130" width="125" height="54" fill="#fbe5dc" stroke="#1f2430"/>
+        <rect x="225" y="130" width="50" height="54" fill="#fff" stroke="#1f2430"/>
+        <rect x="275" y="130" width="125" height="54" fill="#dde9f7" stroke="#1f2430"/>
+        <text x="20" y="242" font-weight="700">逆向</text><text x="20" y="260" font-size="11.5" fill="#5d6472">p 接負</text>
+        <rect x="100" y="220" width="90" height="54" fill="#fbe5dc" stroke="#1f2430"/>
+        <rect x="190" y="220" width="120" height="54" fill="#fff" stroke="#1f2430"/>
+        <rect x="310" y="220" width="90" height="54" fill="#dde9f7" stroke="#1f2430"/>
+        <g font-size="11" text-anchor="middle">
+          <text x="237" y="161" fill="#2d7dd2">− −</text><text x="263" y="161" fill="#d9542b">+ +</text>
+          <text x="208" y="243" fill="#2d7dd2">− −</text><text x="208" y="261" fill="#2d7dd2">− −</text>
+          <text x="232" y="252" fill="#2d7dd2">− −</text>
+          <text x="268" y="252" fill="#d9542b">+ +</text>
+          <text x="292" y="243" fill="#d9542b">+ +</text><text x="292" y="261" fill="#d9542b">+ +</text>
+        </g>
+        <line x1="190" y1="288" x2="310" y2="288" stroke="#1f6f5c" stroke-width="1.4" marker-start="url(#mAcc)" marker-end="url(#mAcc)"/>
+        <text x="410" y="252" font-size="11.5" fill="#1f6f5c">寬到兩端</text>
+        <text x="410" y="268" font-size="11.5" fill="#1f6f5c">電位差＝V<tspan font-size="8" dy="3">BIAS</tspan></text>
+        <text x="408" y="72" font-size="11.5" fill="#5d6472">變窄</text>
+      </g>
+    </svg>
+    <div class="cap">白色是空乏區；寬度只是示意，不按比例</div>
+  </div>
+</section>
+
+<section class="slide" id="s7" data-part="Part 1">
+  <span class="slide-no">7</span>
+  <div class="text">
+    <div class="kicker">Part 1 · §2–1、§2–2</div>
+    <h2>逆向崩潰</h2>
+    <p>逆向電壓加到<b>崩潰電壓</b>（breakdown voltage）時，逆向電流急遽增加：</p>
+    <ul>
+      <li>高電壓讓少數電子高速穿過 p 區，撞擊原子，把價電子打進導帶。</li>
+      <li>新的導電電子也有高能量，重複同樣的過程，數量迅速倍增，這叫<b>累增效應</b>（avalanche effect）。</li>
+    </ul>
+    <p>崩潰電壓由摻雜濃度決定：最常用的整流二極體通常大於 50 V，有些特殊二極體只有 5 V。</p>
+    <p>電流不加限制，二極體會過熱、永久損壞。但崩潰本身不一定有害：</p>
+    <p class="note">“… if the current is limited (by adding a series-limiting resistor for example), there is no permanent damage to the diode.”（p.47）<br>只要電流受到限制（例如串一個限流電阻），二極體就不會永久損壞。</p>
+    <p>大多數二極體不在崩潰區工作；除了少數例外，崩潰不是 pn 接面元件的正常工作模式。</p>
+    <p class="note"><span class="tag">補充</span>那個「少數例外」就是第 3 章的齊納二極體：刻意工作在崩潰區，用來穩壓。</p>
+    <div class="src">原書 p.47、50</div>
+    <div class="ex"><b>節末自我檢查 §2–1</b>：Section 2–1 Checkup 第 1–9 題——順向與逆向偏壓的定義與接法｜兩種偏壓下空乏區的比較｜哪一種偏壓是多數載子電流｜逆向電流的來源｜何時發生崩潰｜累增效應（p.48）</div>
+  </div>
+  <div class="fig">
+    <svg viewBox="0 0 460 260" role="img" aria-label="累增效應的倍增">
+      <g font-size="13" fill="#1f2430">
+        <g stroke="#b9b4a8" stroke-width="1.4" fill="none">
+          <path d="M60 130 L170 80 M60 130 L170 180"/>
+          <path d="M170 80 L280 55 M170 80 L280 105 M170 180 L280 155 M170 180 L280 205"/>
+          <path d="M280 55 L390 43 M280 55 L390 67 M280 105 L390 93 M280 105 L390 117 M280 155 L390 143 M280 155 L390 167 M280 205 L390 193 M280 205 L390 217"/>
+        </g>
+        <g fill="#e9e4d8" stroke="#b9b4a8"><circle cx="170" cy="80" r="11"/><circle cx="170" cy="180" r="11"/><circle cx="280" cy="55" r="9"/><circle cx="280" cy="105" r="9"/><circle cx="280" cy="155" r="9"/><circle cx="280" cy="205" r="9"/></g>
+        <g fill="#2d7dd2">
+          <circle cx="60" cy="130" r="7"/>
+          <circle cx="182" cy="74" r="5"/><circle cx="182" cy="186" r="5"/>
+          <circle cx="390" cy="43" r="5"/><circle cx="390" cy="67" r="5"/><circle cx="390" cy="93" r="5"/><circle cx="390" cy="117" r="5"/><circle cx="390" cy="143" r="5"/><circle cx="390" cy="167" r="5"/><circle cx="390" cy="193" r="5"/><circle cx="390" cy="217" r="5"/>
+        </g>
+        <g text-anchor="middle" font-size="12" fill="#5d6472">
+          <text x="60" y="250">1</text><text x="170" y="250">2</text><text x="280" y="250">4</text><text x="390" y="250">8</text>
+        </g>
+        <text x="60" y="110" text-anchor="middle" font-size="12" fill="#2d7dd2">高速電子</text>
+        <text x="170" y="30" text-anchor="middle" font-size="12" fill="#5d6472">撞擊原子，打出價電子</text>
+      </g>
+    </svg>
+    <div class="cap">每一次撞擊都讓導電電子變多（示意）：電流急增，所以一定要限流</div>
+  </div>
+</section>
+
+<!-- ================= Part 2 ================= -->
+<div class="part">Part 2　§2–2 二極體的 V-I 特性</div>
+
+<section class="slide" id="s8" data-part="Part 2">
+  <span class="slide-no">8</span>
+  <div class="text">
+    <div class="kicker">Part 2 · §2–2</div>
+    <h2>順向特性與膝點</h2>
+    <p>順向偏壓時流過的電流叫<b>順向電流</b> \(I_F\)，二極體兩端的電壓叫 \(V_F\)。從 0 V 慢慢加大偏壓：</p>
+    <ul>
+      <li>\(V_F\) 還不到約 0.7 V 時，\(I_F\) 幾乎不增加，偏壓有一部分落在限流電阻上。</li>
+      <li>\(V_F\) 到達約 0.7 V（障壁電位），電流開始<b>急速上升</b>；這個轉彎處叫<b>膝點</b>（knee）。</li>
+      <li>再加大偏壓，電流繼續急增，\(V_F\) 只略高於 0.7 V，多出來的是內部動態電阻上的壓降。依電流大小，\(V_F\) 可以到約 1 V。</li>
+    </ul>
+    <p>書中在曲線上標三點：A 是零偏壓、B 是 \(V_F\) 小於 0.7 V、C 是 \(V_F\) 約等於障壁電位。</p>
+    <p class="note warn">⚠️ p.49 說 B、C 兩點「對應 Figure 2–10(a)」，但 2–10(a) 就是畫出這三點的曲線本身；描述這兩種情況的量測圖是 Figure 2–9(a)、(b)。應是 Figure 2–9 的筆誤。</p>
+    <p class="note"><span class="tag">補充</span>二極體電流其實隨電壓<b>指數</b>增加（蕭克利方程 \(I = I_S(e^{V/nV_T} - 1)\)），電流每增加 10 倍，電壓只多約 60–120 mV。在 mA 刻度上曲線看起來在 0.7 V「突然」轉彎；換成 μA 刻度，膝點就出現在比較低的電壓。右圖可以切換刻度看看。</p>
+    <div class="src">原書 p.48–49</div>
+  </div>
+  <div class="fig">
+    <canvas id="cKnee" width="440" height="300" aria-label="順向特性曲線，可切換 mA 與 μA 刻度"></canvas>
+    <div class="ctl"><button data-knee="mA" class="on">mA 刻度（0–20 mA）</button><button data-knee="uA">μA 刻度（0–20 μA）</button></div>
+    <div class="readout" id="kneeOut"></div>
+    <div class="cap">補充：曲線用蕭克利方程畫（\(n = 2\)，示範用的 \(I_S\)），不是書上的量測曲線</div>
+  </div>
+</section>
+
+<section class="slide" id="s9" data-part="Part 2">
+  <span class="slide-no">9</span>
+  <div class="text">
+    <div class="kicker">Part 2 · §2–2</div>
+    <h2>動態電阻</h2>
+    <p class="note">“Because the resistance changes as you move along the V-I curve, it is called dynamic or ac resistance.”（p.50）<br>因為電阻沿著 V-I 曲線變化，所以稱為動態電阻或交流電阻。</p>
+    <p>順向偏壓二極體的電阻不像線性電阻那樣在整條曲線上固定。它的定義是電壓變化量除以電流變化量：</p>
+    <div class="eq">\[ r'_d = \frac{\Delta V_F}{\Delta I_F} \]</div>
+    <ul>
+      <li>膝點以下電阻最大；膝點附近開始變小；膝點以上最小。</li>
+      <li>元件內部的電阻習慣用小寫斜體加撇號，和外接電阻區分。</li>
+    </ul>
+    <p class="note"><span class="tag">補充</span>\(r'_d\) 看的是曲線在工作點的<b>切線</b>：在縱軸是電流的 V-I 圖上，它是切線斜率的倒數，曲線越陡 \(r'_d\) 越小。直接用 \(V_F/I_F\) 算出來的「靜態電阻」會大得多。由指數關係可得 \(r'_d \approx nV_T/I_F\)，室溫下 \(V_T \approx 26\) mV，所以 10 mA 時只有幾 Ω。</p>
+    <div class="src">原書 p.50</div>
+  </div>
+  <div class="fig">
+    <canvas id="cRd" width="440" height="300" aria-label="在順向曲線上拖動工作點，看切線與動態電阻"></canvas>
+    <div class="ctl"><label>工作點 \(I_F\) <input type="range" id="rdI" min="0.5" max="18" step="0.5" value="5"><output id="rdIv"></output></label></div>
+    <div class="readout" id="rdOut"></div>
+    <div class="cap">綠線是工作點的切線；補充：曲線同第 8 張，用蕭克利方程畫</div>
+  </div>
+</section>
+
+<section class="slide" id="s10" data-part="Part 2">
+  <span class="slide-no">10</span>
+  <div class="text">
+    <div class="kicker">Part 2 · §2–2</div>
+    <h2>完整曲線與溫度</h2>
+    <p><b>逆向段</b>：逆向偏壓時只有極小的逆向電流 \(I_R\)（通常是 μA 或 nA）。逆向電壓 \(V_R\) 達到崩潰值 \(V_\text{BR}\) 時電流急增，電壓則維持在 \(V_\text{BR}\) 附近；不限流就會過熱損壞。</p>
+    <p>把順向段與逆向段合起來，就是完整的 V-I 特性曲線。</p>
+    <p><b>溫度效應</b>：</p>
+    <ul>
+      <li>順向：溫度升高時，同一個 \(V_F\) 下 \(I_F\) 變大；同一個 \(I_F\) 下 \(V_F\) 變小。障壁電位每升高 1°C 降低 2 mV：</li>
+    </ul>
+    <div class="eq">\[ \frac{\Delta V_B}{\Delta T} \approx -2\ \text{mV}/^\circ\text{C} \]</div>
+    <ul>
+      <li>逆向：溫度升高，逆向電流增加，但崩潰前仍然極小，通常可忽略。</li>
+    </ul>
+    <p class="note"><span class="tag">補充</span>兩段的縱軸刻度差了上千倍（mA 對 μA），畫在同一張圖上時別以為逆向電流和順向一樣大。從 25°C 升到 100°C，障壁電位約降 0.15 V。</p>
+    <div class="src">原書 p.50–51</div>
+    <div class="ex"><b>節末自我檢查 §2–2</b>：Section 2–2 Checkup 第 1–6 題——膝點的意義｜順向與逆向二極體通常工作在曲線哪一段｜崩潰電壓與障壁電位誰大｜溫度對障壁電位的影響｜動態電阻與一般電阻的差別（p.51）</div>
+  </div>
+  <div class="fig">
+    <canvas id="cVI" width="440" height="300" aria-label="完整的 V-I 曲線與溫度的影響"></canvas>
+    <div class="cap">右上是順向（mA），左下是逆向（μA）；兩邊刻度不同。高溫曲線是示意</div>
+  </div>
+</section>
+
+<!-- ================= Part 3 ================= -->
+<div class="part">Part 3　§2–3 二極體的近似模型</div>
+
+<section class="slide" id="s11" data-part="Part 3">
+  <span class="slide-no">11</span>
+  <div class="text">
+    <div class="kicker">Part 3 · §2–3</div>
+    <h2>理想模型：一個開關</h2>
+    <p>分析電路時，把二極體換成由簡到繁的三種模型。先看接法：順向時電源正端經限流電阻接陽極，\(I_F\) 由陽極流向陰極；逆向時逆向電流極小、可視為零，<b>整個 \(V_\text{BIAS}\) 都落在二極體上</b>。</p>
+    <p><b>理想模型</b>（ideal model）把二極體當成簡單的開關：順向是閉合（on），逆向是斷開（off）。障壁電位、動態電阻、逆向電流全部忽略。</p>
+    <div class="eq">\[ I_F = \frac{V_\text{BIAS}}{R_\text{LIMIT}} \]</div>
+    <p>順向時 \(V_F = 0\)（Eq. 2–1）；逆向時 \(I_R = 0\)、\(V_R = V_\text{BIAS}\)。</p>
+    <p>它是最不準確的近似，但判斷二極體有沒有正常工作時已經夠用：適合<b>故障排除</b>，或只想弄懂電路怎麼工作、不在意精確數值的時候。</p>
+    <div class="src">原書 p.52–53，Eq. 2–1</div>
+  </div>
+  <div class="fig">
+    <svg viewBox="0 0 460 330" role="img" aria-label="理想模型的等效電路與特性曲線">
+      <g font-size="13" fill="#1f2430" stroke-linecap="round">
+        <text x="115" y="18" text-anchor="middle" font-weight="700">順向：閉合</text>
+        <path d="M40 30 H80 M140 30 H190 V60 M190 100 V130 H40 V95 M40 75 V30" fill="none" stroke="#1f2430" stroke-width="2"/>
+        <polyline points="80,30 86,22 96,38 106,22 116,38 126,22 134,30 140,30" fill="none" stroke="#1f2430" stroke-width="2"/>
+        <line x1="28" y1="75" x2="52" y2="75" stroke="#1f2430" stroke-width="2.6"/><line x1="34" y1="85" x2="46" y2="85" stroke="#1f2430" stroke-width="2.6"/>
+        <line x1="40" y1="85" x2="40" y2="95" stroke="#1f2430" stroke-width="2"/>
+        <circle cx="190" cy="62" r="3" fill="#1f2430"/><circle cx="190" cy="98" r="3" fill="#1f2430"/>
+        <line x1="190" y1="62" x2="190" y2="98" stroke="#1f6f5c" stroke-width="3"/>
+        <text x="58" y="84" font-size="12">V<tspan font-size="9" dy="3">BIAS</tspan></text>
+        <text x="110" y="54" text-anchor="middle" font-size="11.5">R<tspan font-size="8" dy="3">LIMIT</tspan></text>
+        <text x="200" y="84" font-size="12" fill="#1f6f5c">V<tspan font-size="9" dy="3">F</tspan> = 0</text>
+
+        <text x="345" y="18" text-anchor="middle" font-weight="700">逆向：斷開</text>
+        <path d="M270 30 H310 M370 30 H420 V60 M420 100 V130 H270 V95 M270 75 V30" fill="none" stroke="#1f2430" stroke-width="2"/>
+        <polyline points="310,30 316,22 326,38 336,22 346,38 356,22 364,30 370,30" fill="none" stroke="#1f2430" stroke-width="2"/>
+        <line x1="264" y1="75" x2="276" y2="75" stroke="#1f2430" stroke-width="2.6"/><line x1="258" y1="85" x2="282" y2="85" stroke="#1f2430" stroke-width="2.6"/>
+        <line x1="270" y1="85" x2="270" y2="95" stroke="#1f2430" stroke-width="2"/>
+        <circle cx="420" cy="62" r="3" fill="#1f2430"/><circle cx="420" cy="98" r="3" fill="#1f2430"/>
+        <line x1="420" y1="98" x2="440" y2="70" stroke="#d9542b" stroke-width="3"/>
+        <text x="288" y="84" font-size="12">V<tspan font-size="9" dy="3">BIAS</tspan></text>
+        <text x="330" y="160" text-anchor="middle" font-size="12" fill="#d9542b">V<tspan font-size="9" dy="3">R</tspan> = V<tspan font-size="9" dy="3">BIAS</tspan>，I<tspan font-size="9" dy="3">R</tspan> = 0</text>
+
+        <line x1="60" y1="260" x2="420" y2="260" stroke="#b9b4a8" stroke-width="1.2" marker-end="url(#mMut)"/>
+        <line x1="240" y1="320" x2="240" y2="180" stroke="#b9b4a8" stroke-width="1.2" marker-end="url(#mMut)"/>
+        <line x1="240" y1="260" x2="240" y2="190" stroke="#1f6f5c" stroke-width="3.4"/>
+        <line x1="80" y1="260" x2="240" y2="260" stroke="#d9542b" stroke-width="3.4"/>
+        <text x="412" y="278" text-anchor="end" font-size="12" fill="#5d6472">V<tspan font-size="9" dy="3">F</tspan></text>
+        <text x="66" y="278" font-size="12" fill="#5d6472">V<tspan font-size="9" dy="3">R</tspan></text>
+        <text x="248" y="196" font-size="12" fill="#5d6472">I<tspan font-size="9" dy="3">F</tspan></text>
+        <text x="248" y="318" font-size="12" fill="#5d6472">I<tspan font-size="9" dy="3">R</tspan></text>
+        <text x="250" y="226" font-size="12" fill="#1f6f5c">順向：電壓 0</text>
+        <text x="160" y="250" text-anchor="middle" font-size="12" fill="#d9542b">逆向：電流 0</text>
+      </g>
+    </svg>
+    <div class="cap">上：等效電路；下：理想模型的特性只剩兩條軸</div>
+  </div>
+</section>
+
+<section class="slide" id="s12" data-part="Part 3">
+  <span class="slide-no">12</span>
+  <div class="text">
+    <div class="kicker">Part 3 · §2–3</div>
+    <h2>實用模型：開關加 0.7 V</h2>
+    <p><b>實用模型</b>（practical model）加入障壁電位：順向時等於閉合的開關串一個 0.7 V 的等效電壓源（正端朝陽極）；逆向時和理想模型一樣是斷開的開關，障壁電位不影響逆向。</p>
+    <p>對順向電路用克希荷夫電壓定律 \(V_\text{BIAS} - V_F - V_{R_\text{LIMIT}} = 0\)，再代入 \(V_{R_\text{LIMIT}} = I_FR_\text{LIMIT}\)：</p>
+    <div class="eq">\[ I_F = \frac{V_\text{BIAS} - V_F}{R_\text{LIMIT}}, \qquad V_F = 0.7\ \text{V} \]</div>
+    <p>（Eq. 2–2）逆向時仍是 \(I_R = 0\)、\(V_R = V_\text{BIAS}\)。</p>
+    <p class="note">“… is not an active source of voltage.”（p.53）<br>這個等效電壓源代表偏壓必須先超過、二極體才會導通的障壁電位，它<b>不是</b>主動的電壓源。</p>
+    <p>適合低電壓電路的故障排除（0.7 V 可能占不小的比例），也適合設計基本二極體電路。本書從 §2–4 起，除非另外說明，都用實用模型。</p>
+    <div class="src">原書 p.53–54、59，Eq. 2–2</div>
+  </div>
+  <div class="fig">
+    <svg viewBox="0 0 460 330" role="img" aria-label="實用模型的等效電路與特性曲線">
+      <g font-size="13" fill="#1f2430" stroke-linecap="round">
+        <text x="230" y="18" text-anchor="middle" font-weight="700">順向：閉合開關＋0.7 V</text>
+        <path d="M120 30 H160 M220 30 H330 V52 M330 76 V92 M330 112 V140 H120 V95 M120 75 V30" fill="none" stroke="#1f2430" stroke-width="2"/>
+        <polyline points="160,30 166,22 176,38 186,22 196,38 206,22 214,30 220,30" fill="none" stroke="#1f2430" stroke-width="2"/>
+        <line x1="108" y1="75" x2="132" y2="75" stroke="#1f2430" stroke-width="2.6"/><line x1="114" y1="85" x2="126" y2="85" stroke="#1f2430" stroke-width="2.6"/>
+        <line x1="120" y1="85" x2="120" y2="95" stroke="#1f2430" stroke-width="2"/>
+        <circle cx="330" cy="54" r="3" fill="#1f2430"/><circle cx="330" cy="76" r="3" fill="#1f2430"/>
+        <line x1="330" y1="54" x2="330" y2="76" stroke="#1f6f5c" stroke-width="3"/>
+        <line x1="318" y1="92" x2="342" y2="92" stroke="#6b5bb5" stroke-width="2.6"/><line x1="324" y1="102" x2="336" y2="102" stroke="#6b5bb5" stroke-width="2.6"/>
+        <line x1="330" y1="102" x2="330" y2="112" stroke="#1f2430" stroke-width="2"/>
+        <text x="138" y="84" font-size="12">V<tspan font-size="9" dy="3">BIAS</tspan></text>
+        <text x="190" y="56" text-anchor="middle" font-size="11.5">R<tspan font-size="8" dy="3">LIMIT</tspan></text>
+        <text x="350" y="102" font-size="12" fill="#6b5bb5">0.7 V</text>
+        <text x="350" y="118" font-size="11" fill="#6b5bb5">不是電源</text>
+
+        <line x1="60" y1="270" x2="420" y2="270" stroke="#b9b4a8" stroke-width="1.2" marker-end="url(#mMut)"/>
+        <line x1="200" y1="325" x2="200" y2="180" stroke="#b9b4a8" stroke-width="1.2" marker-end="url(#mMut)"/>
+        <line x1="270" y1="270" x2="270" y2="190" stroke="#1f6f5c" stroke-width="3.4"/>
+        <line x1="70" y1="270" x2="270" y2="270" stroke="#d9542b" stroke-width="3.4"/>
+        <line x1="270" y1="276" x2="270" y2="290" stroke="#5d6472"/>
+        <text x="270" y="304" text-anchor="middle" font-size="12" fill="#1f6f5c">0.7 V</text>
+        <text x="412" y="288" text-anchor="end" font-size="12" fill="#5d6472">V<tspan font-size="9" dy="3">F</tspan></text>
+        <text x="66" y="288" font-size="12" fill="#5d6472">V<tspan font-size="9" dy="3">R</tspan></text>
+        <text x="208" y="190" font-size="12" fill="#5d6472">I<tspan font-size="9" dy="3">F</tspan></text>
+        <text x="280" y="214" font-size="12" fill="#1f6f5c">到 0.7 V 才導通</text>
+        <text x="130" y="258" text-anchor="middle" font-size="12" fill="#d9542b">逆向：仍是斷開</text>
+      </g>
+    </svg>
+    <div class="cap">上：順向等效電路；下：特性曲線的直線段平移到 0.7 V</div>
+  </div>
+</section>
+
+<section class="slide" id="s13" data-part="Part 3">
+  <span class="slide-no">13</span>
+  <div class="text">
+    <div class="kicker">Part 3 · §2–3</div>
+    <h2>完整模型與怎麼選</h2>
+    <p><b>完整模型</b>（complete model）最準確：包含障壁電位、很小的順向動態電阻 \(r'_d\)，以及很大的內部逆向電阻 \(r'_R\)（提供逆向電流的路徑）。順向是閉合開關串 \(V_B\) 與 \(r'_d\)；逆向是斷開開關並聯 \(r'_R\)。矽二極體順向時：</p>
+    <div class="eq">\[ V_F = 0.7\ \text{V} + I_Fr'_d, \qquad I_F = \frac{V_\text{BIAS} - 0.7\ \text{V}}{R_\text{LIMIT} + r'_d} \]</div>
+    <p><b>用哪一個</b>：故障排除不必用完整模型，它計算繁瑣，比較適合用電腦模擬做設計。本書的電路都用理想或實用模型，只有 Example 2–1 示範三者的差異。</p>
+    <p class="ex" style="margin-top:4px">順帶：Example 2–1 用 10 V、1.0 kΩ、\(r'_d = 10\ \Omega\)，三種模型的 \(I_F\) 分別是 10 mA、9.3 mA、9.21 mA；完整模型的 \(V_F\) 是 0.792 V。右圖的預設值就是這一題。</p>
+    <p>經驗法則：峰值電壓至少 10 V 時，可以忽略障壁電位（§2–4，p.59）。</p>
+    <p class="note"><span class="tag">補充</span>三種模型都是用折線逼近 §2–2 的曲線：理想模型只剩兩條軸，實用模型把直線段平移到 0.7 V，完整模型再讓兩段各有斜率。</p>
+    <div class="src">原書 p.54–56、59</div>
+    <div class="ex"><b>節末自我檢查 §2–3</b>：Section 2–3 Checkup 第 1–5 題——二極體的兩種工作條件｜通用二極體通常不會刻意工作在哪種條件｜最簡單的看法｜要更準確得加入哪些因素｜哪個模型最準（p.56）</div>
+  </div>
+  <div class="fig">
+    <canvas id="cModel" width="440" height="250" aria-label="三種模型算出的順向電流比較"></canvas>
+    <div class="ctl">
+      <label>\(V_\text{BIAS}\) <input type="range" id="mdV" min="0" max="20" step="0.1" value="10"><output id="mdVv"></output></label>
+      <label>\(R_\text{LIMIT}\) <input type="range" id="mdR" min="0" max="20" step="1" value="10"><output id="mdRv"></output></label>
+    </div>
+    <div class="readout" id="mdOut"></div>
+    <div class="cap">依 Eq. 2–1、2–2 與完整模型即時計算（\(r'_d = 10\ \Omega\)）</div>
+  </div>
+</section>
+
+<!-- ================= Part 4 ================= -->
+<div class="part">Part 4　§2–4 半波整流器</div>
+
+<section class="slide" id="s14" data-part="Part 4">
+  <span class="slide-no">14</span>
+  <div class="text">
+    <div class="kicker">Part 4 · §2–4</div>
+    <h2>直流電源供應器</h2>
+    <p>二極體能單向導通，所以用在把交流變成直流的<b>整流器</b>（rectifier）中；所有從交流取電的直流電源都有整流器。</p>
+    <p>主動電子元件都需要穩定的直流，來自電池或<b>直流電源供應器</b>（dc power supply）。後者把北美牆上插座的 120 V、60 Hz 交流變成穩定的直流，依序經過：</p>
+    <ol>
+      <li><b>變壓器</b>：通常把交流降壓（需要高壓時升壓，少數情況不用變壓器）。</li>
+      <li><b>整流器</b>：半波或全波，把交流變成脈動直流。</li>
+      <li><b>濾波器</b>：消除脈動，得到相對平滑的直流（§2–6）。</li>
+      <li><b>穩壓器</b>：輸入電壓或負載變動時，維持直流電壓不變。</li>
+      <li><b>負載</b>：接在輸出端、使用這個電壓與電流的電路或元件。</li>
+    </ol>
+    <p class="note"><span class="tag">補充</span>每一級只處理一件事：變壓器調整大小、整流器處理方向、濾波器處理起伏、穩壓器處理變動。§2–4 到 §2–6 就是照這個順序一級一級講。</p>
+    <div class="src">原書 p.56–57</div>
+  </div>
+  <div class="fig">
+    <canvas id="cPSU" width="440" height="330" aria-label="直流電源供應器的方塊圖與各級波形"></canvas>
+    <div class="cap">左：方塊圖；右：每一級輸出的波形（示意，濾波後的漣波放大畫）</div>
+  </div>
+</section>
+
+<section class="slide" id="s15" data-part="Part 4">
+  <span class="slide-no">15</span>
+  <div class="text">
+    <div class="kicker">Part 4 · §2–4</div>
+    <h2>半波整流</h2>
+    <p>先用理想模型看：</p>
+    <ul>
+      <li>輸入為正時，二極體順向偏壓，電流流過負載電阻 \(R_L\)，輸出和輸入的正半週形狀相同。</li>
+      <li>輸入為負時，二極體逆向偏壓，電源電壓全部落在二極體上，沒有電流，輸出為 0。</li>
+    </ul>
+    <p>結果只有正半週出現在負載上：輸出不變號，是頻率 60 Hz 的<b>脈動直流</b>。</p>
+    <p>直流電壓表量到的是<b>平均值</b>：一個完整週期曲線下的面積，除以一週期的弧度 \(2\pi\)：</p>
+    <div class="eq">\[ V_\text{AVG} = \frac{V_p}{\pi} \]</div>
+    <p>（Eq. 2–3）約為 \(V_p\) 的 31.8%。</p>
+    <p class="ex" style="margin-top:4px">順帶：Example 2–2，峰值 50 V 的半波平均值是 15.9 V。</p>
+    <p class="note"><span class="tag">補充</span>書把推導放在出版社網站。半波輸出在 \(0 &lt; \theta &lt; \pi\) 是 \(V_p\sin\theta\)，其餘為 0，所以 \(V_\text{AVG} = \frac{1}{2\pi}\int_0^{\pi}V_p\sin\theta\,d\theta = \frac{V_p}{\pi}\)。</p>
+    <div class="src">原書 p.58–59，Eq. 2–3</div>
+  </div>
+  <div class="fig">
+    <canvas id="cHW" width="440" height="260" aria-label="半波整流的輸入、輸出與平均值"></canvas>
+    <div class="cap">灰色虛線是輸入，綠色是負載上的輸出（理想模型），紫色是平均值</div>
+  </div>
+</section>
+
+<section class="slide" id="s16" data-part="Part 4">
+  <span class="slide-no">16</span>
+  <div class="text">
+    <div class="kicker">Part 4 · §2–4</div>
+    <h2>障壁電位的影響</h2>
+    <p>改用實用模型：正半週的輸入要先超過 0.7 V，二極體才順向偏壓，所以輸出峰值比輸入少 0.7 V：</p>
+    <div class="eq">\[ V_{p(\text{out})} = V_{p(\text{in})} - 0.7\ \text{V} \]</div>
+    <p>（Eq. 2–4）輸入峰值遠大於障壁電位時（經驗法則：<b>至少 10 V</b>），用理想模型就可以；但本書之後除非另外說明，都用實用模型。</p>
+    <p class="ex" style="margin-top:4px">順帶：Example 2–3，輸入峰值 5 V 時輸出 4.30 V，100 V 時輸出 99.3 V；忽略 0.7 V 的誤差分別是 14% 與 0.7%。右圖拖到 5 V 與 100 V 就是這兩種情況。</p>
+    <div class="src">原書 p.59–60，Eq. 2–4</div>
+  </div>
+  <div class="fig">
+    <canvas id="cHalf" width="440" height="260" aria-label="拖動輸入峰值，比較理想與實用模型的輸出"></canvas>
+    <div class="ctl"><label>輸入峰值 \(V_{p(\text{in})}\) <input type="range" id="hwV" min="1" max="100" step="0.5" value="5"><output id="hwVv"></output></label></div>
+    <div class="readout" id="hwOut"></div>
+    <div class="cap">縱軸以輸入峰值為 1 畫；誤差＝0.7 V ÷ 輸入峰值（Example 2–3 的算法）</div>
+  </div>
+</section>
+
+<section class="slide" id="s17" data-part="Part 4">
+  <span class="slide-no">17</span>
+  <div class="text">
+    <div class="kicker">Part 4 · §2–4</div>
+    <h2>峰值逆向電壓</h2>
+    <p>二極體逆向偏壓時承受的最大逆向電壓叫<b>峰值逆向電壓</b>（peak inverse voltage，PIV），發生在每個負半週的峰值。半波整流時它等於輸入峰值：</p>
+    <div class="eq">\[ \text{PIV} = V_{p(\text{in})} \]</div>
+    <p>（Eq. 2–5）二極體的額定至少要比 PIV <b>高 20%</b>。</p>
+    <p class="note"><span class="tag">補充</span>直覺：二極體逆向時不導電，負載上沒有電流也就沒有壓降，輸入電壓全部落在二極體上，負半週峰值時最大。注意 Eq. 2–5 只適用於純電阻負載：§2–6 加上濾波電容後，輸出端保持在約 \(V_p - 0.7\) V，負半週峰值時二極體兩端是兩者相加，PIV 接近 \(2V_p\)。</p>
+    <div class="src">原書 p.60，Eq. 2–5</div>
+  </div>
+  <div class="fig">
+    <svg viewBox="0 0 460 290" role="img" aria-label="負半週峰值時二極體兩端的電壓">
+      <g font-size="13" fill="#1f2430" stroke-linecap="round">
+        <circle cx="80" cy="150" r="30" fill="#fff" stroke="#1f2430" stroke-width="2"/>
+        <path d="M62 150 C68 132 76 132 80 150 C84 168 92 168 98 150" fill="none" stroke="#1f2430" stroke-width="1.6"/>
+        <path d="M80 120 V60 H190 M250 60 H370 V100 M370 200 V240 H80 V180" fill="none" stroke="#1f2430" stroke-width="2"/>
+        <path d="M190 60 H200" stroke="#1f2430" stroke-width="2"/>
+        <path d="M200 40 L200 80 L240 60 Z" fill="#1f2430"/>
+        <line x1="242" y1="40" x2="242" y2="80" stroke="#1f2430" stroke-width="3"/>
+        <line x1="242" y1="60" x2="250" y2="60" stroke="#1f2430" stroke-width="2"/>
+        <polyline points="370,100 360,108 380,120 360,132 380,144 360,156 380,168 360,180 380,192 370,200" fill="none" stroke="#1f2430" stroke-width="2"/>
+        <text x="392" y="155">R<tspan font-size="9" dy="3">L</tspan></text>
+        <text x="392" y="176" font-size="12" fill="#5d6472">0 V，沒有電流</text>
+        <text x="58" y="112" font-size="15" fill="#2d7dd2" font-weight="700">−</text>
+        <text x="58" y="198" font-size="15" fill="#d9542b" font-weight="700">+</text>
+        <text x="20" y="260" font-size="12" fill="#5d6472">負半週峰值：輸入為 −V<tspan font-size="9" dy="3">p(in)</tspan></text>
+        <text x="186" y="104" font-size="15" fill="#2d7dd2" font-weight="700">−</text>
+        <text x="250" y="104" font-size="15" fill="#d9542b" font-weight="700">+</text>
+        <path d="M196 92 Q221 112 246 92" fill="none" stroke="#d9542b" stroke-width="1.4"/>
+        <text x="221" y="132" text-anchor="middle" fill="#d9542b" font-weight="700">PIV = V<tspan font-size="9" dy="3">p(in)</tspan></text>
+        <text x="221" y="28" text-anchor="middle" font-size="12" fill="#5d6472">逆向偏壓：斷開</text>
+      </g>
+    </svg>
+    <div class="cap">負半週峰值的那一刻：整個輸入電壓都落在二極體上</div>
+  </div>
+</section>
+
+<section class="slide" id="s18" data-part="Part 4">
+  <span class="slide-no">18</span>
+  <div class="text">
+    <div class="kicker">Part 4 · §2–4</div>
+    <h2>變壓器耦合與匝數比</h2>
+    <p>用變壓器把電源耦合到整流器有兩個好處：可以把電壓升高或降低；交流電源與整流器電氣<b>隔離</b>，避免二次側電路觸電。</p>
+    <p>各領域對匝數比的定義不一致。本書採 IEEE 對電子用電源變壓器的定義：</p>
+    <p class="note">“… the number of turns in the secondary (Nsec) divided by the number of turns in the primary (Npri).”（p.61）<br>匝數比是二次側匝數除以一次側匝數。</p>
+    <div class="eq">\[ V_\text{sec} = nV_\text{pri}, \qquad n = \frac{N_\text{sec}}{N_\text{pri}} \]</div>
+    <p>\(n &lt; 1\) 是降壓、\(n &gt; 1\) 是升壓；\(n = 1\) 時 \(V_\text{sec} = V_\text{pri}\)，稱為隔離變壓器。整流器的輸入就是二次側，所以 Eq. 2–4、2–5 改寫成 \(V_{p(\text{out})} = V_{p(\text{sec})} - 0.7\ \text{V}\)、\(\text{PIV} = V_{p(\text{sec})}\)。變壓器的規格表很少寫匝數比，通常直接標二次側電壓。</p>
+    <p class="note warn">⚠️ 電路圖上的「2:1」是 \(N_\text{pri}:N_\text{sec}\)，所以 \(n = 0.5\)。<span class="tag">補充</span>很多電路學課本用 \(a = N_1/N_2\)，同一個變壓器會寫成 \(a = 2\)。讀題時直接看是降壓還是升壓最保險。</p>
+    <p class="ex" style="margin-top:4px">順帶：Example 2–4，170 V 峰值經 \(n = 0.5\) 降到 85 V，輸出峰值 84.3 V。</p>
+    <div class="src">原書 p.61–62</div>
+    <div class="ex"><b>節末自我檢查 §2–4</b>：Section 2–4 Checkup 第 1–5 題——PIV 發生在輸入週期的哪一點｜半波整流有多少比例的時間有電流｜10 V 峰值的平均值｜25 V 峰值輸入的輸出峰值｜輸出峰值 50 V 時需要的 PIV 額定（p.62）</div>
+  </div>
+  <div class="fig">
+    <svg viewBox="0 0 460 320" role="img" aria-label="變壓器耦合的半波整流與匝數比的寫法">
+      <g font-size="13" fill="#1f2430" stroke-linecap="round">
+        <circle cx="45" cy="130" r="24" fill="#fff" stroke="#1f2430" stroke-width="2"/>
+        <path d="M31 130 C36 116 41 116 45 130 C49 144 54 144 59 130" fill="none" stroke="#1f2430" stroke-width="1.5"/>
+        <path d="M45 106 V70 H130 M45 154 V190 H130" fill="none" stroke="#1f2430" stroke-width="2"/>
+        <path d="M130 70 a15 15 0 0 1 0 30 a15 15 0 0 1 0 30 a15 15 0 0 1 0 30 a15 15 0 0 1 0 30" fill="none" stroke="#1f2430" stroke-width="2"/>
+        <line x1="150" y1="66" x2="150" y2="194" stroke="#1f2430" stroke-width="1.6"/>
+        <line x1="156" y1="66" x2="156" y2="194" stroke="#1f2430" stroke-width="1.6"/>
+        <path d="M176 85 a15 15 0 0 0 0 30 a15 15 0 0 0 0 30" fill="none" stroke="#1f2430" stroke-width="2"/>
+        <path d="M176 85 V70 H250 M176 145 V190 H380 V160 M290 70 H380 V100" fill="none" stroke="#1f2430" stroke-width="2"/>
+        <path d="M250 52 L250 88 L286 70 Z" fill="#1f2430"/>
+        <line x1="288" y1="52" x2="288" y2="88" stroke="#1f2430" stroke-width="3"/>
+        <polyline points="380,100 370,107 390,117 370,127 390,137 370,147 390,155 380,160" fill="none" stroke="#1f2430" stroke-width="2"/>
+        <text x="398" y="136">R<tspan font-size="9" dy="3">L</tspan></text>
+        <text x="153" y="54" text-anchor="middle" font-weight="700">2 : 1</text>
+        <text x="110" y="214" text-anchor="middle" font-size="12" fill="#5d6472">一次側</text>
+        <text x="196" y="214" text-anchor="middle" font-size="12" fill="#5d6472">二次側</text>
+        <rect x="20" y="236" width="420" height="74" rx="10" fill="#f3f0e9"/>
+        <text x="36" y="260">圖上的「2 : 1」＝ N<tspan font-size="9" dy="3">pri</tspan><tspan dy="-3"> : N</tspan><tspan font-size="9" dy="3">sec</tspan></text>
+        <text x="36" y="284" fill="#1f6f5c" font-weight="700">本書：n = N<tspan font-size="9" dy="3">sec</tspan><tspan dy="-3"> / N</tspan><tspan font-size="9" dy="3">pri</tspan><tspan dy="-3"> = 0.5（降壓）</tspan></text>
+        <text x="36" y="302" font-size="12" fill="#6b5bb5">補充：電路學課本常寫 a = N₁/N₂ = 2</text>
+      </g>
+    </svg>
+    <div class="cap">變壓器耦合的半波整流：二次側就是整流器的輸入</div>
+  </div>
+</section>
+
+<!-- ================= Part 5 ================= -->
+<div class="part">Part 5　§2–5 全波整流器</div>
+
+<section class="slide" id="s19" data-part="Part 5">
+  <span class="slide-no">19</span>
+  <div class="text">
+    <div class="kicker">Part 5 · §2–5</div>
+    <h2>全波整流</h2>
+    <p><b>全波整流</b>在輸入的整個 360° 都讓電流單向流過負載（半波只有一半時間）。輸出頻率是輸入的<b>兩倍</b>，每半週脈動一次：60 Hz 的輸入得到 120 Hz 的脈動。</p>
+    <p>同一段時間內，正的波峰數是半波的兩倍，所以平均值也是兩倍：</p>
+    <div class="eq">\[ V_\text{AVG} = \frac{2V_p}{\pi} \]</div>
+    <p>（Eq. 2–6）約為 \(V_p\) 的 63.7%。</p>
+    <p class="ex" style="margin-top:4px">順帶：Example 2–5，峰值 15 V 的全波平均值是 9.55 V。</p>
+    <p class="note"><span class="tag">補充</span>輸出頻率加倍在 §2–6 很重要：全波比較好濾波，漣波公式裡的 \(f\) 也要用 120 Hz。</p>
+    <div class="src">原書 p.62–63，Eq. 2–6</div>
+  </div>
+  <div class="fig">
+    <canvas id="cFW" width="440" height="300" aria-label="半波與全波的輸出與平均值比較"></canvas>
+    <div class="cap">同樣的峰值，全波的平均值是半波的兩倍</div>
+  </div>
+</section>
+
+<section class="slide" id="s20" data-part="Part 5">
+  <span class="slide-no">20</span>
+  <div class="text">
+    <div class="kicker">Part 5 · §2–5</div>
+    <h2>中心抽頭式整流器</h2>
+    <p><b>中心抽頭式整流器</b>（center-tapped rectifier）用兩顆二極體，接在有中心抽頭的變壓器二次側。中心抽頭到二次側兩端，各分到總二次側電壓的一半。</p>
+    <ul>
+      <li>正半週：\(D_1\) 順向、\(D_2\) 逆向，電流經 \(D_1\) 流過 \(R_L\)。</li>
+      <li>負半週：\(D_2\) 順向、\(D_1\) 逆向，電流經 \(D_2\) 流過 \(R_L\)。</li>
+      <li>兩個半週流過負載的電流方向相同，輸出是全波整流的直流。</li>
+    </ul>
+    <p>從這裡起，順向的障壁電位壓降叫做「diode drop」（二極體壓降）。輸出是總二次側電壓的一半再減去它：</p>
+    <div class="eq">\[ V_\text{out} = \frac{V_\text{sec}}{2} - 0.7\ \text{V} \]</div>
+    <p>（Eq. 2–7，式中的電壓都是峰值）</p>
+    <p class="note">“… always one-half of the total secondary voltage less the diode drop, no matter what the turns ratio.”（p.65）<br>不論匝數比多少，輸出永遠是總二次側電壓的一半，再減去二極體壓降。</p>
+    <p>所以匝數比為 1 時，輸出峰值只有一次側峰值的一半（減壓降）；要讓輸出峰值等於輸入峰值，得用 \(n = 2\) 的升壓變壓器。</p>
+    <div class="src">原書 p.64–65，Eq. 2–7</div>
+  </div>
+  <div class="fig">
+    <canvas id="cCT" width="440" height="300" aria-label="中心抽頭式整流器在正負半週的電流路徑"></canvas>
+    <div class="ctl"><button data-ct="pos" class="on">正半週</button><button data-ct="neg">負半週</button></div>
+    <div class="readout" id="ctOut"></div>
+    <div class="cap">綠色是導通的路徑；灰色二極體是逆向偏壓</div>
+  </div>
+</section>
+
+<section class="slide" id="s21" data-part="Part 5">
+  <span class="slide-no">21</span>
+  <div class="text">
+    <div class="kicker">Part 5 · §2–5</div>
+    <h2>中心抽頭式的 PIV</h2>
+    <p>每顆二極體輪流順向、逆向。設 \(D_1\) 順向、\(D_2\) 逆向，看二次側在正峰值的那一刻：</p>
+    <ul>
+      <li>\(D_1\) 的陽極最高 \(+V_{p(\text{sec})}/2\)，它的陰極（也就是 \(D_2\) 的陰極）在 \(V_{p(\text{sec})}/2 - 0.7\) V。</li>
+      <li>\(D_2\) 的陽極在另一半二次側的最低點 \(-V_{p(\text{sec})}/2\)。</li>
+    </ul>
+    <div class="eq">\[ \text{PIV} = \left(\dfrac{V_{p(\text{sec})}}{2} - 0.7\ \text{V}\right) - \left(-\dfrac{V_{p(\text{sec})}}{2}\right) = V_{p(\text{sec})} - 0.7\ \text{V} \]</div>
+    <p>再用 \(V_{p(\text{out})} = V_{p(\text{sec})}/2 - 0.7\) V，得 \(V_{p(\text{sec})} = 2V_{p(\text{out})} + 1.4\) V，代入：</p>
+    <div class="eq">\[ \text{PIV} = 2V_{p(\text{out})} + 0.7\ \text{V} \]</div>
+    <p>（Eq. 2–8）</p>
+    <p class="ex" style="margin-top:4px">順帶：Example 2–6，一次側峰值 100 V、\(n = 0.5\)：每半個二次側 25 V，輸出峰值 24.3 V，PIV 49.3 V，留 20% 餘裕，額定至少 60 V。</p>
+    <p class="note warn">⚠️ Example 2–6 自己算出額定至少要 60 V，但圖上用的是 1N4001，它的 \(V_\text{RRM}\) 只有 50 V（§2–9）。照本書的規則應該換成 1N4002（100 V）。這是拿規格表對照出來的，書中沒有提。</p>
+    <div class="src">原書 p.65–66，Eq. 2–8</div>
+  </div>
+  <div class="fig">
+    <canvas id="cPIV" width="440" height="300" aria-label="中心抽頭式整流器在正峰值時各點的電位"></canvas>
+    <div class="cap">正峰值的那一刻；逆向的 \(D_2\) 一端在輸出峰值、另一端在另一半二次側的最低點</div>
+  </div>
+</section>
+
+<section class="slide" id="s22" data-part="Part 5">
+  <span class="slide-no">22</span>
+  <div class="text">
+    <div class="kicker">Part 5 · §2–5</div>
+    <h2>橋式整流器</h2>
+    <p><b>橋式整流器</b>（bridge rectifier）用四顆二極體。正半週 \(D_1\)、\(D_2\) 順向導通，\(D_3\)、\(D_4\) 逆向；負半週 \(D_3\)、\(D_4\) 導通，電流仍以相同方向流過 \(R_L\)。</p>
+    <p>忽略壓降時，二次側電壓整個出現在負載上；但每個半週都有<b>兩顆</b>二極體和負載串聯，計入壓降：</p>
+    <div class="eq">\[ V_{p(\text{out})} = V_{p(\text{sec})} - 1.4\ \text{V} \]</div>
+    <p>（Eq. 2–9）<b>PIV</b>：設 \(D_1\)、\(D_2\) 順向，用理想模型把它們看成短路，逆向的 \(D_3\)、\(D_4\) 承受的峰值就是二次側峰值；計入順向二極體的壓降：</p>
+    <div class="eq">\[ \text{PIV} = V_{p(\text{out})} + 0.7\ \text{V} \]</div>
+    <p>（Eq. 2–10）</p>
+    <div class="src">原書 p.67–68，Eq. 2–9、2–10</div>
+  </div>
+  <div class="fig">
+    <canvas id="cBridge" width="440" height="300" aria-label="橋式整流器在正負半週的電流路徑"></canvas>
+    <div class="ctl"><button data-br="pos" class="on">正半週</button><button data-br="neg">負半週</button></div>
+    <div class="readout" id="brOut"></div>
+    <div class="cap">綠色是導通的路徑；每個半週有兩顆二極體串聯，所以扣 1.4 V</div>
+  </div>
+</section>
+
+<section class="slide" id="s23" data-part="Part 5">
+  <span class="slide-no">23</span>
+  <div class="text">
+    <div class="kicker">Part 5 · §2–5</div>
+    <h2>兩種全波怎麼選</h2>
+    <p>作者的比較：橋式需要的 PIV 額定比中心抽頭式<b>低</b>；忽略二極體壓降時，同樣的輸出電壓下只要<b>一半</b>。</p>
+    <p class="note"><span class="tag">補充</span>右表是整理自 §2–5 的公式。同樣的變壓器，橋式的輸出約是中心抽頭式的兩倍；代價是多兩顆二極體、多一個 0.7 V 壓降。PIV 差兩倍的直覺：中心抽頭式的逆向二極體一端接著另一半二次側的最低點、另一端接著輸出的最高點，橫跨整個二次側；橋式的逆向二極體只橫跨一份二次側電壓。</p>
+    <p class="ex" style="margin-top:4px">順帶：Example 2–7，二次側 12 V rms（峰值約 17 V）的橋式整流，輸出峰值 15.6 V，PIV 16.3 V。這題沒有給匝數比，而是直接給二次側電壓，正是規格表的寫法。</p>
+    <div class="src">原書 p.68–69</div>
+    <div class="ex"><b>節末自我檢查 §2–5</b>：Section 2–5 Checkup 第 1–5 題——全波與半波的差別｜60 V 峰值的全波平均值｜同樣輸入與匝數比時哪一種輸出較大｜輸出峰值 45 V 時哪一種可以用 50 V 的二極體｜另一種需要多少 PIV（p.69）</div>
+  </div>
+  <div class="fig">
+    <table class="mini">
+      <tr><th></th><th>中心抽頭式</th><th>橋式</th></tr>
+      <tr><td>二極體</td><td>2 顆</td><td>4 顆</td></tr>
+      <tr><td>變壓器</td><td>要有中心抽頭</td><td>不需要</td></tr>
+      <tr><td>輸出峰值</td><td>\(V_{p(\text{sec})}/2 - 0.7\) V</td><td>\(V_{p(\text{sec})} - 1.4\) V</td></tr>
+      <tr><td>PIV</td><td>\(2V_{p(\text{out})} + 0.7\) V</td><td>\(V_{p(\text{out})} + 0.7\) V</td></tr>
+    </table>
+    <div class="cap">補充：比較表是整理，公式出自 Eq. 2–7–2–10</div>
+  </div>
+</section>
+
+<!-- ================= Part 6 ================= -->
+<div class="part">Part 6　§2–6 電源濾波器與穩壓器</div>
+
+<section class="slide" id="s24" data-part="Part 6">
+  <span class="slide-no">24</span>
+  <div class="text">
+    <div class="kicker">Part 6 · §2–6</div>
+    <h2>電容輸入濾波器</h2>
+    <p>濾波器理想上消除整流輸出的起伏，產生固定的直流。最簡單的是<b>電容輸入濾波器</b>（capacitor-input filter）：從整流器輸出接一顆電容到地，\(R_L\) 代表負載的等效電阻。以半波為例：</p>
+    <ol>
+      <li>輸入的第一個正 1/4 週期，二極體順向偏壓，電容充電到比輸入峰值低 0.7 V。這個初始充電只在開機時發生一次。</li>
+      <li>輸入過了峰值開始下降，電容保住電荷，二極體的陰極比陽極正，變成逆向偏壓。電容只能經 \(R_L\) 放電，速率由時間常數 \(R_LC\) 決定；它通常遠大於輸入的週期，越大放電越少。</li>
+      <li>下一個週期的前 1/4，輸入比電容電壓高出約 0.7 V 時，二極體再度順向偏壓，電容充回峰值。</li>
+    </ol>
+    <p class="note warn">安裝有極性的電容時，正端要接電路中較正的一側；接反可能爆炸。</p>
+    <div class="src">原書 p.69–71</div>
+  </div>
+  <div class="fig">
+    <canvas id="cFilt" width="440" height="270" aria-label="電容輸入濾波器的充電、放電、再充電"></canvas>
+    <div class="cap">① 初次充電　② 經 \(R_L\) 放電　③ 再充電；灰色虛線是整流前的輸入，綠色是電容（輸出）電壓，放電速率誇大畫</div>
+  </div>
+</section>
+
+<section class="slide" id="s25" data-part="Part 6">
+  <span class="slide-no">25</span>
+  <div class="text">
+    <div class="kicker">Part 6 · §2–6</div>
+    <h2>漣波與漣波因數</h2>
+    <p>濾波後剩下的小起伏叫<b>漣波</b>（ripple），電容充放電造成的電壓變化叫漣波電壓；漣波越小，濾波越好。衡量濾波效果的<b>漣波因數</b>（ripple factor）：</p>
+    <div class="eq">\[ r = \frac{V_{r(\text{pp})}}{V_\text{DC}} \]</div>
+    <p>（Eq. 2–11）\(V_{r(\text{pp})}\) 是漣波的峰對峰值，\(V_\text{DC}\) 是濾波輸出的平均值。全波整流加電容輸入濾波器時（\(V_{p(\text{rect})}\) 是未濾波的整流峰值）：</p>
+    <div class="eq">\[ V_{r(\text{pp})} \cong \left(\frac{1}{fR_LC}\right)V_{p(\text{rect})} \]</div>
+    <div class="eq">\[ V_\text{DC} \cong \left(1 - \frac{1}{2fR_LC}\right)V_{p(\text{rect})} \]</div>
+    <p>（Eq. 2–12、2–13）\(R_L\) 或 \(C\) 增大時，漣波變小、直流值變大。同一個輸入頻率下，全波的輸出頻率是半波的兩倍，放電間隔短，所以比半波好濾。</p>
+    <p class="ex" style="margin-top:4px">順帶：Example 2–8，橋式整流、1000 μF、220 Ω、\(V_{p(\text{rect})} = 15.6\) V：\(V_{r(\text{pp})} = 0.591\) V，\(V_\text{DC} = 15.3\) V，\(r = 0.039\)。右圖的預設值就是這一題。</p>
+    <p class="note"><span class="tag">補充</span>Eq. 2–12 的來源：漣波小時，電容放電電流約 \(V_{p(\text{rect})}/R_L\)，放電時間約一個週期 \(1/f\)；放掉的電荷 \(\Delta Q\) 讓電壓降 \(\Delta V = \Delta Q/C\)，就是 Griffiths 的 \(C = Q/V\)（<a href="../chapter2/index.html#s34">電磁學第 2 章第 34 張</a>）。\(f\) 要用整流後的 120 Hz，不是市電的 60 Hz；兩個近似都要 \(fR_LC \gg 1\)。</p>
+    <div class="src">原書 p.70–73，Eq. 2–11–2–13</div>
+  </div>
+  <div class="fig">
+    <canvas id="cRipple" width="440" height="270" aria-label="拖動電容與負載電阻，看漣波"></canvas>
+    <div class="ctl">
+      <label>\(C\) <input type="range" id="rpC" min="0" max="7" step="1" value="3"><output id="rpCv"></output></label>
+      <label>\(R_L\) <input type="range" id="rpR" min="0" max="7" step="1" value="3"><output id="rpRv"></output></label>
+      <button id="rpZoom">放大看漣波</button>
+    </div>
+    <div class="readout" id="rpOut"></div>
+    <div class="cap">全波、\(f = 120\) Hz、\(V_{p(\text{rect})} = 15.6\) V；數字依 Eq. 2–11–2–13 計算，波形以指數放電畫（示意）</div>
+  </div>
+</section>
+
+<section class="slide" id="s26" data-part="Part 6">
+  <span class="slide-no">26</span>
+  <div class="text">
+    <div class="kicker">Part 6 · §2–6</div>
+    <h2>開機突波與保險絲</h2>
+    <p>開關閉合前，濾波電容沒有電荷。閉合的瞬間，未充電的電容像<b>短路</b>，順向的二極體流過很大的初始<b>突波電流</b>（surge current）\(I_\text{surge}\)。最壞的情況是剛好在二次側電壓峰值時閉合。</p>
+    <p>所以直流電源的變壓器一次側一定裝<b>保險絲</b>，而且因為開機有突波，通常用慢熔型（slow-blow）。額定由負載功率決定：理想變壓器 \(P_\text{in} = P_\text{out}\)，</p>
+    <div class="eq">\[ I_\text{pri} = \frac{P_\text{in}}{120\ \text{V}} \]</div>
+    <p>保險絲的額定至少要比它大 20%。</p>
+    <p class="note"><span class="tag">補充</span>電容越大，漣波越小，但開機突波也越大，這是設計上的取捨。§2–9 規格表上的 \(I_\text{FSM}\)（1N4001 是 30 A、持續 8.3 ms，正好是半個 60 Hz 週期）就是在規範這一下。</p>
+    <div class="src">原書 p.74</div>
+  </div>
+  <div class="fig">
+    <canvas id="cSurge" width="440" height="280" aria-label="開機瞬間的突波電流"></canvas>
+    <div class="cap">在二次側峰值時開機：電容瞬間被充電，二極體電流出現很大的尖峰（示意）</div>
+  </div>
+</section>
+
+<section class="slide" id="s27" data-part="Part 6">
+  <span class="slide-no">27</span>
+  <div class="text">
+    <div class="kicker">Part 6 · §2–6</div>
+    <h2>穩壓器</h2>
+    <p>濾波器能把漣波降得很低，但最有效的是電容輸入濾波器加<b>穩壓器</b>（voltage regulator）。穩壓器接在濾波後的整流器輸出，不論輸入電壓、負載電流或溫度怎麼變，都維持輸出電壓不變。</p>
+    <ul>
+      <li>多數是<b>三端積體電路</b>：輸入、輸出、參考（或調整）端。內部通常有電壓參考、短路保護與過熱關斷；有正、負與可調輸出，可以供應 1 A 以上的電流，漣波抑制能力高。</li>
+      <li>輸入端先用一顆大電容把漣波降到 10% 以下，穩壓器再降到可忽略；輸出端另接一顆小電容（通常 0.1–1.0 μF）改善暫態響應。</li>
+    </ul>
+    <p class="note">“The combination of a large capacitor and a voltage regulator helps produce an excellent power supply.”（p.74）<br>大電容加上穩壓器，就能做出很好的電源。</p>
+    <p>右圖是書中的 +5.0 V 穩壓電源（Figure 2–51）。三端穩壓 IC 的細節留到第 17 章。</p>
+    <div class="src">原書 p.74–75</div>
+  </div>
+  <div class="fig">
+    <svg viewBox="0 0 460 250" role="img" aria-label="+5.0 V 穩壓電源的全貌">
+      <g font-size="12" fill="#1f2430" stroke-linecap="round">
+        <text x="14" y="124" font-size="11.5" fill="#5d6472">120 V</text>
+        <path d="M30 70 H44 M70 70 H90 V82 M30 170 H90 V158" fill="none" stroke="#1f2430" stroke-width="2"/>
+        <rect x="44" y="64" width="26" height="12" rx="2" fill="#fff" stroke="#1f2430" stroke-width="1.6"/>
+        <line x1="44" y1="70" x2="70" y2="70" stroke="#1f2430" stroke-width="1"/>
+        <text x="57" y="56" text-anchor="middle" font-size="11" fill="#5d6472">0.1 A</text>
+        <path d="M90 82 a10 10 0 0 1 0 19 a10 10 0 0 1 0 19 a10 10 0 0 1 0 19 a10 10 0 0 1 0 19" fill="none" stroke="#1f2430" stroke-width="2"/>
+        <line x1="106" y1="78" x2="106" y2="162" stroke="#1f2430" stroke-width="1.5"/><line x1="111" y1="78" x2="111" y2="162" stroke="#1f2430" stroke-width="1.5"/>
+        <path d="M127 92 a10 10 0 0 0 0 19 a10 10 0 0 0 0 19 a10 10 0 0 0 0 19" fill="none" stroke="#1f2430" stroke-width="2"/>
+        <text x="110" y="190" text-anchor="middle" font-size="11" fill="#5d6472">12.6 V ac</text>
+        <path d="M127 92 V70 H150 M127 149 V170 H150" fill="none" stroke="#1f2430" stroke-width="2"/>
+        <rect x="150" y="60" width="70" height="120" rx="8" fill="#f3f0e9" stroke="#5d6472"/>
+        <text x="185" y="112" text-anchor="middle" font-weight="700">橋式</text>
+        <text x="185" y="130" text-anchor="middle" font-size="11" fill="#5d6472">1N4001×4</text>
+        <path d="M220 80 H300 M220 160 H440 M250 80 V108 M250 122 V160" fill="none" stroke="#1f2430" stroke-width="2"/>
+        <line x1="236" y1="108" x2="264" y2="108" stroke="#1f2430" stroke-width="2.6"/>
+        <path d="M236 124 Q250 114 264 124" fill="none" stroke="#1f2430" stroke-width="2.6"/>
+        <text x="258" y="146" font-size="11" fill="#5d6472">6800 μF</text>
+        <rect x="300" y="62" width="70" height="44" rx="6" fill="#e6efe9" stroke="#1f6f5c" stroke-width="1.6"/>
+        <text x="335" y="82" text-anchor="middle" font-weight="700" fill="#1f6f5c">5 V</text>
+        <text x="335" y="98" text-anchor="middle" font-size="11" fill="#1f6f5c">穩壓器</text>
+        <path d="M335 106 V160 M370 80 H440 M410 80 V112 M410 120 V160" fill="none" stroke="#1f2430" stroke-width="2"/>
+        <line x1="398" y1="112" x2="422" y2="112" stroke="#1f2430" stroke-width="2.4"/><line x1="398" y1="120" x2="422" y2="120" stroke="#1f2430" stroke-width="2.4"/>
+        <text x="416" y="146" font-size="11" fill="#5d6472">1 μF</text>
+        <text x="440" y="70" text-anchor="end" font-weight="700">+5.0 V</text>
+        <text x="57" y="92" text-anchor="middle" font-size="11" fill="#5d6472">保險絲</text>
+        <g font-size="11" fill="#5d6472" text-anchor="middle">
+          <text x="110" y="226">降壓</text><text x="185" y="226">整流</text><text x="250" y="226">濾波（大電容）</text><text x="335" y="226">穩壓</text><text x="410" y="226">暫態</text>
+        </g>
+      </g>
+    </svg>
+    <div class="cap">依 Figure 2–51 的元件值重畫（簡化）：保險絲、變壓器、橋式、兩顆電容與穩壓器</div>
+  </div>
+</section>
+
+<section class="slide" id="s28" data-part="Part 6">
+  <span class="slide-no">28</span>
+  <div class="text">
+    <div class="kicker">Part 6 · §2–6</div>
+    <h2>線路與負載調整率</h2>
+    <p>以百分比表示的<b>調整率</b>（regulation）是穩壓器的效能指標，分兩種：</p>
+    <ul>
+      <li><b>線路調整率</b>（line regulation，也叫輸入調整率）：輸入電壓改變時，輸出改變多少。</li>
+      <li><b>負載調整率</b>（load regulation）：負載電流從最小（無載，no load，NL）到最大（滿載，full load，FL）時，輸出改變多少。</li>
+    </ul>
+    <div class="eq">\[ \text{Line regulation} = \left(\frac{\Delta V_\text{OUT}}{\Delta V_\text{IN}}\right)100\% \]</div>
+    <div class="eq">\[ \text{Load regulation} = \left(\frac{V_\text{NL} - V_\text{FL}}{V_\text{FL}}\right)100\% \]</div>
+    <p>（Eq. 2–14、2–15）</p>
+    <p class="ex" style="margin-top:4px">順帶：Example 2–9，5 V 穩壓器無載 5.18 V、滿載 5.15 V，負載調整率 0.58%。</p>
+    <p class="note"><span class="tag">補充</span>兩者都是越小越好，但分母不同：線路調整率除以輸入的變化量，負載調整率除以滿載電壓，兩個百分比不能直接比較。有些規格表把線路調整率寫成每伏特輸入變化的百分比（%/V），讀規格表時先看單位。</p>
+    <div class="src">原書 p.75，Eq. 2–14、2–15</div>
+    <div class="ex"><b>節末自我檢查 §2–6</b>：Section 2–6 Checkup 第 1–6 題——60 Hz 輸入時半波與全波的輸出頻率｜漣波的成因｜負載電阻變小時漣波怎麼變｜漣波因數的定義｜線路調整率與負載調整率的差別（p.75–76）</div>
+  </div>
+  <div class="fig">
+    <svg viewBox="0 0 460 260" role="img" aria-label="線路調整率與負載調整率的示意">
+      <g font-size="12" fill="#1f2430">
+        <text x="115" y="20" text-anchor="middle" font-weight="700" font-size="13">線路調整率</text>
+        <line x1="30" y1="200" x2="205" y2="200" stroke="#b9b4a8" stroke-width="1.2" marker-end="url(#mMut)"/>
+        <line x1="30" y1="210" x2="30" y2="40" stroke="#b9b4a8" stroke-width="1.2" marker-end="url(#mMut)"/>
+        <line x1="40" y1="96" x2="195" y2="88" stroke="#1f6f5c" stroke-width="2.6"/>
+        <line x1="80" y1="200" x2="80" y2="94" stroke="#5d6472" stroke-dasharray="3 3"/>
+        <line x1="170" y1="200" x2="170" y2="89" stroke="#5d6472" stroke-dasharray="3 3"/>
+        <line x1="80" y1="216" x2="170" y2="216" stroke="#5d6472" marker-start="url(#mMut)" marker-end="url(#mMut)"/>
+        <text x="125" y="234" text-anchor="middle" fill="#5d6472">ΔV<tspan font-size="9" dy="3">IN</tspan><tspan dy="-3">（大）</tspan></text>
+        <text x="125" y="72" text-anchor="middle" fill="#1f6f5c">ΔV<tspan font-size="9" dy="3">OUT</tspan><tspan dy="-3">（小）</tspan></text>
+        <text x="205" y="194" text-anchor="end" fill="#5d6472">V<tspan font-size="9" dy="3">IN</tspan></text>
+        <text x="36" y="48" fill="#5d6472">V<tspan font-size="9" dy="3">OUT</tspan></text>
+
+        <text x="345" y="20" text-anchor="middle" font-weight="700" font-size="13">負載調整率</text>
+        <line x1="260" y1="200" x2="435" y2="200" stroke="#b9b4a8" stroke-width="1.2" marker-end="url(#mMut)"/>
+        <line x1="260" y1="210" x2="260" y2="40" stroke="#b9b4a8" stroke-width="1.2" marker-end="url(#mMut)"/>
+        <line x1="262" y1="86" x2="420" y2="100" stroke="#1f6f5c" stroke-width="2.6"/>
+        <circle cx="262" cy="86" r="4.5" fill="#d9542b"/><circle cx="420" cy="100" r="4.5" fill="#2d7dd2"/>
+        <text x="272" y="76" fill="#d9542b">V<tspan font-size="9" dy="3">NL</tspan><tspan dy="-3">（無載）</tspan></text>
+        <text x="420" y="124" text-anchor="end" fill="#2d7dd2">V<tspan font-size="9" dy="3">FL</tspan><tspan dy="-3">（滿載）</tspan></text>
+        <text x="435" y="194" text-anchor="end" fill="#5d6472">負載電流</text>
+        <text x="266" y="48" fill="#5d6472">V<tspan font-size="9" dy="3">OUT</tspan></text>
+      </g>
+    </svg>
+    <div class="cap">好的穩壓器：兩條線都幾乎是平的（示意，斜率誇大畫）</div>
+  </div>
+</section>
+
+<!-- ================= Part 7 ================= -->
+<div class="part">Part 7　§2–7 截波器與箝位器</div>
+
+<section class="slide" id="s29" data-part="Part 7">
+  <span class="slide-no">29</span>
+  <div class="text">
+    <div class="kicker">Part 7 · §2–7</div>
+    <h2>截波器</h2>
+    <p><b>截波器</b>（limiter，也叫 clipper）把訊號高於或低於某個準位的部分削掉。</p>
+    <ul>
+      <li><b>正截波器</b>：輸入轉正、超過 0.7 V 時二極體順向導通，A 點被限制在 +0.7 V；輸入回到 0.7 V 以下，二極體逆向、相當於斷路，輸出變成輸入的負半部。</li>
+      <li><b>負截波器</b>：二極體反接，負半週時順向導通，A 點被固定在 −0.7 V；輸入高於 −0.7 V 時二極體不導通。</li>
+    </ul>
+    <p>二極體不導通時，輸出由 \(R_1\) 與 \(R_L\) 分壓：</p>
+    <div class="eq">\[ V_\text{out} = \left(\frac{R_L}{R_1 + R_L}\right)V_\text{in} \]</div>
+    <p>\(R_1\) 遠小於 \(R_L\) 時 \(V_\text{out} \cong V_\text{in}\)。</p>
+    <p class="ex" style="margin-top:4px">順帶：Example 2–10，負截波器，\(R_1 = 10\) kΩ、\(R_L = 100\) kΩ，±10 V 輸入的正峰值只剩 9.09 V，負半週削在 −0.7 V。</p>
+    <p><b>用途</b>：很多電路的輸入有上限，例如數位電路的輸入幾乎都不能超過電源電壓，多幾伏就可能損壞；所以常在訊號輸入路徑上加一個截波器保護。</p>
+    <div class="src">原書 p.76–77、79</div>
+  </div>
+  <div class="fig">
+    <svg viewBox="0 0 460 140" role="img" aria-label="正截波器的電路">
+      <g font-size="12" fill="#1f2430" stroke-linecap="round">
+        <circle cx="50" cy="78" r="22" fill="#fff" stroke="#1f2430" stroke-width="2"/>
+        <path d="M38 78 C42 66 47 66 50 78 C53 90 58 90 62 78" fill="none" stroke="#1f2430" stroke-width="1.5"/>
+        <path d="M50 56 V30 H110 M170 30 H360 V50 M360 100 V122 H50 V100 M250 30 V60 M250 86 V122" fill="none" stroke="#1f2430" stroke-width="2"/>
+        <polyline points="110,30 116,22 126,38 136,22 146,38 156,22 164,30 170,30" fill="none" stroke="#1f2430" stroke-width="2"/>
+        <path d="M236 60 L264 60 L250 84 Z" fill="#1f2430"/>
+        <line x1="236" y1="86" x2="264" y2="86" stroke="#1f2430" stroke-width="3"/>
+        <polyline points="360,50 350,56 370,64 350,72 370,80 350,88 370,96 360,100" fill="none" stroke="#1f2430" stroke-width="2"/>
+        <circle cx="250" cy="30" r="3.5" fill="#1f2430"/>
+        <text x="140" y="16" text-anchor="middle">R<tspan font-size="9" dy="3">1</tspan></text>
+        <text x="380" y="80">R<tspan font-size="9" dy="3">L</tspan></text>
+        <text x="256" y="22">A</text>
+        <text x="232" y="70" font-size="11.5" fill="#5d6472" text-anchor="end">陽極接 A：</text>
+        <text x="232" y="86" font-size="11.5" fill="#5d6472" text-anchor="end">超過 +0.7 V 就導通</text>
+        <text x="412" y="40" font-size="13" fill="#d9542b">+</text>
+        <text x="412" y="80" font-size="11.5">V<tspan font-size="8" dy="3">out</tspan></text>
+        <text x="412" y="118" font-size="13" fill="#2d7dd2">−</text>
+      </g>
+    </svg>
+    <canvas id="cLim" width="440" height="230" aria-label="正截波器與負截波器的輸出波形"></canvas>
+    <div class="cap">上：正截波器的電路；下：兩種截波器的輸出（設 \(R_1 \ll R_L\)，灰色虛線是輸入）</div>
+  </div>
+</section>
+
+<section class="slide" id="s30" data-part="Part 7">
+  <span class="slide-no">30</span>
+  <div class="text">
+    <div class="kicker">Part 7 · §2–7</div>
+    <h2>偏壓截波與分壓偏壓</h2>
+    <p>在二極體串一個偏壓 \(V_\text{BIAS}\)，就能調整截波準位：</p>
+    <ul>
+      <li><b>正偏壓截波器</b>：A 點要達到 \(V_\text{BIAS} + 0.7\) V 二極體才導通，之後 A 點被限制在這個值。</li>
+      <li><b>負偏壓截波器</b>：A 點要低於 \(-V_\text{BIAS} - 0.7\) V 才導通，被限制在這個值。</li>
+      <li>把二極體反過來接：正截波器改成只留下輸入中高於 \(V_\text{BIAS} - 0.7\) V 的部分；負截波器只留下低於 \(-V_\text{BIAS} + 0.7\) V 的部分。</li>
+    </ul>
+    <p>偏壓電源可以換成從直流電源分壓得到：</p>
+    <div class="eq">\[ V_\text{BIAS} = \left(\frac{R_3}{R_2 + R_3}\right)V_\text{SUPPLY} \]</div>
+    <p>偏壓電阻要<b>遠小於 \(R_1\)</b>，二極體的順向電流才不會改變偏壓。</p>
+    <p class="ex" style="margin-top:4px">順帶：Example 2–11 把正、負偏壓截波器並在一起，±5 V 偏壓把輸出削在 ±5.7 V（右圖預設值）；Example 2–12 用分壓器得到 \(V_\text{BIAS} = 8.25\) V，正半週截在 +8.95 V。</p>
+    <p class="note"><span class="tag">補充</span>找截波準位的口訣：二極體導通時兩端 0.7 V，所以輸出被固定在「偏壓那一端的電位再加減 0.7 V」。偏壓電阻要小的原因：分壓器的戴維寧等效電阻是 \(R_2 \parallel R_3\)，它比 \(R_1\) 小得多時，二極體電流流進分壓器造成的壓降可以忽略，偏壓才穩。</p>
+    <div class="src">原書 p.78–80</div>
+  </div>
+  <div class="fig">
+    <canvas id="cClip" width="440" height="260" aria-label="偏壓截波器的輸出波形"></canvas>
+    <div class="ctl">
+      <button data-clip="pos">正截波</button><button data-clip="neg">負截波</button><button data-clip="both" class="on">正負都截</button>
+    </div>
+    <div class="ctl">
+      <label>\(V_\text{BIAS}\) <input type="range" id="clB" min="0" max="12" step="0.25" value="5"><output id="clBv"></output></label>
+      <label>輸入峰值 <input type="range" id="clV" min="2" max="20" step="0.5" value="10"><output id="clVv"></output></label>
+    </div>
+    <div class="readout" id="clOut"></div>
+    <div class="cap">依 \(\pm(V_\text{BIAS} + 0.7\ \text{V})\) 計算，設 \(R_1 \ll R_L\)；灰色虛線是輸入</div>
+  </div>
+</section>
+
+<section class="slide" id="s31" data-part="Part 7">
+  <span class="slide-no">31</span>
+  <div class="text">
+    <div class="kicker">Part 7 · §2–7</div>
+    <h2>箝位器</h2>
+    <p><b>箝位器</b>（clamper）把直流準位加到交流電壓上，也叫直流恢復器（dc restorer）。以正箝位器為例：</p>
+    <ul>
+      <li>輸入第一次轉負時二極體順向，電容充到接近輸入峰值 \(V_{p(\text{in})} - 0.7\) V。</li>
+      <li>過了負峰值，電容的電荷把陰極撐住，二極體變成逆向；電容只能經很大的 \(R_L\) 放電，從一個負峰到下一個負峰放得很少。</li>
+      <li>\(RC\) 是週期的 100 倍時箝位效果極好；只有 10 倍時，充電電流會在接地準位造成少許失真。</li>
+    </ul>
+    <p class="note">“The capacitor voltage acts essentially as a battery in series with the input voltage.”（p.81）<br>電容電壓的作用基本上就像一顆與輸入串聯的電池；電容的直流電壓以<b>疊加</b>的方式加到輸入上。</p>
+    <p>正箝位器的輸出約在 −0.7 V 到 \(2V_{p(\text{in})} - 0.7\) V 之間。二極體反接就是負箝位器，加上負的直流電壓，輸出約在 +0.7 V 到 \(-2V_{p(\text{in})} + 0.7\) V 之間。</p>
+    <p class="ex" style="margin-top:4px">順帶：Example 2–13，±24 V 輸入的負箝位器，直流準位約 −23.3 V，輸出在 +0.7 V 與 −47.3 V 之間（右圖預設值）。</p>
+    <p class="note"><span class="tag">補充</span>箝位器不改變波形與峰對峰值（仍是 \(2V_{p(\text{in})}\)），只把整段平移；截波器則是削掉一段。「電容的直流＋輸入的交流＝輸出」就是 Griffiths 疊加原理的電路版（<a href="../chapter2/index.html#s5">電磁學第 2 章第 5 張</a>）；嚴格說只在二極體不導通、電路是線性的那段時間成立。</p>
+    <div class="src">原書 p.81–82</div>
+    <div class="ex"><b>節末自我檢查 §2–7</b>：Section 2–7 Checkup 第 1–5 題——截波器與箝位器功能的差別｜正截波與負截波的差別｜無偏壓正截波器在正半週的最大電壓｜10 V 峰值輸入要截在 5 V 需要多少偏壓｜箝位電路裡哪個元件像電池（p.82）</div>
+  </div>
+  <div class="fig">
+    <canvas id="cClamp" width="440" height="270" aria-label="箝位器把波形整段平移"></canvas>
+    <div class="ctl">
+      <button data-clamp="pos">正箝位</button><button data-clamp="neg" class="on">負箝位</button>
+      <label>輸入峰值 <input type="range" id="cmV" min="2" max="30" step="0.5" value="24"><output id="cmVv"></output></label>
+    </div>
+    <div class="readout" id="cmOut"></div>
+    <div class="cap">理想的穩態：電容電壓 \(V_{p(\text{in})} - 0.7\) V，不畫放電；灰色虛線是輸入</div>
+  </div>
+</section>
+
+<!-- ================= Part 8 ================= -->
+<div class="part">Part 8　§2–8 倍壓器</div>
+
+<section class="slide" id="s32" data-part="Part 8">
+  <span class="slide-no">32</span>
+  <div class="text">
+    <div class="kicker">Part 8 · §2–8</div>
+    <h2>半波倍壓器</h2>
+    <p class="note">“Voltage multipliers use clamping action to increase peak rectified voltages …”（p.83）<br>倍壓器利用箝位作用提高整流後的峰值電壓，而不必提高變壓器的額定電壓。</p>
+    <ul>
+      <li>二次側正半週：\(D_1\) 順向、\(D_2\) 逆向，\(C_1\) 充到二次側峰值 \(V_p\)（減二極體壓降）。</li>
+      <li>負半週：\(D_2\) 順向、\(D_1\) 逆向。\(C_1\) 無法放電，它的電壓和二次側電壓相加，把 \(C_2\) 充到約 \(2V_p\)。</li>
+    </ul>
+    <p>沿迴路用克希荷夫定律，忽略 \(D_2\) 的壓降、取 \(V_{C1} = V_p\)：</p>
+    <div class="eq">\[ V_{C1} - V_{C2} + V_p = 0 \;\Rightarrow\; V_{C2} = V_p + V_{C1} = 2V_p \]</div>
+    <p>接上負載時，\(C_2\) 在下一個正半週經負載稍微放電，再於下一個負半週充回 \(2V_p\)，所以輸出是半波、電容濾波的電壓。每顆二極體的 PIV 是 \(2V_p\)。二極體反接，輸出極性就相反，有極性的電容也要跟著反接。</p>
+    <p class="note"><span class="tag">補充</span>拆開來看：\(C_1\)、\(D_1\) 就是 §2–7 的箝位器，把二次側波形整個平移 \(V_p\)；\(D_2\)、\(C_2\) 再像電容輸入濾波器一樣，把平移後波形的峰值存起來。所以作者說它「use clamping action」。</p>
+    <div class="src">原書 p.83</div>
+  </div>
+  <div class="fig">
+    <canvas id="cDbl" width="440" height="280" aria-label="逐步播放半波倍壓器的充電"></canvas>
+    <div class="ctl"><button id="dbStep">下一步</button><button id="dbReset">重來</button></div>
+    <div class="readout" id="dbOut"></div>
+    <div class="cap">照書忽略二極體壓降；電壓標的是大小，輸出端上負下正</div>
+  </div>
+</section>
+
+<section class="slide" id="s33" data-part="Part 8">
+  <span class="slide-no">33</span>
+  <div class="text">
+    <div class="kicker">Part 8 · §2–8</div>
+    <h2>全波、三倍、四倍</h2>
+    <ul>
+      <li><b>全波倍壓器</b>：二次側為正時 \(D_1\) 順向，\(C_1\) 充到約 \(V_p\)；負半週 \(D_2\) 順向，\(C_2\) 充到約 \(V_p\)。輸出取兩顆串聯電容兩端，得 \(2V_p\)。</li>
+      <li><b>三倍壓器</b>：在半波倍壓器後面再加一組二極體與電容。\(C_1\) 充到 \(V_p\)、\(C_2\) 充到 \(2V_p\)，下一個正半週 \(C_3\) 經 \(D_3\) 充到 \(2V_p\)；輸出取 \(C_1\) 與 \(C_3\) 兩端，得 \(3V_p\)。</li>
+      <li><b>四倍壓器</b>：再加一組，\(C_4\) 在負半週經 \(D_4\) 充到 \(2V_p\)；輸出取 \(C_2\) 與 \(C_4\) 兩端，得 \(4V_p\)。</li>
+    </ul>
+    <p>三倍、四倍壓器中，每顆二極體的 PIV 都是 \(2V_p\)。倍壓器用在陰極射線管（CRT）、粒子加速器等<b>高電壓、低電流</b>的場合。</p>
+    <p class="note"><span class="tag">補充</span>為什麼只能小電流：負載一抽電流，各級電容都會放電，輸出就下降；而且每一級實際上都少充一個二極體壓降，倍數越多誤差越大。早期粒子加速器用的考克饒夫–沃耳吞產生器（Cockcroft–Walton generator）就是多級倍壓器。</p>
+    <div class="src">原書 p.83–84</div>
+    <div class="ex"><b>節末自我檢查 §2–8</b>：Section 2–8 Checkup 第 1–2 題——輸出 200 V 的倍壓器需要多大的二次側峰值｜輸出 620 V 的四倍壓器每顆二極體的最低 PIV 額定（p.85）</div>
+  </div>
+  <div class="fig">
+    <svg viewBox="0 0 460 280" role="img" aria-label="三倍與四倍壓器的階梯電路">
+      <g font-size="12" fill="#1f2430" stroke-linecap="round">
+        <path d="M60 92 a10 10 0 0 1 0 19 a10 10 0 0 1 0 19 a10 10 0 0 1 0 19 a10 10 0 0 1 0 19" fill="none" stroke="#1f2430" stroke-width="2"/>
+        <text x="40" y="134" text-anchor="end" fill="#5d6472">二次側</text>
+        <g fill="none" stroke="#1f2430" stroke-width="2">
+          <path d="M60 92 V60 H106 M114 60 H276 M284 60 H400 M60 168 V210 H191 M199 210 H361 M369 210 H400"/>
+          <path d="M160 60 V125 M160 145 V210 M230 60 V122 M230 145 V210 M330 60 V125 M330 145 V210 M400 60 V122 M400 145 V210"/>
+        </g>
+        <g stroke="#1f2430" stroke-width="2.6">
+          <line x1="106" y1="46" x2="106" y2="74"/><line x1="114" y1="46" x2="114" y2="74"/>
+          <line x1="276" y1="46" x2="276" y2="74"/><line x1="284" y1="46" x2="284" y2="74"/>
+          <line x1="191" y1="196" x2="191" y2="224"/><line x1="199" y1="196" x2="199" y2="224"/>
+          <line x1="361" y1="196" x2="361" y2="224"/><line x1="369" y1="196" x2="369" y2="224"/>
+        </g>
+        <g fill="#1f2430"><path d="M150 125 L170 125 L160 145 Z"/><rect x="150" y="145" width="20" height="3"/><path d="M220 145 L240 145 L230 125 Z"/><rect x="220" y="122" width="20" height="3"/><path d="M320 125 L340 125 L330 145 Z"/><rect x="320" y="145" width="20" height="3"/><path d="M390 145 L410 145 L400 125 Z"/><rect x="390" y="122" width="20" height="3"/></g>
+        <g font-size="11.5" fill="#5d6472"><text x="172" y="140">D₁</text><text x="242" y="140">D₂</text><text x="342" y="140">D₃</text><text x="412" y="140">D₄</text></g>
+        <g fill="#1f2430"><circle cx="160" cy="60" r="3"/><circle cx="230" cy="60" r="3"/><circle cx="330" cy="60" r="3"/><circle cx="160" cy="210" r="3"/><circle cx="230" cy="210" r="3"/><circle cx="330" cy="210" r="3"/></g>
+        <g fill="#1f6f5c" text-anchor="middle">
+          <text x="110" y="40">C₁：V<tspan font-size="9" dy="3">p</tspan></text>
+          <text x="280" y="40">C₃：2V<tspan font-size="9" dy="3">p</tspan></text>
+          <text x="195" y="242">C₂：2V<tspan font-size="9" dy="3">p</tspan></text>
+          <text x="365" y="242">C₄：2V<tspan font-size="9" dy="3">p</tspan></text>
+        </g>
+        <path d="M60 22 V14 H330 V22" fill="none" stroke="#6b5bb5" stroke-width="1.4"/>
+        <text x="342" y="18" fill="#6b5bb5" font-weight="700">3V<tspan font-size="9" dy="3">p</tspan></text>
+        <path d="M60 256 V264 H400 V256" fill="none" stroke="#d9542b" stroke-width="1.4"/>
+        <text x="412" y="268" fill="#d9542b" font-weight="700">4V<tspan font-size="9" dy="3">p</tspan></text>
+      </g>
+    </svg>
+    <div class="cap">紫色：三倍壓器取 \(C_1\)＋\(C_3\)；紅色：四倍壓器取 \(C_2\)＋\(C_4\)（依 Figure 2–70 重畫；去掉 \(D_4\)、\(C_4\) 就是 Figure 2–69 的三倍壓器）</div>
+  </div>
+</section>
+
+<!-- ================= Part 9 ================= -->
+<div class="part">Part 9　§2–9 二極體規格表</div>
+
+<section class="slide" id="s34" data-part="Part 9">
+  <span class="slide-no">34</span>
+  <div class="text">
+    <div class="kicker">Part 9 · §2–9</div>
+    <h2>最大額定值與熱特性</h2>
+    <p>製造商的<b>規格表</b>（datasheet）提供元件的詳細資料：最大額定值、電氣特性、機構資料與各參數的圖。各廠商的呈現方式不同，但內容大致相同。書中用 1N4001–1N4007 為例。</p>
+    <p><b>絕對最大額定值</b>（absolute maximum ratings）是二極體不損壞、不劣化的上限；除非另外註明，都以環境溫度 \(T_A = 25^\circ\)C 規定。\(V_\text{RRM}\)（可重複施加的峰值逆向電壓）就是 PIV 額定。</p>
+    <p class="note">“For greatest reliability and longer life, the diode should be operated well under these maximums.”（p.85）<br>為了最高的可靠度與更長的壽命，二極體應該在遠低於這些最大值的條件下工作。</p>
+    <p><b>熱特性</b>：\(P_D\) 是能散掉的平均功率，除了短時間，不應在最大功率下工作；\(R_{\theta JA}\) 是接面到周圍空氣的熱阻，表示每從接面傳 1 W 到空氣，兩者的溫差是幾度。</p>
+    <p class="note"><span class="tag">補充</span>把熱阻的定義寫成式子是 \(T_J - T_A = P_D\,R_{\theta JA}\)：\(3.0\ \text{W} \times 50\ ^\circ\text{C/W} = 150^\circ\)C，加上 25°C 的環境正好是 \(T_J\) 的上限 175°C，三個額定值互相配套。拿本章例題對照額定：Example 2–3 的 100 V 輸入用 1N4003（200 V）很寬裕；Example 2–4 的 PIV 85 V 用 1N4002（100 V），只有 18% 餘裕；Example 2–6 算出要 60 V，圖上卻是 1N4001（50 V）。</p>
+    <div class="src">原書 p.85–86</div>
+  </div>
+  <div class="fig">
+    <table class="mini">
+      <tr><th>參數</th><th>意義</th><th>1N4001–4007</th></tr>
+      <tr><td>\(V_\text{RRM}\)</td><td>可重複峰值逆向電壓（PIV 額定）</td><td>50 V（4001）… 1000 V（4007）</td></tr>
+      <tr><td>\(I_{F(\text{AV})}\)</td><td>60 Hz 半波整流的最大平均順向電流（\(T_A\) = 75°C）</td><td>1.0 A</td></tr>
+      <tr><td>\(I_\text{FSM}\)</td><td>非重複突波電流峰值（單一半正弦波，8.3 ms）</td><td>30 A</td></tr>
+      <tr><td>\(T_\text{stg}\)、\(T_J\)</td><td>儲存溫度、工作接面溫度</td><td>−55 到 +175°C</td></tr>
+      <tr><td>\(P_D\)</td><td>平均功率耗散</td><td>3.0 W</td></tr>
+      <tr><td>\(R_{\theta JA}\)</td><td>接面到環境的熱阻</td><td>50 °C/W</td></tr>
+    </table>
+    <div class="cap">Figure 2–71 的最大額定值與熱特性（整理成表）</div>
+  </div>
+</section>
+
+<section class="slide" id="s35" data-part="Part 9">
+  <span class="slide-no">35</span>
+  <div class="text">
+    <div class="kicker">Part 9 · §2–9</div>
+    <h2>電氣特性與特性曲線</h2>
+    <p><b>電氣特性</b>在特定條件下規定，各型號相同；這些是<b>典型值</b>，個別元件可能較高或較低。</p>
+    <ul>
+      <li>\(V_F\)：順向電流 1 A 時的順向壓降（表上 1.1 V）；其他電流要查順向特性圖。</li>
+      <li>\(I_R\)：在額定逆向電壓下的逆向電流，25°C 時 5.0 μA、100°C 時 500 μA。</li>
+      <li>\(C_T\)：總電容（包括逆向偏壓的接面電容），1 MHz 量測為 15 pF；低頻應用（例如電源整流）通常不重要。</li>
+    </ul>
+    <p><b>特性曲線</b>：</p>
+    <ul>
+      <li>順向電流降額：環境溫度約 75°C 以下可以通過 1 A；超過就要降額，例如 120°C 時最多只能 0.4 A。</li>
+      <li>順向特性：用短脈衝量測、\(T_J = 25^\circ\)C，1 A 對應約 0.93 V。</li>
+      <li>非重複突波電流：單次可承受 30 A；若突波以 60 Hz 重複出現，最大值會下降，例如重複 7 次時只有 18 A。</li>
+      <li>逆向特性：逆向電流對額定逆向電壓的百分比，畫了三個接面溫度；文字說明在 p.88，不在手上的檔案裡。</li>
+    </ul>
+    <p class="note warn">⚠️ 同樣在 1 A，電氣特性表寫 1.1 V，順向特性曲線讀出約 0.93 V。<span class="tag">補充</span>比較合理的解讀是表上的 1.1 V 是保證上限、曲線是典型值。不論哪個，都比計算時用的 0.7 V 大，因為 1 A 已經是很大的電流。</p>
+    <p class="note"><span class="tag">補充</span>從 25°C 到 100°C，\(I_R\) 增加 100 倍，約每升高 11°C 加倍。</p>
+    <div class="src">原書 p.86–87</div>
+  </div>
+  <div class="fig">
+    <canvas id="cDS" width="440" height="300" aria-label="降額曲線與 1 A 時的順向壓降"></canvas>
+    <div class="cap">上：降額（只畫書中給的讀數，兩點之間用直線示意）；下：1 A 時的三個 \(V_F\)</div>
+  </div>
+</section>
+
+<!-- ================= 結尾 ================= -->
+<div class="part">結尾</div>
+
+<section class="slide" id="s36" data-part="結尾">
+  <span class="slide-no">36</span>
+  <div class="text">
+    <div class="kicker">結尾</div>
+    <h2>全章的兩個動作</h2>
+    <p><span class="tag">補充</span>回頭看，這一章反覆做兩件事（這是整理，書中沒有這樣串）：</p>
+    <ul>
+      <li><b>扣掉 0.7 V</b>：來自實用模型（§2–3）。半波整流的峰值少 0.7 V、橋式少 1.4 V、截波準位是 ±0.7 V 或 \(\pm(V_\text{BIAS} + 0.7\ \text{V})\)、箝位器的電容充到 \(V_{p(\text{in})} - 0.7\) V。</li>
+      <li><b>電容記住峰值</b>：電容輸入濾波器在峰值充電、其餘時間慢慢放電；箝位器的電容存下峰值後像一顆電池；倍壓器把這樣的電容一級一級疊起來。</li>
+    </ul>
+    <p>另一個對照：截波器<b>改形狀</b>（削掉一段），箝位器<b>改準位</b>（波形與峰對峰值不變，整段平移）。</p>
+    <div class="src">原書 p.59、70、81、83</div>
+  </div>
+  <div class="fig">
+    <svg viewBox="0 0 460 300" role="img" aria-label="全章的兩個動作">
+      <g font-size="12.5" fill="#1f2430">
+        <rect x="14" y="14" width="208" height="200" rx="10" fill="#e6efe9" stroke="#1f6f5c"/>
+        <text x="118" y="40" text-anchor="middle" font-weight="700" font-size="14" fill="#1f6f5c">扣掉 0.7 V</text>
+        <text x="118" y="58" text-anchor="middle" font-size="11.5" fill="#5d6472">實用模型（§2–3）</text>
+        <text x="30" y="88">半波：V<tspan font-size="9" dy="3">p(in)</tspan><tspan dy="-3"> − 0.7 V</tspan></text>
+        <text x="30" y="116">橋式：V<tspan font-size="9" dy="3">p(sec)</tspan><tspan dy="-3"> − 1.4 V</tspan></text>
+        <text x="30" y="144">截波：±0.7 V</text>
+        <text x="30" y="168">　　　±(V<tspan font-size="9" dy="3">BIAS</tspan><tspan dy="-3"> + 0.7 V)</tspan></text>
+        <text x="30" y="196">箝位：V<tspan font-size="9" dy="3">p(in)</tspan><tspan dy="-3"> − 0.7 V</tspan></text>
+        <rect x="238" y="14" width="208" height="200" rx="10" fill="#f4f1fc" stroke="#6b5bb5"/>
+        <text x="342" y="40" text-anchor="middle" font-weight="700" font-size="14" fill="#6b5bb5">電容記住峰值</text>
+        <text x="342" y="58" text-anchor="middle" font-size="11.5" fill="#5d6472">二極體擋住放電的路</text>
+        <text x="254" y="88">濾波器：峰值充電、</text>
+        <text x="254" y="106">　　　　經 R<tspan font-size="9" dy="3">L</tspan><tspan dy="-3"> 慢慢放</tspan></text>
+        <text x="254" y="140">箝位器：存下峰值，</text>
+        <text x="254" y="158">　　　　像一顆電池</text>
+        <text x="254" y="192">倍壓器：一級一級疊</text>
+        <rect x="14" y="232" width="432" height="54" rx="10" fill="#f3f0e9"/>
+        <text x="230" y="256" text-anchor="middle" font-weight="700">截波器改形狀　↔　箝位器改準位</text>
+        <text x="230" y="276" text-anchor="middle" font-size="11.5" fill="#5d6472">削掉一段　／　整段平移、峰對峰值不變</text>
+      </g>
+    </svg>
+    <div class="cap">補充：這張是整理，書中沒有這樣分類</div>
+  </div>
+</section>
+
+<section class="slide" id="s37" data-part="結尾">
+  <span class="slide-no">37</span>
+  <div class="text">
+    <div class="kicker">結尾</div>
+    <h2>從場到電路，再到第 3 章</h2>
+    <p><span class="tag">補充</span>這一章和電磁學有三個交會點：</p>
+    <ul>
+      <li>障壁電位是「每單位電荷的能量」，就是 Griffiths 的電位差 \(W/Q\)（第 5 張；<a href="../chapter2/index.html#s25">電磁學第 2 章第 25 張</a>）。</li>
+      <li>漣波公式 \(V_{r(\text{pp})} \cong V_{p(\text{rect})}/(fR_LC)\) 由 \(\Delta V = \Delta Q/C\) 推得；逆向偏壓的空乏區則像一個可變的平行板電容（第 6、25 張；<a href="../chapter2/index.html#s34">電磁學第 2 章第 34 張</a>）。</li>
+      <li>箝位器的直流準位靠疊加原理加到輸入上，但只在二極體不導通、電路是線性的時段成立（第 31 張；<a href="../chapter2/index.html#s5">電磁學第 2 章第 5 張</a>）。</li>
+    </ul>
+    <p><b>第 3 章</b>接著談特殊用途二極體：齊納二極體與穩壓、變容二極體、發光與光電二極體、太陽能電池，以及其他特殊二極體。</p>
+    <p class="note"><span class="tag">補充</span>本章順帶提到的兩件事——逆向崩潰（第 7 張）與空乏區電容（第 6 張）——到了第 3 章就變成主角：齊納二極體刻意工作在崩潰區，變容二極體利用逆向偏壓的電容。</p>
+    <div class="src">原書 p.46–47、72–73、81；第 3 章大綱見 p.120</div>
+  </div>
+  <div class="fig">
+    <svg viewBox="0 0 460 300" role="img" aria-label="跨書連結與第 3 章預告">
+      <g font-size="12.5" fill="#1f2430">
+        <text x="110" y="20" text-anchor="middle" font-weight="700" fill="#5d6472">電磁學（Griffiths）</text>
+        <text x="350" y="20" text-anchor="middle" font-weight="700" fill="#5d6472">電子學（Floyd）</text>
+        <rect x="14" y="32" width="192" height="44" rx="8" fill="#f3f0e9"/><text x="110" y="59" text-anchor="middle">電位差 W/Q</text>
+        <rect x="254" y="32" width="192" height="44" rx="8" fill="#e6efe9" stroke="#1f6f5c"/><text x="350" y="59" text-anchor="middle">障壁電位 0.7 V</text>
+        <rect x="14" y="90" width="192" height="44" rx="8" fill="#f3f0e9"/><text x="110" y="117" text-anchor="middle">電容 C = Q/V</text>
+        <rect x="254" y="90" width="192" height="44" rx="8" fill="#e6efe9" stroke="#1f6f5c"/><text x="350" y="111" text-anchor="middle">漣波、空乏區電容</text>
+        <rect x="14" y="148" width="192" height="44" rx="8" fill="#f3f0e9"/><text x="110" y="175" text-anchor="middle">疊加原理</text>
+        <rect x="254" y="148" width="192" height="44" rx="8" fill="#e6efe9" stroke="#1f6f5c"/><text x="350" y="175" text-anchor="middle">箝位器的直流準位</text>
+        <g stroke="#6b5bb5" stroke-width="1.5" stroke-dasharray="5 3">
+          <line x1="206" y1="54" x2="250" y2="54" marker-end="url(#mAdd)"/>
+          <line x1="206" y1="112" x2="250" y2="112" marker-end="url(#mAdd)"/>
+          <line x1="206" y1="170" x2="250" y2="170" marker-end="url(#mAdd)"/>
+        </g>
+        <rect x="14" y="214" width="432" height="74" rx="10" fill="#fff" stroke="#1f2430"/>
+        <text x="230" y="240" text-anchor="middle" font-weight="700">第 3 章　特殊用途二極體</text>
+        <text x="230" y="262" text-anchor="middle" font-size="12">齊納（崩潰區穩壓）・變容（空乏區電容）</text>
+        <text x="230" y="279" text-anchor="middle" font-size="12">發光與光電二極體・太陽能電池・其他</text>
+      </g>
+    </svg>
+    <div class="cap">紫色虛線是跨書的串接（補充）；下方是第 3 章的大綱</div>
+  </div>
+</section>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <marker id="mInk" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#1f2430"/></marker>
+    <marker id="mMut" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#5d6472" stroke-width="1.6"/></marker>
+    <marker id="mAcc" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#1f6f5c"/></marker>
+    <marker id="mAdd" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#6b5bb5"/></marker>
+    <marker id="mC1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#d9542b"/></marker>
+    <marker id="mC2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#2d7dd2"/></marker>
+    <marker id="mC3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#b7791f"/></marker>
+  </defs>
+</svg>
+
+<footer>本頁為學習筆記，內容以改寫方式整理，出處為 Thomas L. Floyd《Electronic Devices (Conventional Current Version)》第 10 版的印刷頁碼。互動圖依書中公式即時計算；標「補充」的數值與圖為書以外的整理。　<a href="../index.html">回學期首頁</a></footer>
+</div>
+
+<script>
+(function () {
+  const $ = id => document.getElementById(id);
+  const FONT = '13px "Noto Sans TC", sans-serif', SMALL = '12px "Noto Sans TC", sans-serif';
+  const INK = '#1f2430', MUT = '#5d6472', ACC = '#1f6f5c', ADD = '#6b5bb5', C1 = '#d9542b', C2 = '#2d7dd2', C3 = '#b7791f', GRID = '#f0ede6', AX = '#b9b4a8';
+  const PI = Math.PI;
+
+  // ---------- 目錄 ----------
+  (function toc() {
+    const t = $('toc'); let part = '';
+    document.querySelectorAll('.slide').forEach(s => {
+      if (s.dataset.part !== part) { part = s.dataset.part; const b = document.createElement('b'); b.textContent = part; t.appendChild(b); }
+      const a = document.createElement('a'); a.href = '#' + s.id;
+      a.textContent = s.querySelector('.slide-no').textContent + '. ' + s.querySelector('h2').textContent; t.appendChild(a);
+    });
+  })();
+
+  window.addEventListener('load', () => {
+    if (window.renderMathInElement) renderMathInElement(document.body, {
+      delimiters: [{ left: '\\[', right: '\\]', display: true }, { left: '\\(', right: '\\)', display: false }], throwOnError: false
+    });
+  });
+
+  // ---------- 共用工具 ----------
+  function seg(attr, cb) {
+    const btns = document.querySelectorAll('[data-' + attr + ']');
+    btns.forEach(b => b.addEventListener('click', () => { btns.forEach(x => x.classList.toggle('on', x === b)); cb(b.dataset[attr]); }));
+  }
+  function label(ctx, text, x, y, color, align, font) {
+    ctx.font = font || FONT; ctx.textAlign = align || 'left'; const w = ctx.measureText(text).width, x0 = align === 'center' ? x - w / 2 : (align === 'right' ? x - w : x);
+    ctx.fillStyle = 'rgba(255,255,255,.85)'; ctx.fillRect(x0 - 3, y - 13, w + 6, 18); ctx.fillStyle = color || INK; ctx.fillText(text, x, y);
+  }
+  function dot(ctx, x, y, r, color) { ctx.fillStyle = color; ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill(); }
+  function clear(ctx, W, H) { ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, W, H); }
+  function loop(step) {
+    let id = null, last = null;
+    const f = ts => { const dt = last === null ? 0 : Math.min(0.1, (ts - last) / 1000); last = ts; if (step(dt) === false) { id = null; last = null; } else id = requestAnimationFrame(f); };
+    return { start() { if (id === null) { last = null; id = requestAnimationFrame(f); } }, stop() { if (id !== null) cancelAnimationFrame(id); id = null; last = null; } };
+  }
+  function whenVisible(el, on, off) {
+    el = el.closest('.slide') || el; // 觀察整張投影片：捲動版把圖移到固定舞台後，仍以投影片是否在畫面上為準
+    if (!('IntersectionObserver' in window)) { on(); return; }
+    new IntersectionObserver(es => es.forEach(e => (e.isIntersecting ? on : off)())).observe(el);
+  }
+  const fmt = (v, d) => v.toFixed(d === undefined ? 2 : d);
+  function niceStep(range) { const r = range / 4, p = Math.pow(10, Math.floor(Math.log10(r))), m = r / p; return (m < 1.5 ? 1 : m < 3.5 ? 2 : m < 7.5 ? 5 : 10) * p; }
+
+  // 座標框：o = {x0,x1,y0,y1,pad:[l,r,t,b],xt,yt,xl,yl,grid,keep}
+  function frame(ctx, W, H, o) {
+    const [l, r, t, b] = o.pad || [44, 14, 14, 32];
+    const F = { l, r, t, b, W, H, o, X: x => l + (x - o.x0) / (o.x1 - o.x0) * (W - l - r), Y: y => H - b - (y - o.y0) / (o.y1 - o.y0) * (H - t - b) };
+    if (!o.keep) clear(ctx, W, H);
+    const xt = o.xt || [], yt = o.yt || [];
+    ctx.lineWidth = 1;
+    if (o.grid !== false) {
+      ctx.strokeStyle = GRID;
+      xt.forEach(([v]) => { ctx.beginPath(); ctx.moveTo(F.X(v), t); ctx.lineTo(F.X(v), H - b); ctx.stroke(); });
+      yt.forEach(([v]) => { ctx.beginPath(); ctx.moveTo(l, F.Y(v)); ctx.lineTo(W - r, F.Y(v)); ctx.stroke(); });
+    }
+    ctx.strokeStyle = AX; ctx.lineWidth = 1.2;
+    const yAx = (o.y0 <= 0 && o.y1 >= 0) ? F.Y(0) : H - b, xAx = (o.x0 <= 0 && o.x1 >= 0) ? F.X(0) : l;
+    ctx.beginPath(); ctx.moveTo(l, yAx); ctx.lineTo(W - r, yAx); ctx.moveTo(xAx, t); ctx.lineTo(xAx, H - b); ctx.stroke();
+    ctx.font = SMALL; ctx.fillStyle = MUT;
+    ctx.textAlign = 'center'; xt.forEach(([v, s]) => ctx.fillText(s, F.X(v), H - b + 15));
+    ctx.textAlign = 'right'; yt.forEach(([v, s]) => ctx.fillText(s, l - 5, F.Y(v) + 4));
+    if (o.xl) { ctx.textAlign = 'right'; ctx.fillText(o.xl, W - r, H - b - 6); }
+    if (o.yl) { ctx.textAlign = 'left'; ctx.fillText(o.yl, xAx + 5, t + 11); }
+    return F;
+  }
+  function curve(ctx, F, f, color, w, dash, n, xa, xb) {
+    const o = F.o, a = xa === undefined ? o.x0 : xa, bb = xb === undefined ? o.x1 : xb, N = n || 400;
+    ctx.save(); ctx.beginPath(); ctx.rect(F.l, F.t - 2, F.W - F.l - F.r, F.H - F.t - F.b + 4); ctx.clip();
+    ctx.strokeStyle = color; ctx.lineWidth = w || 2; ctx.setLineDash(dash || []); ctx.beginPath();
+    let pen = false; const span = o.y1 - o.y0;
+    for (let i = 0; i <= N; i++) {
+      const x = a + (bb - a) * i / N, y = f(x);
+      if (!isFinite(y) || y > o.y1 + span || y < o.y0 - span) { pen = false; continue; }
+      if (pen) ctx.lineTo(F.X(x), F.Y(y)); else { ctx.moveTo(F.X(x), F.Y(y)); pen = true; }
+    }
+    ctx.stroke(); ctx.restore(); ctx.setLineDash([]);
+  }
+  function vline(ctx, F, x, color, dash) { ctx.strokeStyle = color; ctx.lineWidth = 1.3; ctx.setLineDash(dash || [4, 4]); ctx.beginPath(); ctx.moveTo(F.X(x), F.t); ctx.lineTo(F.X(x), F.H - F.b); ctx.stroke(); ctx.setLineDash([]); }
+  const piTicks = (max, step) => { const out = []; for (let k = 0; k * step <= max + 1e-9; k++) { const v = k * step, m = Math.round(v / PI * 2); out.push([v, m === 0 ? '0' : (m % 2 === 0 ? (m / 2 === 1 ? 'π' : m / 2 + 'π') : (m === 1 ? 'π/2' : m + 'π/2'))]); } return out; };
+  const numTicks = (a, b, st, d) => { const out = []; for (let v = Math.ceil(a / st - 1e-9) * st; v <= b + 1e-9; v += st) out.push([v, fmt(Math.abs(v) < 1e-9 ? 0 : v, d === undefined ? (st < 1 ? 1 : 0) : d)]); return out; };
+  // ---------- 本章共用：電路元件與文字 ----------
+  function ln(ctx, pts, color, w, dash) { ctx.strokeStyle = color || INK; ctx.lineWidth = w || 2; ctx.setLineDash(dash || []); ctx.beginPath(); pts.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); ctx.stroke(); ctx.setLineDash([]); }
+  function diode(ctx, ax, ay, kx, ky, color, w) {
+    const dx = kx - ax, dy = ky - ay, L = Math.hypot(dx, dy), ux = dx / L, uy = dy / L, nx = -uy, ny = ux, mx = (ax + kx) / 2, my = (ay + ky) / 2, s = 10;
+    ln(ctx, [[ax, ay], [mx - ux * s, my - uy * s]], color, w); ln(ctx, [[mx + ux * s, my + uy * s], [kx, ky]], color, w);
+    ctx.fillStyle = color; ctx.beginPath(); ctx.moveTo(mx - ux * s + nx * s, my - uy * s + ny * s); ctx.lineTo(mx - ux * s - nx * s, my - uy * s - ny * s); ctx.lineTo(mx + ux * s, my + uy * s); ctx.closePath(); ctx.fill();
+    ln(ctx, [[mx + ux * s + nx * s, my + uy * s + ny * s], [mx + ux * s - nx * s, my + uy * s - ny * s]], color, 3);
+  }
+  function coil(ctx, x, y0, n, r, right, color) { ctx.strokeStyle = color || INK; ctx.lineWidth = 2; ctx.beginPath(); for (let i = 0; i < n; i++) { const cy = y0 + r + 2 * r * i; ctx.moveTo(x, cy - r); ctx.arc(x, cy, r, -PI / 2, PI / 2, !right); } ctx.stroke(); }
+  function resV(ctx, x, y0, y1, color) { const n = 6, h = (y1 - y0) / n, p = [[x, y0]]; for (let i = 0; i < n; i++) p.push([x + (i % 2 ? -8 : 8), y0 + h * (i + 0.5)]); p.push([x, y1]); ln(ctx, p, color); }
+  function resH(ctx, x0, x1, y, color) { const n = 6, w = (x1 - x0) / n, p = [[x0, y]]; for (let i = 0; i < n; i++) p.push([x0 + w * (i + 0.5), y + (i % 2 ? 8 : -8)]); p.push([x1, y]); ln(ctx, p, color); }
+  function capV(ctx, x, y0, y1, color) { const m = (y0 + y1) / 2; ln(ctx, [[x, y0], [x, m - 4]], color); ln(ctx, [[x, m + 4], [x, y1]], color); ln(ctx, [[x - 13, m - 4], [x + 13, m - 4]], color, 2.6); ln(ctx, [[x - 13, m + 4], [x + 13, m + 4]], color, 2.6); }
+  function capH(ctx, x0, x1, y, color) { const m = (x0 + x1) / 2; ln(ctx, [[x0, y], [m - 4, y]], color); ln(ctx, [[m + 4, y], [x1, y]], color); ln(ctx, [[m - 4, y - 13], [m - 4, y + 13]], color, 2.6); ln(ctx, [[m + 4, y - 13], [m + 4, y + 13]], color, 2.6); }
+  function gnd(ctx, x, y) { ln(ctx, [[x - 10, y], [x + 10, y]], INK, 2); ln(ctx, [[x - 6, y + 4], [x + 6, y + 4]], INK, 2); ln(ctx, [[x - 2, y + 8], [x + 2, y + 8]], INK, 2); }
+  function acsrc(ctx, x, y, r) { ctx.strokeStyle = INK; ctx.lineWidth = 2; ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill(); ctx.stroke(); ctx.lineWidth = 1.5; ctx.beginPath(); for (let i = 0; i <= 20; i++) { const t = i / 20, xx = x - r * 0.6 + 1.2 * r * t, yy = y - r * 0.35 * Math.sin(2 * PI * t); i ? ctx.lineTo(xx, yy) : ctx.moveTo(xx, yy); } ctx.stroke(); }
+  function arrow(ctx, x1, y1, x2, y2, color, w) { ln(ctx, [[x1, y1], [x2, y2]], color, w || 1.6); const a = Math.atan2(y2 - y1, x2 - x1), s = 8; ctx.fillStyle = color; ctx.beginPath(); ctx.moveTo(x2, y2); ctx.lineTo(x2 - s * Math.cos(a - 0.45), y2 - s * Math.sin(a - 0.45)); ctx.lineTo(x2 - s * Math.cos(a + 0.45), y2 - s * Math.sin(a + 0.45)); ctx.closePath(); ctx.fill(); }
+  function txt(ctx, s, x, y, color, align, font) { ctx.font = font || FONT; ctx.fillStyle = color || INK; ctx.textAlign = align || 'left'; ctx.fillText(s, x, y); }
+  const BOLD = 'bold 13px "Noto Sans TC", sans-serif';
+  // 含下標的文字：parts 例如 ['V', ['p(sec)'], '/2']，陣列表示下標
+  function rt(ctx, parts, x, y, color, align, size) {
+    const S = size || 13, f0 = S + 'px "Noto Sans TC", sans-serif', f1 = Math.round(S * 0.72) + 'px "Noto Sans TC", sans-serif';
+    let w = 0; parts.forEach(p => { ctx.font = typeof p === 'string' ? f0 : f1; w += ctx.measureText(typeof p === 'string' ? p : p[0]).width; });
+    let cx = align === 'center' ? x - w / 2 : align === 'right' ? x - w : x;
+    ctx.fillStyle = color || INK; ctx.textAlign = 'left';
+    parts.forEach(p => { const sub = typeof p !== 'string', s = sub ? p[0] : p; ctx.font = sub ? f1 : f0; ctx.fillText(s, cx, y + (sub ? S * 0.28 : 0)); cx += ctx.measureText(s).width; });
+    return w;
+  }
+  function poly(ctx, F, pts, color, w, dash) {
+    ctx.save(); ctx.beginPath(); ctx.rect(F.l, F.t - 2, F.W - F.l - F.r, F.H - F.t - F.b + 4); ctx.clip();
+    ctx.strokeStyle = color; ctx.lineWidth = w || 2; ctx.setLineDash(dash || []); ctx.beginPath();
+    pts.forEach(([x, y], i) => i ? ctx.lineTo(F.X(x), F.Y(y)) : ctx.moveTo(F.X(x), F.Y(y))); ctx.stroke(); ctx.restore(); ctx.setLineDash([]);
+  }
+  function hline(ctx, F, y, color, dash, w) { ctx.strokeStyle = color; ctx.lineWidth = w || 1.4; ctx.setLineDash(dash || [5, 4]); ctx.beginPath(); ctx.moveTo(F.l, F.Y(y)); ctx.lineTo(F.W - F.r, F.Y(y)); ctx.stroke(); ctx.setLineDash([]); }
+  function box(ctx, x, y, w, h, fill, stroke) { ctx.fillStyle = fill; ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(x, y, w, h, 8); else ctx.rect(x, y, w, h); ctx.fill(); if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = 1.2; ctx.stroke(); } }
+  const OFF = '#c9c4b8', GRY = '#9a9fa8';
+  const fm = (v, d) => fmt(v, d).replace('-', '−'); // 負號用 U+2212
+
+  // 蕭克利方程（補充，示範用參數）：n = 2，I_S 取讓 1 mA 約在 0.65 V
+  const NVT = 0.0517, IS = 3.47e-9;
+  const Ish = v => IS * (Math.exp(v / NVT) - 1), Vsh = i => NVT * Math.log(i / IS + 1);
+
+  // ---------- #8 順向特性與膝點 ----------
+  (function () {
+    const cv = $('cKnee'), ctx = cv.getContext('2d'), W = cv.width, H = cv.height;
+    let mode = 'mA';
+    function draw() {
+      const sc = mode === 'mA' ? 1e-3 : 1e-6, unit = mode === 'mA' ? 'mA' : 'μA';
+      const F = frame(ctx, W, H, { x0: 0, x1: 1, y0: 0, y1: 20, xt: numTicks(0, 1, 0.2, 1), yt: numTicks(0, 20, 5), xl: 'V_F (V)', yl: 'I_F (' + unit + ')', pad: [40, 14, 16, 30] });
+      vline(ctx, F, 0.7, OFF, [3, 4]); txt(ctx, '0.7 V', F.X(0.7) + 4, F.t + 26, GRY, 'left', SMALL);
+      curve(ctx, F, v => Ish(v) / sc, INK, 2.8, null, 600);
+      const vk = Vsh(2 * sc);
+      dot(ctx, F.X(vk), F.Y(2), 5.5, C1);
+      label(ctx, '看起來的膝點 ≈ ' + fmt(vk, 2) + ' V', F.X(vk) - 8, F.Y(2) - 12, C1, 'right');
+      $('kneeOut').innerHTML = (mode === 'mA'
+        ? 'mA 刻度：曲線到約 <b>' + fmt(vk, 2) + ' V</b> 才明顯離開橫軸，看起來像在 0.7 V 轉彎'
+        : 'μA 刻度：同一條曲線在約 <b>' + fmt(vk, 2) + ' V</b> 就「轉彎」了') + '<br>電流每增加 10 倍，電壓只多約 ' + fmt(NVT * Math.log(10), 2) + ' V（補充，n = 2）';
+    }
+    seg('knee', m => { mode = m; draw(); }); draw();
+  })();
+
+  // ---------- #9 動態電阻 ----------
+  (function () {
+    const cv = $('cRd'), ctx = cv.getContext('2d'), W = cv.width, H = cv.height, s = $('rdI');
+    function draw() {
+      const I = +s.value * 1e-3, V = Vsh(I), g = (I + IS) / NVT, rd = 1 / g;
+      $('rdIv').textContent = fmt(I * 1e3, 1) + ' mA';
+      const F = frame(ctx, W, H, { x0: 0.45, x1: 0.85, y0: 0, y1: 20, xt: numTicks(0.5, 0.85, 0.1, 1), yt: numTicks(0, 20, 5), xl: 'V_F (V)', yl: 'I_F (mA)', pad: [40, 14, 16, 30] });
+      curve(ctx, F, v => Ish(v) * 1e3, INK, 2.8, null, 500);
+      curve(ctx, F, v => (I + g * (v - V)) * 1e3, ACC, 2, null, 50, V - 0.06, V + 0.06);
+      dot(ctx, F.X(V), F.Y(I * 1e3), 6, C1);
+      label(ctx, 'r′d ≈ ' + fmt(rd, 1) + ' Ω', F.X(V) + 10, F.Y(I * 1e3) + 18, ACC);
+      $('rdOut').innerHTML = '工作點 I<sub>F</sub> = ' + fmt(I * 1e3, 1) + ' mA、V<sub>F</sub> = ' + fmt(V, 3) + ' V：切線給出 <b>r′<sub>d</sub> ≈ ' + fmt(rd, 1) + ' Ω</b><br>對照：V<sub>F</sub> / I<sub>F</sub> ≈ ' + fmt(V / I, 0) + ' Ω（靜態電阻，不是 r′<sub>d</sub>）';
+    }
+    s.addEventListener('input', draw); draw();
+  })();
+
+  // ---------- #10 完整 V-I 曲線與溫度（靜態） ----------
+  (function () {
+    const cv = $('cVI'), ctx = cv.getContext('2d'), W = cv.width, H = cv.height; clear(ctx, W, H);
+    const OX = 250, OY = 150, XF = 175, YF = 125 / 20, XR = 200;
+    arrow(ctx, 20, OY, W - 10, OY, AX, 1.2); arrow(ctx, OX, H - 10, OX, 12, AX, 1.2);
+    const fwd = (shift, color, dash) => { const p = []; for (let i = 0; i <= 300; i++) { const v = i / 300 * 1.0, I = Ish(v + shift) * 1e3; if (I > 21) break; p.push([OX + v * XF, OY - I * YF]); } ln(ctx, p, color, 2.6, dash); };
+    fwd(0, INK); fwd(0.15, C1, [6, 4]);
+    const rev = (k, color, dash) => { const p = []; for (let i = 0; i <= 100; i++) { const f = i / 100; p.push([OX - f * 180, OY + k * (1 + f)]); } p.push([OX - 182, OY + k * 2 + 30]); p.push([OX - 186, H - 18]); ln(ctx, p, color, 2.6, dash); };
+    rev(4, INK); rev(9, C1, [6, 4]);
+    ln(ctx, [[OX + 0.7 * XF, OY - 4], [OX + 0.7 * XF, OY + 4]], MUT, 1.2);
+    txt(ctx, '0.7 V', OX + 0.7 * XF, OY + 18, MUT, 'center', SMALL);
+    rt(ctx, ['V', ['BR']], OX - 184, OY - 10, MUT, 'center', 12);
+    rt(ctx, ['V', ['F']], W - 14, OY - 8, MUT, 'right', 12);
+    rt(ctx, ['V', ['R']], 24, OY - 8, MUT, 'left', 12);
+    rt(ctx, ['I', ['F'], '（mA）'], OX + 8, 22, MUT, 'left', 12);
+    rt(ctx, ['I', ['R'], '（μA）'], OX + 8, H - 14, MUT, 'left', 12);
+    txt(ctx, '25°C', OX + 0.83 * XF, 40, INK, 'left', SMALL);
+    txt(ctx, '較高溫', OX + 0.5 * XF - 40, 40, C1, 'left', SMALL);
+    txt(ctx, '膝點', OX + 0.73 * XF + 8, OY - 34, MUT, 'left', SMALL);
+    txt(ctx, '崩潰', OX - 198, OY + 80, MUT, 'right', SMALL);
+    txt(ctx, '逆向電流極小', OX - 90, OY + 34, MUT, 'center', SMALL);
+  })();
+
+  // ---------- #13 三種模型 ----------
+  (function () {
+    const cv = $('cModel'), ctx = cv.getContext('2d'), W = cv.width, H = cv.height;
+    const RS = [100, 150, 220, 270, 330, 390, 470, 560, 680, 820, 1000, 1200, 1500, 1800, 2200, 2700, 3300, 4700, 5600, 6800, 10000], RD = 10;
+    const fR = R => R >= 1000 ? fmt(R / 1000, 1) + ' kΩ' : R + ' Ω';
+    function draw() {
+      const V = +$('mdV').value, R = RS[+$('mdR').value];
+      $('mdVv').textContent = fmt(V, 1) + ' V'; $('mdRv').textContent = fR(R);
+      const on = V > 0.7;
+      const rows = [
+        ['理想', V / R, 0, C2],
+        ['實用', on ? (V - 0.7) / R : 0, on ? 0.7 : V, ACC],
+        ['完整', on ? (V - 0.7) / (R + RD) : 0, on ? 0.7 + (V - 0.7) / (R + RD) * RD : V, C1]
+      ];
+      clear(ctx, W, H);
+      const max = Math.max(rows[0][1], 1e-12), x0 = 70, x1 = W - 20;
+      txt(ctx, '順向電流 I_F', x0, 22, MUT, 'left', SMALL);
+      rows.forEach(([name, I, VF, col], k) => {
+        const y = 42 + k * 64;
+        txt(ctx, name, 14, y + 22, INK, 'left', BOLD);
+        ctx.fillStyle = '#f3f0e9'; ctx.fillRect(x0, y, x1 - x0, 30);
+        ctx.fillStyle = col; ctx.fillRect(x0, y, (x1 - x0) * I / max, 30);
+        label(ctx, fmt(I * 1e3, 2) + ' mA', x0 + 8, y + 21, INK, 'left');
+        rt(ctx, ['V', ['F'], ' = ' + fmt(VF, VF === 0 ? 0 : 3) + ' V'], x1, y + 50, MUT, 'right', 12);
+      });
+      let msg;
+      if (!on) msg = 'V<sub>BIAS</sub> 不到 0.7 V：實用與完整模型都<b>不導通</b>，只有理想模型有電流';
+      else msg = '實用比理想少 <b>' + fmt(100 * (1 - rows[1][1] / rows[0][1]), 1) + '%</b>；完整比實用再少 <b>' + fmt(100 * (1 - rows[2][1] / rows[1][1]), 2) + '%</b>';
+      $('mdOut').innerHTML = msg;
+    }
+    $('mdV').addEventListener('input', draw); $('mdR').addEventListener('input', draw); draw();
+  })();
+
+  // ---------- #14 電源方塊圖（靜態） ----------
+  (function () {
+    const cv = $('cPSU'), ctx = cv.getContext('2d'), W = cv.width, H = cv.height; clear(ctx, W, H);
+    const rows = [['交流電源', '120 V、60 Hz'], ['變壓器', '通常降壓'], ['整流器', '變成單向的脈動'], ['濾波器', '抹平脈動'], ['穩壓器', '維持固定'], ['負載', '使用直流']];
+    const rh = 54, y0 = 6, bx = 10, bw = 150, wx0 = 196, wx1 = W - 10;
+    rows.forEach(([a, b], i) => {
+      const y = y0 + i * rh, edge = i === 0 || i === 5;
+      box(ctx, bx, y, bw, 40, edge ? '#f3f0e9' : '#fff', edge ? null : MUT);
+      txt(ctx, a, bx + 12, y + 18, INK, 'left', BOLD); txt(ctx, b, bx + 12, y + 34, MUT, 'left', SMALL);
+      if (i < 5) arrow(ctx, bx + bw / 2, y + 41, bx + bw / 2, y + rh - 1, MUT, 1.3);
+      const mid = y + 20;
+      if (i === 5) { txt(ctx, '穩定的直流電壓與電流', wx0, mid + 5, MUT, 'left', SMALL); return; }
+      const base = i >= 2 ? mid + 16 : mid;
+      ln(ctx, [[wx0, base], [wx1, base]], '#e2ded5', 1);
+      const p = []; let c = 0;
+      for (let k = 0; k <= 300; k++) {
+        const t = k / 300, th = t * 4 * PI, x = wx0 + (wx1 - wx0) * t, r = Math.abs(Math.sin(th));
+        let y2;
+        if (i === 0) y2 = mid - 17 * Math.sin(th);
+        else if (i === 1) y2 = mid - 8 * Math.sin(th);
+        else if (i === 2) y2 = base - 30 * r;
+        else if (i === 3) { c = Math.max(r, c - 0.0016); y2 = base - 30 * c; }
+        else y2 = base - 24;
+        p.push([x, y2]);
+      }
+      ln(ctx, p, i === 4 ? ACC : INK, 2);
+    });
+  })();
+
+  // ---------- #15 半波整流（靜態） ----------
+  (function () {
+    const cv = $('cHW'), ctx = cv.getContext('2d'), W = cv.width, H = cv.height;
+    const F = frame(ctx, W, H, { x0: 0, x1: 4 * PI, y0: -1.2, y1: 1.3, xt: piTicks(4 * PI, PI), yt: [[1, 'Vp'], [0, '0'], [-1, '−Vp']], xl: 'θ', pad: [40, 14, 14, 30] });
+    curve(ctx, F, x => Math.sin(x), GRY, 1.6, [5, 4]);
+    curve(ctx, F, x => Math.max(0, Math.sin(x)), ACC, 2.8);
+    hline(ctx, F, 1 / PI, ADD, [6, 4], 1.8);
+    label(ctx, '平均值 Vp/π ≈ 0.318 Vp', F.X(2.15 * PI), F.Y(1 / PI) - 8, ADD, 'left');
+    label(ctx, '負半週：輸出 0', F.X(1.5 * PI), F.Y(-0.75), MUT, 'center', SMALL);
+  })();
+
+  // ---------- #16 障壁電位的影響 ----------
+  (function () {
+    const cv = $('cHalf'), ctx = cv.getContext('2d'), W = cv.width, H = cv.height, s = $('hwV');
+    function draw() {
+      const V = +s.value, d = 0.7 / V; $('hwVv').textContent = fmt(V, 1) + ' V';
+      const F = frame(ctx, W, H, { x0: 0, x1: 4 * PI, y0: -1.2, y1: 1.3, xt: piTicks(4 * PI, PI), yt: [[1, fmt(V, V < 10 ? 1 : 0) + ' V'], [0, '0']], xl: 'θ', pad: [52, 14, 14, 30] });
+      curve(ctx, F, x => Math.sin(x), GRY, 1.4, [5, 4]);
+      curve(ctx, F, x => Math.max(0, Math.sin(x)), C2, 1.8, [2, 3]);
+      curve(ctx, F, x => Math.max(0, Math.sin(x) - d), ACC, 2.8);
+      label(ctx, '理想', F.X(0.5 * PI) + 12, F.Y(1) + 4, C2, 'left', SMALL);
+      label(ctx, '實用：少 0.7 V', F.X(2.5 * PI) + 14, F.Y(1 - d) + 18, ACC, 'left', SMALL);
+      $('hwOut').innerHTML = '輸出峰值：理想 <b>' + fmt(V, 1) + ' V</b>，實用 <b>' + fmt(V - 0.7, 2) + ' V</b>；忽略 0.7 V 的誤差 <b>' + fmt(100 * d, 1) + '%</b>' + (V >= 10 ? '（≥ 10 V：可以用理想模型）' : '（&lt; 10 V：要用實用模型）');
+    }
+    s.addEventListener('input', draw); draw();
+  })();
+
+  // ---------- #19 半波與全波（靜態） ----------
+  (function () {
+    const cv = $('cFW'), ctx = cv.getContext('2d'), W = cv.width, H = cv.height;
+    const half = H / 2;
+    let F = frame(ctx, W, H, { x0: 0, x1: 4 * PI, y0: -0.1, y1: 1.25, xt: [], yt: [[1, 'Vp'], [0, '0']], pad: [40, 14, 14, half + 8] });
+    curve(ctx, F, x => Math.max(0, Math.sin(x)), ACC, 2.6);
+    hline(ctx, F, 1 / PI, ADD, [6, 4], 1.6);
+    label(ctx, '半波：Vp/π ≈ 0.318 Vp', F.X(2.6 * PI), F.Y(1 / PI) - 8, ADD, 'left', SMALL);
+    label(ctx, '60 Hz', F.X(4 * PI) - 4, F.Y(1.1), MUT, 'right', SMALL);
+    F = frame(ctx, W, H, { x0: 0, x1: 4 * PI, y0: -0.1, y1: 1.25, xt: piTicks(4 * PI, PI), yt: [[1, 'Vp'], [0, '0']], xl: 'θ', pad: [40, 14, half + 10, 30], keep: true });
+    curve(ctx, F, x => Math.abs(Math.sin(x)), ACC, 2.6);
+    hline(ctx, F, 2 / PI, ADD, [6, 4], 1.6);
+    label(ctx, '全波：2Vp/π ≈ 0.637 Vp', F.X(2.6 * PI), F.Y(2 / PI) - 8, ADD, 'left', SMALL);
+    label(ctx, '120 Hz', F.X(4 * PI) - 4, F.Y(1.1), MUT, 'right', SMALL);
+  })();
+
+  // ---------- #20、#21 中心抽頭式 ----------
+  function drawCT(ctx, W, H, mode, piv) {
+    clear(ctx, W, H);
+    const pos = mode === 'pos', A = [136, 60], CT = [136, 150], B = [136, 240], N = [390, 150];
+    const on1 = pos, on2 = !pos;
+    acsrc(ctx, 36, 150, 16);
+    ln(ctx, [[36, 134], [36, 90], [88, 90]]); ln(ctx, [[36, 166], [36, 210], [88, 210]]);
+    coil(ctx, 88, 90, 4, 15, true); ln(ctx, [[109, 82], [109, 218]], INK, 1.5); ln(ctx, [[114, 82], [114, 218]], INK, 1.5);
+    coil(ctx, 136, 60, 6, 15, false);
+    const c1 = on1 ? ACC : INK, c2 = on2 ? ACC : INK, w1 = on1 ? 3.2 : 2, w2 = on2 ? 3.2 : 2;
+    ln(ctx, [A, [205, 60]], c1, w1); diode(ctx, 205, 60, 285, 60, on1 ? ACC : (piv ? C1 : OFF), w1); ln(ctx, [[285, 60], [390, 60], N], c1, w1);
+    ln(ctx, [B, [205, 240]], c2, w2); diode(ctx, 205, 240, 285, 240, on2 ? ACC : (piv ? C1 : OFF), w2); ln(ctx, [[285, 240], [390, 240], N], c2, w2);
+    ln(ctx, [N, [345, 150]], ACC, 3.2); resH(ctx, 285, 345, 150, ACC); ln(ctx, [[285, 150], CT], ACC, 3.2);
+    dot(ctx, N[0], N[1], 4, INK); dot(ctx, CT[0], CT[1], 4, INK);
+    rt(ctx, ['D', ['1']], 245, 40, on1 ? ACC : MUT, 'center'); rt(ctx, ['D', ['2']], 245, 222, on2 ? ACC : (piv ? C1 : MUT), 'center');
+    rt(ctx, ['R', ['L']], 315, 136, INK, 'center');
+    txt(ctx, '中心抽頭', 160, 170, MUT, 'left', SMALL);
+    if (!piv) {
+      txt(ctx, pos ? '+' : '−', 150, 84, pos ? C1 : C2, 'center', 'bold 16px sans-serif');
+      txt(ctx, pos ? '−' : '+', 150, 230, pos ? C2 : C1, 'center', 'bold 16px sans-serif');
+      if (pos) { arrow(ctx, 300, 46, 350, 46, ACC); arrow(ctx, 404, 76, 404, 124, ACC); }
+      else { arrow(ctx, 300, 254, 350, 254, ACC); arrow(ctx, 404, 224, 404, 176, ACC); }
+      arrow(ctx, 270, 166, 220, 166, ACC);
+      txt(ctx, '−', 282, 180, C2, 'center', 'bold 15px sans-serif'); txt(ctx, '+', 350, 180, C1, 'center', 'bold 15px sans-serif');
+      rt(ctx, ['V', ['out']], 316, 186, MUT, 'center', 12);
+    } else {
+      rt(ctx, ['+V', ['p(sec)'], '/2'], 124, 52, C1, 'right', 12);
+      txt(ctx, '0 V', 150, 142, MUT, 'left', SMALL);
+      rt(ctx, ['陽極：−V', ['p(sec)'], '/2'], 200, 264, C2, 'right', 12);
+      rt(ctx, ['陰極：V', ['p(sec)'], '/2 − 0.7 V'], 290, 264, C1, 'left', 12);
+      ln(ctx, [[205, 270], [205, 278], [285, 278], [285, 270]], C1, 1.4);
+      rt(ctx, ['PIV = V', ['p(sec)'], ' − 0.7 V'], 245, 295, C1, 'center', 12);
+      txt(ctx, '正峰值的那一刻', 300, 100, MUT, 'left', SMALL);
+    }
+  }
+  (function () {
+    const cv = $('cCT'), ctx = cv.getContext('2d');
+    function draw(m) {
+      drawCT(ctx, cv.width, cv.height, m, false);
+      $('ctOut').innerHTML = m === 'pos'
+        ? '正半週：上端為正，<b>D₁ 順向</b>、D₂ 逆向；電流 → D₁ → R<sub>L</sub> → 中心抽頭'
+        : '負半週：下端為正，<b>D₂ 順向</b>、D₁ 逆向；電流 → D₂ → R<sub>L</sub> → 中心抽頭。流過 R<sub>L</sub> 的方向和正半週相同';
+    }
+    seg('ct', draw); draw('pos');
+  })();
+  (function () { const cv = $('cPIV'); drawCT(cv.getContext('2d'), cv.width, cv.height, 'pos', true); })();
+
+  // ---------- #22 橋式 ----------
+  (function () {
+    const cv = $('cBridge'), ctx = cv.getContext('2d'), W = cv.width, H = cv.height;
+    const T = [200, 60], Rn = [270, 140], Bt = [200, 220], L = [130, 140];
+    function draw(m) {
+      const pos = m === 'pos'; clear(ctx, W, H);
+      const cA = ACC, on = { d1: pos, d2: pos, d3: !pos, d4: !pos };
+      coil(ctx, 31, 95, 3, 15, true); ln(ctx, [[31, 95], [14, 95]]); ln(ctx, [[31, 185], [14, 185]]);
+      ln(ctx, [[48, 72], [48, 208]], INK, 1.5); ln(ctx, [[53, 72], [53, 208]], INK, 1.5);
+      coil(ctx, 70, 80, 4, 15, false);
+      ln(ctx, [[70, 80], [70, 40], [200, 40], T], cA, 3.2);
+      ln(ctx, [[70, 200], [70, 250], [200, 250], Bt], cA, 3.2);
+      diode(ctx, T[0], T[1], Rn[0], Rn[1], on.d1 ? ACC : OFF, on.d1 ? 3.2 : 2);
+      diode(ctx, Bt[0], Bt[1], Rn[0], Rn[1], on.d3 ? ACC : OFF, on.d3 ? 3.2 : 2);
+      diode(ctx, L[0], L[1], Bt[0], Bt[1], on.d2 ? ACC : OFF, on.d2 ? 3.2 : 2);
+      diode(ctx, L[0], L[1], T[0], T[1], on.d4 ? ACC : OFF, on.d4 ? 3.2 : 2);
+      ln(ctx, [Rn, [380, 140], [380, 150]], ACC, 3.2); resV(ctx, 380, 150, 230, ACC); ln(ctx, [[380, 230], [380, 246]], ACC, 3.2); gnd(ctx, 380, 246);
+      ln(ctx, [L, [130, 168]], ACC, 3.2); gnd(ctx, 130, 168);
+      [T, Rn, Bt, L].forEach(p => dot(ctx, p[0], p[1], 3.5, INK));
+      rt(ctx, ['D', ['1']], 248, 92, on.d1 ? ACC : MUT, 'left'); rt(ctx, ['D', ['4']], 152, 92, on.d4 ? ACC : MUT, 'right');
+      rt(ctx, ['D', ['2']], 152, 200, on.d2 ? ACC : MUT, 'right'); rt(ctx, ['D', ['3']], 248, 200, on.d3 ? ACC : MUT, 'left');
+      rt(ctx, ['R', ['L']], 396, 194, INK, 'left');
+      txt(ctx, '+', 366, 162, C1, 'center', 'bold 15px sans-serif'); txt(ctx, '−', 366, 228, C2, 'center', 'bold 15px sans-serif');
+      arrow(ctx, 404, 160, 404, 212, ACC);
+      txt(ctx, pos ? '+' : '−', 86, 98, pos ? C1 : C2, 'center', 'bold 16px sans-serif');
+      txt(ctx, pos ? '−' : '+', 86, 194, pos ? C2 : C1, 'center', 'bold 16px sans-serif');
+      if (pos) { arrow(ctx, 100, 32, 160, 32, ACC); arrow(ctx, 160, 258, 100, 258, ACC); }
+      else { arrow(ctx, 100, 258, 160, 258, ACC); arrow(ctx, 160, 32, 100, 32, ACC); }
+      txt(ctx, '兩個接地點相通，電流經地線回到左角', 255, 288, MUT, 'center', SMALL);
+      $('brOut').innerHTML = pos
+        ? '正半週：上端為正，<b>D₁、D₂ 導通</b>（兩顆串聯，扣 1.4 V），D₃、D₄ 逆向'
+        : '負半週：下端為正，<b>D₃、D₄ 導通</b>，D₁、D₂ 逆向；流過 R<sub>L</sub> 的方向不變（由上往下）';
+    }
+    seg('br', draw); draw('pos');
+  })();
+
+  // ---------- #24 電容輸入濾波器（靜態） ----------
+  (function () {
+    const cv = $('cFilt'), ctx = cv.getContext('2d'), W = cv.width, H = cv.height;
+    const F = frame(ctx, W, H, { x0: 0, x1: 6 * PI, y0: -1.2, y1: 1.3, xt: piTicks(6 * PI, 2 * PI), yt: [[1, 'Vp'], [0, '0'], [-1, '−Vp']], xl: 'θ', pad: [40, 14, 14, 30] });
+    curve(ctx, F, x => Math.sin(x), GRY, 1.4, [5, 4]);
+    const d = 0.06, tau = 2.2 * PI, N = 1200, p = []; let c = 0;
+    for (let i = 0; i <= N; i++) { const x = 6 * PI * i / N, r = Math.sin(x) - d; c = i ? Math.max(r, c * Math.exp(-(6 * PI / N) / tau)) : Math.max(0, r); p.push([x, Math.max(0, c)]); }
+    poly(ctx, F, p, ACC, 2.8);
+    hline(ctx, F, 1 - d, ADD, [3, 4], 1.2);
+    label(ctx, 'Vp − 0.7 V', F.X(6 * PI) - 4, F.Y(1 - d) - 6, ADD, 'right', SMALL);
+    const y1 = Math.sin(0.25 * PI) - d, k2 = Math.round(1.4 / 6 * N), k3 = Math.round(2.42 / 6 * N);
+    dot(ctx, F.X(0.25 * PI), F.Y(y1), 5, C1); label(ctx, '①', F.X(0.25 * PI) - 18, F.Y(y1) + 5, C1, 'left', BOLD);
+    dot(ctx, F.X(1.4 * PI), F.Y(p[k2][1]), 5, C2); label(ctx, '②', F.X(1.4 * PI) + 8, F.Y(p[k2][1]) - 8, C2, 'left', BOLD);
+    dot(ctx, F.X(p[k3][0]), F.Y(p[k3][1]), 5, C3); label(ctx, '③', F.X(p[k3][0]) - 22, F.Y(p[k3][1]) + 5, C3, 'left', BOLD);
+  })();
+
+  // ---------- #25 漣波 ----------
+  (function () {
+    const cv = $('cRipple'), ctx = cv.getContext('2d'), W = cv.width, H = cv.height;
+    const Cs = [100, 220, 470, 1000, 2200, 3300, 4700, 6800], Rs = [47, 100, 150, 220, 470, 1000, 2200, 4700], VP = 15.6, f = 120;
+    let zoom = false;
+    $('rpZoom').addEventListener('click', () => { zoom = !zoom; $('rpZoom').classList.toggle('on', zoom); draw(); });
+    function draw() {
+      const Cu = Cs[+$('rpC').value], R = Rs[+$('rpR').value], C = Cu * 1e-6;
+      $('rpCv').textContent = Cu + ' μF'; $('rpRv').textContent = R >= 1000 ? fmt(R / 1000, 1) + ' kΩ' : R + ' Ω';
+      const k = f * R * C, Vr = VP / k, Vdc = (1 - 1 / (2 * k)) * VP, r = Vr / Vdc;
+      const T = 0.030, N = 1500, tau = R * C, pts = [], rect = [];
+      let c = 0;
+      for (let i = 0; i <= N; i++) { const t = T * i / N, v = VP * Math.abs(Math.sin(2 * PI * 60 * t)); c = i ? Math.max(v, c * Math.exp(-(T / N) / tau)) : v; pts.push([t * 1000, c]); rect.push([t * 1000, v]); }
+      const y0 = zoom ? Math.max(0, VP - Math.max(1.5, 1.5 * Math.min(Vr, VP))) : 0, y1 = zoom ? VP + 0.4 : 17.5;
+      const st = niceStep(y1 - y0);
+      const F = frame(ctx, W, H, { x0: 0, x1: 30, y0, y1, xt: numTicks(0, 30, 5), yt: numTicks(y0, y1, st, st < 1 ? 1 : 0), xl: 't (ms)', yl: 'V', pad: [44, 14, 16, 30] });
+      poly(ctx, F, rect, GRY, 1.4, [5, 4]);
+      poly(ctx, F, pts, ACC, 2.6);
+      if (k > 1 && Vdc > y0) { hline(ctx, F, Vdc, ADD, [6, 4], 1.6); label(ctx, 'V_DC ≈ ' + fmt(Vdc, 2) + ' V', F.X(29) , F.Y(Vdc) + 16, ADD, 'right', SMALL); }
+      let msg = 'f·R<sub>L</sub>·C = ' + fmt(k, 1);
+      if (k <= 1) msg += '：<b>太小</b>，電容幾乎每個週期都放光，Eq. 2–12、2–13 不適用';
+      else msg += '：V<sub>r(pp)</sub> ≈ <b>' + fmt(Vr, 3) + ' V</b>，V<sub>DC</sub> ≈ <b>' + fmt(Vdc, 2) + ' V</b>，r ≈ <b>' + fmt(r, 3) + '</b>（' + fmt(100 * r, 1) + '%）' + (k < 5 ? '<br>⚠ fR<sub>L</sub>C 不夠大，近似式不準（要 fR<sub>L</sub>C ≫ 1）' : '');
+      $('rpOut').innerHTML = msg;
+    }
+    $('rpC').addEventListener('input', draw); $('rpR').addEventListener('input', draw); draw();
+  })();
+
+  // ---------- #26 開機突波（靜態） ----------
+  (function () {
+    const cv = $('cSurge'), ctx = cv.getContext('2d'), W = cv.width, H = cv.height, half = H / 2, t0 = 0.5 * PI;
+    let F = frame(ctx, W, H, { x0: 0, x1: 4 * PI, y0: -0.1, y1: 1.3, xt: [], yt: [[1, 'Vp'], [0, '0']], pad: [40, 14, 14, half + 8] });
+    curve(ctx, F, x => Math.abs(Math.sin(x)), GRY, 1.4, [5, 4]);
+    const p = []; let c = 0;
+    for (let i = 0; i <= 800; i++) { const x = 4 * PI * i / 800; if (x < t0) { p.push([x, 0]); continue; } const r = Math.abs(Math.sin(x)); c = Math.max(r, c - 0.0045); p.push([x, c]); }
+    poly(ctx, F, p, ACC, 2.6);
+    vline(ctx, F, t0, C1, [4, 4]);
+    label(ctx, '電容電壓', F.X(2.3 * PI), F.Y(1.12), ACC, 'left', SMALL);
+    F = frame(ctx, W, H, { x0: 0, x1: 4 * PI, y0: -0.05, y1: 1.15, xt: piTicks(4 * PI, PI), yt: [[0, '0']], xl: 'θ', yl: '二極體電流', pad: [40, 14, half + 12, 30], keep: true });
+    const q = [];
+    for (let i = 0; i <= 1200; i++) {
+      const x = 4 * PI * i / 1200; let y = 0;
+      if (x >= t0) y = Math.exp(-(x - t0) / 0.06);
+      for (let k = 1; k < 4; k++) { const pk = (k + 0.5) * PI, a = pk - 0.22; if (x > a && x < pk) y = Math.max(y, 0.16 * Math.sin(PI * (x - a) / 0.22)); }
+      q.push([x, y]);
+    }
+    poly(ctx, F, q, C1, 2.4);
+    vline(ctx, F, t0, C1, [4, 4]);
+    label(ctx, 'I_surge：開關在二次側峰值閉合', F.X(0.75 * PI), F.Y(0.7), C1, 'left', SMALL);
+    label(ctx, '之後只在每個峰值附近補一點電', F.X(2.4 * PI), F.Y(0.42), MUT, 'center', SMALL);
+  })();
+
+  // ---------- #29 截波器（靜態） ----------
+  (function () {
+    const cv = $('cLim'), ctx = cv.getContext('2d'), W = cv.width, H = cv.height, half = H / 2;
+    let F = frame(ctx, W, H, { x0: 0, x1: 4 * PI, y0: -11, y1: 11, xt: [], yt: [[10, '10'], [0, '0'], [-10, '−10']], pad: [40, 14, 10, half + 4] });
+    curve(ctx, F, x => 10 * Math.sin(x), GRY, 1.3, [5, 4]);
+    curve(ctx, F, x => Math.min(10 * Math.sin(x), 0.7), ACC, 2.6);
+    label(ctx, '正截波：頂端停在 +0.7 V', F.X(2.05 * PI), F.Y(6.5), ACC, 'left', SMALL);
+    F = frame(ctx, W, H, { x0: 0, x1: 4 * PI, y0: -11, y1: 11, xt: piTicks(4 * PI, PI), yt: [[10, '10'], [0, '0'], [-10, '−10']], xl: 'θ', pad: [40, 14, half + 8, 26], keep: true });
+    curve(ctx, F, x => 10 * Math.sin(x), GRY, 1.3, [5, 4]);
+    curve(ctx, F, x => Math.max(10 * Math.sin(x), -0.7), C2, 2.6);
+    label(ctx, '負截波：底部停在 −0.7 V', F.X(0.55 * PI), F.Y(-6.5), C2, 'left', SMALL);
+  })();
+
+  // ---------- #30 偏壓截波器 ----------
+  (function () {
+    const cv = $('cClip'), ctx = cv.getContext('2d'), W = cv.width, H = cv.height;
+    let mode = 'both';
+    function draw() {
+      const Vb = +$('clB').value, Vp = +$('clV').value, hi = Vb + 0.7, lo = -(Vb + 0.7);
+      $('clBv').textContent = fmt(Vb, 2) + ' V'; $('clVv').textContent = fmt(Vp, 1) + ' V';
+      const out = v => mode === 'pos' ? Math.min(v, hi) : mode === 'neg' ? Math.max(v, lo) : Math.min(Math.max(v, lo), hi);
+      const M = Math.max(Vp, hi) + 2, st = niceStep(2 * M);
+      const F = frame(ctx, W, H, { x0: 0, x1: 4 * PI, y0: -M, y1: M, xt: piTicks(4 * PI, PI), yt: numTicks(-M, M, st), xl: 'θ', yl: 'V', pad: [40, 14, 14, 30] });
+      if (mode !== 'neg') { hline(ctx, F, hi, C1, [3, 4], 1.2); label(ctx, '+' + fmt(hi, 2) + ' V', F.X(4 * PI) - 4, F.Y(hi) - 5, C1, 'right', SMALL); }
+      if (mode !== 'pos') { hline(ctx, F, lo, C2, [3, 4], 1.2); label(ctx, fm(lo, 2) + ' V', F.X(4 * PI) - 4, F.Y(lo) + 15, C2, 'right', SMALL); }
+      curve(ctx, F, x => Vp * Math.sin(x), GRY, 1.4, [5, 4]);
+      curve(ctx, F, x => out(Vp * Math.sin(x)), ACC, 2.8);
+      const cut = Vp > hi;
+      let msg = mode === 'pos' ? '正偏壓截波：超過 <b>V<sub>BIAS</sub> + 0.7 V = ' + fmt(hi, 2) + ' V</b> 的部分被削掉'
+        : mode === 'neg' ? '負偏壓截波：低於 <b>−V<sub>BIAS</sub> − 0.7 V = ' + fm(lo, 2) + ' V</b> 的部分被削掉'
+        : '輸出被夾在 <b>±(V<sub>BIAS</sub> + 0.7 V) = ±' + fmt(hi, 2) + ' V</b> 之間';
+      if (!cut) msg += '<br>輸入峰值沒有超過截波準位：二極體始終不導通，輸出＝輸入';
+      $('clOut').innerHTML = msg;
+    }
+    seg('clip', m => { mode = m; draw(); });
+    $('clB').addEventListener('input', draw); $('clV').addEventListener('input', draw); draw();
+  })();
+
+  // ---------- #31 箝位器 ----------
+  (function () {
+    const cv = $('cClamp'), ctx = cv.getContext('2d'), W = cv.width, H = cv.height;
+    let mode = 'neg';
+    function draw() {
+      const Vp = +$('cmV').value, Vc = Vp - 0.7, sh = mode === 'pos' ? Vc : -Vc;
+      $('cmVv').textContent = fmt(Vp, 1) + ' V';
+      const top = Vp + sh, bot = -Vp + sh, M = 2 * Vp + 2, st = niceStep(2 * M);
+      const F = frame(ctx, W, H, { x0: 0, x1: 4 * PI, y0: -M, y1: M, xt: piTicks(4 * PI, PI), yt: numTicks(-M, M, st), xl: 'θ', yl: 'V', pad: [40, 14, 14, 30] });
+      hline(ctx, F, sh, ADD, [6, 4], 1.6);
+      label(ctx, '直流準位 ' + (sh > 0 ? '+' : '') + fm(sh, 1) + ' V', F.X(0.1 * PI), F.Y(sh) + (mode === 'pos' ? -6 : 16), ADD, 'left', SMALL);
+      curve(ctx, F, x => Vp * Math.sin(x), GRY, 1.4, [5, 4]);
+      curve(ctx, F, x => Vp * Math.sin(x) + sh, ACC, 2.8);
+      label(ctx, (top > 0 ? '+' : '') + fm(top, 1) + ' V', F.X(2.5 * PI), F.Y(top) - 6, ACC, 'center', SMALL);
+      label(ctx, fm(bot, 1) + ' V', F.X(1.5 * PI), F.Y(bot) + 16, ACC, 'center', SMALL);
+      $('cmOut').innerHTML = '電容電壓 V<sub>C</sub> = V<sub>p(in)</sub> − 0.7 V = <b>' + fmt(Vc, 1) + ' V</b>；輸出在 <b>' + fm(bot, 1) + ' V</b> 與 <b>' + (top > 0 ? '+' : '') + fm(top, 1) + ' V</b> 之間<br>峰對峰值仍是 2V<sub>p(in)</sub> = ' + fmt(2 * Vp, 1) + ' V：波形只平移，不變形';
+    }
+    seg('clamp', m => { mode = m; draw(); });
+    $('cmV').addEventListener('input', draw); draw();
+  })();
+
+  // ---------- #32 半波倍壓器 ----------
+  (function () {
+    const cv = $('cDbl'), ctx = cv.getContext('2d'), W = cv.width, H = cv.height;
+    const S = [70, 80], G = [70, 200], X = [220, 50], Y = [330, 50];
+    const msgs = [
+      '開始：兩顆電容都沒有電。按「下一步」。',
+      '<b>正半週</b>：上端為正，D₁ 順向、D₂ 逆向；C₁ 充到 <b>V<sub>p</sub></b>',
+      '<b>負半週</b>：下端為正，D₂ 順向、D₁ 逆向；C₁ 的 V<sub>p</sub> 加上二次側的 V<sub>p</sub>，把 C₂ 充到 <b>2V<sub>p</sub></b>',
+      '之後：接上負載時，C₂ 每個正半週稍微放電，負半週再充回 2V<sub>p</sub>，輸出是半波、電容濾波的電壓'
+    ];
+    let st = 0;
+    function draw() {
+      clear(ctx, W, H);
+      const p1 = st === 1, p2 = st === 2;
+      coil(ctx, 31, 95, 3, 15, true); ln(ctx, [[31, 95], [14, 95]]); ln(ctx, [[31, 185], [14, 185]]);
+      coil(ctx, 70, 80, 4, 15, false); ln(ctx, [[48, 72], [48, 208]], INK, 1.5); ln(ctx, [[53, 72], [53, 208]], INK, 1.5);
+      const top = p1 || p2 ? ACC : INK, tw = p1 || p2 ? 3.2 : 2;
+      ln(ctx, [S, [70, 50], [130, 50]], top, tw); capH(ctx, 130, 170, 50, top); ln(ctx, [[170, 50], X], top, tw);
+      diode(ctx, X[0], X[1], 220, 230, p1 ? ACC : (p2 ? OFF : INK), p1 ? 3.2 : 2);
+      diode(ctx, Y[0], Y[1], X[0], X[1], p2 ? ACC : (p1 ? OFF : INK), p2 ? 3.2 : 2);
+      ln(ctx, [G, [70, 230], [220, 230]], p1 || p2 ? ACC : INK, p1 || p2 ? 3.2 : 2);
+      ln(ctx, [[220, 230], [330, 230]], p2 ? ACC : INK, p2 ? 3.2 : 2);
+      capV(ctx, 330, 50, 230, p2 ? ACC : INK);
+      ln(ctx, [Y, [400, 50]], INK); ln(ctx, [[330, 230], [400, 230]], INK);
+      [X, Y, [220, 230], [330, 230]].forEach(p => dot(ctx, p[0], p[1], 3.5, INK));
+      dot(ctx, 400, 50, 4, INK); dot(ctx, 400, 230, 4, INK);
+      rt(ctx, ['C', ['1']], 150, 30, INK, 'center'); rt(ctx, ['C', ['2']], 300, 144, INK, 'right');
+      rt(ctx, ['D', ['1']], 236, 150, p1 ? ACC : MUT, 'left'); rt(ctx, ['D', ['2']], 275, 80, p2 ? ACC : MUT, 'center');
+      const v1 = st >= 1 ? 'V' : '0', v2 = st >= 2 ? '2V' : '0';
+      box(ctx, 108, 66, 84, 26, st >= 1 ? '#e6efe9' : '#f3f0e9');
+      rt(ctx, v1 === '0' ? ['0 V'] : ['V', ['p']], 150, 84, st >= 1 ? ACC : MUT, 'center');
+      box(ctx, 344, 124, 76, 26, st >= 2 ? '#e6efe9' : '#f3f0e9');
+      rt(ctx, v2 === '0' ? ['0 V'] : ['2V', ['p']], 382, 142, st >= 2 ? ACC : MUT, 'center');
+      txt(ctx, '−', 412, 64, C2, 'center', 'bold 15px sans-serif'); txt(ctx, '+', 412, 224, C1, 'center', 'bold 15px sans-serif');
+      rt(ctx, ['V', ['out']], 404, 100, MUT, 'left', 12);
+      if (p1) { txt(ctx, '+', 86, 98, C1, 'center', 'bold 16px sans-serif'); txt(ctx, '−', 86, 194, C2, 'center', 'bold 16px sans-serif'); arrow(ctx, 180, 36, 210, 36, ACC); arrow(ctx, 206, 110, 206, 160, ACC); }
+      if (p2) { txt(ctx, '−', 86, 98, C2, 'center', 'bold 16px sans-serif'); txt(ctx, '+', 86, 194, C1, 'center', 'bold 16px sans-serif'); arrow(ctx, 270, 244, 316, 244, ACC); arrow(ctx, 300, 36, 252, 36, ACC); }
+      txt(ctx, ['', '① 正半週', '② 負半週', '③ 之後'][st], 20, 268, st ? ACC : MUT, 'left', BOLD);
+      $('dbOut').innerHTML = msgs[st];
+      $('dbStep').disabled = st === 3;
+    }
+    $('dbStep').addEventListener('click', () => { if (st < 3) st++; draw(); });
+    $('dbReset').addEventListener('click', () => { st = 0; draw(); });
+    draw();
+  })();
+
+  // ---------- #35 規格表的曲線（靜態） ----------
+  (function () {
+    const cv = $('cDS'), ctx = cv.getContext('2d'), W = cv.width, H = cv.height;
+    let F = frame(ctx, W, H, { x0: 0, x1: 180, y0: 0, y1: 1.25, xt: numTicks(0, 175, 25), yt: [[0, '0'], [0.4, '0.4'], [1, '1.0']], xl: 'T_A (°C)', yl: 'I_F(AV) (A)', pad: [40, 14, 16, 172] });
+    poly(ctx, F, [[0, 1], [75, 1]], ACC, 2.8);
+    poly(ctx, F, [[75, 1], [120, 0.4]], ACC, 2.4, [6, 4]);
+    dot(ctx, F.X(75), F.Y(1), 5, C1); dot(ctx, F.X(120), F.Y(0.4), 5, C1);
+    label(ctx, '75°C 以下：1 A', F.X(8), F.Y(1) + 18, ACC, 'left', SMALL);
+    label(ctx, '120°C：0.4 A', F.X(120) + 8, F.Y(0.4) - 4, C1, 'left', SMALL);
+    F = frame(ctx, W, H, { x0: 0.6, x1: 1.2, y0: 0, y1: 1, xt: numTicks(0.6, 1.2, 0.1, 1), yt: [], xl: 'V_F (V)', pad: [40, 14, 182, 30], keep: true, grid: false });
+    [[0.7, '計算用', MUT], [0.93, '特性曲線', ACC], [1.1, '規格表', C1]].forEach(([v, s, col], i) => {
+      const h = 0.45 + 0.23 * i;
+      ln(ctx, [[F.X(v), F.Y(0)], [F.X(v), F.Y(h)]], col, 2.4);
+      dot(ctx, F.X(v), F.Y(h), 4.5, col);
+      label(ctx, fmt(v, 2) + ' V ' + s, F.X(v) + (v > 1 ? -8 : 8), F.Y(h) + 4, col, v > 1 ? 'right' : 'left', SMALL);
+    });
+    txt(ctx, '順向電流 1 A 時的 V_F', 46, F.t + 4, INK, 'left', SMALL);
+  })();
+})();
+</script>
+
+<script>
+(function () {
+  const wrap = document.querySelector('.wrap');
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const firstPart = document.querySelector('.wrap > .part');
+  const scrolly = document.createElement('div'); scrolly.className = 'scrolly';
+  const steps = document.createElement('div'); steps.className = 'steps';
+  const stage = document.createElement('div'); stage.className = 'stage'; stage.setAttribute('aria-live', 'polite');
+  wrap.insertBefore(scrolly, firstPart);
+  Array.from(wrap.querySelectorAll(':scope > .part, :scope > .slide')).forEach(n => steps.appendChild(n));
+  scrolly.appendChild(steps); scrolly.appendChild(stage);
+
+  const items = slides.map(s => {
+    const it = document.createElement('div'); it.className = 'stage-item';
+    const lab = document.createElement('div'); lab.className = 'stage-label';
+    lab.textContent = s.dataset.part + '　·　' + s.querySelector('.slide-no').textContent + ' / ' + slides.length;
+    it.appendChild(lab); stage.appendChild(it);
+    return { s, it, fig: s.querySelector('.fig') };
+  });
+
+  const mq = window.matchMedia('(min-width: 900px)');
+  let current = null;
+  function layout() {
+    if (mq.matches) { items.forEach(o => o.it.appendChild(o.fig)); document.body.classList.add('is-scrolly'); }
+    else { items.forEach(o => o.s.appendChild(o.fig)); document.body.classList.remove('is-scrolly'); current = null; }
+    pick();
+  }
+  function pick() {
+    const h = document.documentElement;
+    document.querySelector('.progress').style.width = (h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight) * 100) + '%';
+    if (!mq.matches) return;
+    const line = window.innerHeight * 0.45;
+    let best = items[0], dist = Infinity;
+    items.forEach(o => { const r = o.s.getBoundingClientRect(); const d = line < r.top ? r.top - line : (line > r.bottom ? line - r.bottom : 0); if (d < dist) { dist = d; best = o; } });
+    if (best === current) return;
+    current = best;
+    items.forEach(o => { o.s.classList.toggle('is-active', o === best); o.it.classList.toggle('on', o === best); });
+  }
+  // 窄螢幕：捲到時淡入
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -12% 0px' });
+    slides.forEach(s => { if (!mq.matches) { s.classList.add('reveal'); io.observe(s); } });
+  }
+  window.addEventListener('scroll', () => requestAnimationFrame(pick), { passive: true });
+  window.addEventListener('resize', pick);
+  if (mq.addEventListener) mq.addEventListener('change', layout); else mq.addListener(layout);
+  layout();
+})();
+</script>
+</body>
+</html>

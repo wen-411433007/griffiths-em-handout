@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>電磁學與古典力學——學期講義</title>
+<title>電磁學、古典力學與電子學——學期講義</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700&display=swap">
 <style>
@@ -67,11 +67,11 @@
 
 <header class="hero">
   <div class="kicker">學期講義</div>
-  <h1>電磁學與古典力學</h1>
-  <p class="sub">Griffiths《Introduction to Electrodynamics》第 4 版第 2–3 章・Yu-Chen Tung《Classical Mechanics》講義 Lecture 2、3、9｜捲動式導讀</p>
+  <h1>電磁學、古典力學與電子學</h1>
+  <p class="sub">Griffiths《Introduction to Electrodynamics》第 4 版第 2–3 章・Yu-Chen Tung《Classical Mechanics》講義 Lecture 2、3、9・Thomas L. Floyd《Electronic Devices》第 10 版第 2 章｜捲動式導讀</p>
   <ul class="how">
     <li>每章一頁捲動網頁：寬螢幕上文字在左側捲動、對應的圖固定在右側；手機上圖文依序排列。</li>
-    <li>每張投影片都標有出處：電磁學標原書頁碼與公式編號，每節最後附「課本練習」題號；古典力學標講義的投影片編號。</li>
+    <li>每張投影片都標有出處：電磁學與電子學標原書頁碼與公式編號（電磁學每節最後附「課本練習」題號，電子學附「節末自我檢查」的主題）；古典力學標講義的投影片編號。</li>
     <li>互動圖依原書或講義的公式即時計算，可以拖動、切換、調整參數。</li>
     <li><span class="tag">補充</span>標籤表示書外補充，不是原書或講義的內容。</li>
   </ul>
@@ -208,7 +208,29 @@
   </article>
 </div>
 
-<footer>本講義為學習筆記，內容以改寫方式整理。電磁學的公式編號與頁碼對應 D. J. Griffiths, <i>Introduction to Electrodynamics</i>, 4th ed.；古典力學的出處是 Yu-Chen Tung《Classical Mechanics》講義的投影片編號。目前收錄電磁學第 2、3 章與古典力學 Lecture 2、3、9。</footer>
+<h2 class="sec">電子學｜Floyd 第 2 章</h2>
+<div class="chapters solo">
+  <article class="ch">
+    <div class="num">第 2 章　Diodes and Applications</div>
+    <h3>只准單行的元件</h3>
+    <p class="one">先講二極體為什麼只讓電流單向流動、分析時怎麼用模型近似；再用它組出直流電源供應器（變壓、整流、濾波、穩壓），以及截波器、箝位器、倍壓器等波形電路；最後讀規格表，把算出的 PIV 與電流拿去對照額定值。</p>
+    <div class="meta">37 張投影片・10 個互動圖・原書 p.42–87（§2–9 只到 p.87）</div>
+    <ol>
+      <li><a href="ed-chapter2/index.html#s3"><span class="no">§2–1</span><span>二極體的工作原理<span class="en">Diode Operation</span></span><span class="pg">p.43–48</span></a></li>
+      <li><a href="ed-chapter2/index.html#s8"><span class="no">§2–2</span><span>二極體的伏安特性<span class="en">Voltage-Current Characteristic of a Diode</span></span><span class="pg">p.48–51</span></a></li>
+      <li><a href="ed-chapter2/index.html#s11"><span class="no">§2–3</span><span>二極體的近似模型<span class="en">Diode Approximations</span></span><span class="pg">p.51–56</span></a></li>
+      <li><a href="ed-chapter2/index.html#s14"><span class="no">§2–4</span><span>半波整流器<span class="en">Half-Wave Rectifiers</span></span><span class="pg">p.56–62</span></a></li>
+      <li><a href="ed-chapter2/index.html#s19"><span class="no">§2–5</span><span>全波整流器<span class="en">Full-Wave Rectifiers</span></span><span class="pg">p.62–69</span></a></li>
+      <li><a href="ed-chapter2/index.html#s24"><span class="no">§2–6</span><span>電源濾波器與穩壓器<span class="en">Power Supply Filters and Regulators</span></span><span class="pg">p.69–76</span></a></li>
+      <li><a href="ed-chapter2/index.html#s29"><span class="no">§2–7</span><span>截波器與箝位器<span class="en">Diode Limiters and Clampers</span></span><span class="pg">p.76–82</span></a></li>
+      <li><a href="ed-chapter2/index.html#s32"><span class="no">§2–8</span><span>倍壓器<span class="en">Voltage Multipliers</span></span><span class="pg">p.83–85</span></a></li>
+      <li><a href="ed-chapter2/index.html#s34"><span class="no">§2–9</span><span>二極體規格表<span class="en">The Diode Datasheet</span></span><span class="pg">p.85–87</span></a></li>
+    </ol>
+    <a class="go" href="ed-chapter2/index.html">開始閱讀電子學第 2 章 →</a>
+  </article>
+</div>
+
+<footer>本講義為學習筆記，內容以改寫方式整理。電磁學的公式編號與頁碼對應 D. J. Griffiths, <i>Introduction to Electrodynamics</i>, 4th ed.；古典力學的出處是 Yu-Chen Tung《Classical Mechanics》講義的投影片編號；電子學的頁碼與公式編號對應 T. L. Floyd, <i>Electronic Devices (Conventional Current Version)</i>, 10th ed.。目前收錄電磁學第 2、3 章、古典力學 Lecture 2、3、9 與電子學第 2 章。</footer>
 </div>
 </body>
 </html>
